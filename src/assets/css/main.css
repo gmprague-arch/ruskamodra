@@ -1078,3 +1078,5 @@ p { text-wrap: pretty; }
   91% { transform: scaleY(1); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
 }
 .brand-name .brand-comma{font-family:var(--font);font-weight:500;margin-right:.08em}
+.trust--3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 560px) { .trust--3 { grid-template-columns: 1fr; } .trust--3 div { padding: .8rem; } }
