@@ -1,0 +1,128 @@
+// =============================================================
+//  JSON-LD (Schema.org) – generuje se jako jeden @graph na stránku
+// =============================================================
+import { site, parentKey } from '../../site.config.mjs';
+import { catteries } from '../data/catteries.mjs';
+import { videos, promo } from '../data/videos.mjs';
+import { absUrl, pagePath, stripTags } from './components.mjs';
+
+const ORG_ID = `${site.url}/#organization`;
+const SITE_ID = `${site.url}/#website`;
+
+const organization = (t) => ({
+  '@type': 'Organization',
+  '@id': ORG_ID,
+  name: site.brand,
+  alternateName: site.brandLong,
+  url: `${site.url}/`,
+  logo: { '@type': 'ImageObject', url: absUrl('/apple-touch-icon.png'), width: 180, height: 180 },
+  image: absUrl(site.ogImage),
+  description: t.schema.orgDescription,
+  foundingDate: String(site.founded),
+  founder: { '@type': 'Person', name: site.owner },
+  address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'CZ' },
+  sameAs: [site.social.instagram.url, site.social.youtube.url, site.social.facebook.url],
+  // e-mail záměrně neuvádíme (ochrana proti scrapování)
+});
+
+const website = (lang) => ({
+  '@type': 'WebSite',
+  '@id': SITE_ID,
+  url: `${site.url}/`,
+  name: site.brandLong,
+  publisher: { '@id': ORG_ID },
+  inLanguage: site.languages.filter((l) => l.enabled).map((l) => l.hreflang),
+});
+
+const webPage = (lang, key, t, type = 'WebPage') => ({
+  '@type': type,
+  '@id': `${absUrl(pagePath(lang, key))}#webpage`,
+  url: absUrl(pagePath(lang, key)),
+  name: t.pages[key].title,
+  description: t.pages[key].description,
+  inLanguage: lang,
+  isPartOf: { '@id': SITE_ID },
+  about: { '@id': ORG_ID },
+  primaryImageOfPage: absUrl(site.ogImage),
+  ...(key !== 'home' ? { breadcrumb: { '@id': `${absUrl(pagePath(lang, key))}#breadcrumb` } } : {}),
+});
+
+const breadcrumbList = (lang, key, t) => ({
+  '@type': 'BreadcrumbList',
+  '@id': `${absUrl(pagePath(lang, key))}#breadcrumb`,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t.pages.home.crumb, item: absUrl(pagePath(lang, 'home')) },
+    ...(parentKey(key) ? [{ '@type': 'ListItem', position: 2, name: t.pages[parentKey(key)].crumb, item: absUrl(pagePath(lang, parentKey(key))) }] : []),
+    { '@type': 'ListItem', position: parentKey(key) ? 3 : 2, name: t.pages[key].crumb, item: absUrl(pagePath(lang, key)) },
+  ],
+});
+
+const catteryList = (lang, t) => ({
+  '@type': 'ItemList',
+  '@id': `${absUrl(pagePath(lang, 'catteries'))}#catteries`,
+  name: t.schema.itemListName,
+  numberOfItems: catteries.length,
+  itemListOrder: 'https://schema.org/ItemListUnordered',
+  itemListElement: catteries.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Organization',
+      name: c.name,
+      url: c.url,
+      description: t.catteries.items[c.id]?.tagline,
+      address: { '@type': 'PostalAddress', addressCountry: c.country, ...(c.region ? { addressRegion: c.region } : {}) },
+      ...(c.instagram || c.facebook ? { sameAs: [c.instagram, c.facebook].filter(Boolean) } : {}),
+    },
+  })),
+});
+
+const videoObjects = (lang) =>
+  [promo, ...videos].map((v) => ({
+    '@type': 'VideoObject',
+    '@id': `${site.url}/#video-${v.id}`,
+    name: v.title[lang] ?? v.title.cs,
+    description: v.desc[lang] ?? v.desc.cs,
+    thumbnailUrl: [`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`],
+    uploadDate: v.uploadDate,
+    duration: v.duration,
+    contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
+    inLanguage: lang,
+    publisher: { '@id': ORG_ID },
+    ...(v.views ? { interactionStatistic: { '@type': 'InteractionCounter', interactionType: { '@type': 'WatchAction' }, userInteractionCount: v.views } } : {}),
+  }));
+
+const faqPage = (lang, key, t) => ({
+  '@type': 'FAQPage',
+  '@id': `${absUrl(pagePath(lang, key))}#faq`,
+  inLanguage: lang,
+  mainEntity: t.faq.items.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: stripTags(f.a) },
+  })),
+});
+
+export function schemaFor(lang, key, t) {
+  const graph = [organization(t), website(lang)];
+  switch (key) {
+    case 'home':
+      graph.push(webPage(lang, key, t), catteryList(lang, t), ...videoObjects(lang), faqPage(lang, key, t));
+      break;
+    case 'catteries':
+      graph.push(webPage(lang, key, t, 'CollectionPage'), breadcrumbList(lang, key, t), catteryList(lang, t));
+      break;
+    case 'guide':
+      // FAQ je i na této stránce, ale FAQPage schéma jen na úvodní (Google nechce duplicitu)
+      graph.push(webPage(lang, key, t), breadcrumbList(lang, key, t));
+      break;
+    case 'about':
+      graph.push(webPage(lang, key, t, 'AboutPage'), breadcrumbList(lang, key, t));
+      break;
+    default:
+      graph.push(webPage(lang, key, t), breadcrumbList(lang, key, t));
+  }
+  // "</" escapujeme, aby JSON nikdy nemohl ukončit <script> blok
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/<\//g, '<\\/');
+}

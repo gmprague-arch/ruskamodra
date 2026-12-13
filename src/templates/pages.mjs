@@ -1,0 +1,558 @@
+// =============================================================
+//  Obsah jednotlivých stránek
+// =============================================================
+import { site } from '../../site.config.mjs';
+import { readFileSync } from 'node:fs';
+import { catteries } from '../data/catteries.mjs';
+import { videos, promo, litters, extraPlaylists } from '../data/videos.mjs';
+import { gallery, instagramFallback } from '../data/gallery.mjs';
+import { litterPages } from '../data/litter-pages.mjs';
+import { articles } from '../data/articles.mjs';
+import {
+  esc, ext, icon, picture, pagePath, catEyes, quickCatteries, recBar, catteryCard,
+  breadcrumbs, emailLink, largestJpg, brand, lightboxDialog,
+} from './components.mjs';
+
+// ---------- sekce ----------
+const sectionHead = (eyebrow, h2, lead, { center = false, id = '' } = {}) =>
+  `<div class="section-head${center ? ' center' : ''}">${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}<h2${id ? ` id="${id}"` : ''}>${esc(h2)}</h2>${lead ? `<p class="lead">${esc(lead)}</p>` : ''}</div>`;
+
+const hero = (lang, t) => `
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">${esc(t.hero.eyebrow)}</p>
+        <h1 id="hero-title">${t.hero.h1}</h1>
+        <p class="lead">${esc(t.hero.lead)}</p>
+        <div class="hero-ctas">
+          <a class="btn btn--primary" href="#stanice">${icon('paw')}${esc(t.hero.ctaPrimary)}</a>
+          <a class="btn btn--ghost" href="#vrhy">${icon('play')}${esc(t.hero.ctaSecondary)}</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="hero-frame hero-video glass">
+          <a class="yt yt--promo" href="https://www.youtube.com/watch?v=${promo.id}" data-yt="${promo.id}" data-title="${esc(promo.title[lang] ?? promo.title.cs)}" target="_blank" rel="noopener noreferrer">
+            <img src="https://i.ytimg.com/vi/${promo.id}/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/${promo.id}/sddefault.jpg" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+            <span class="yt-play yt-play--lg">${icon('play')}<span class="sr-only">${esc(t.ui.playVideo)}: ${esc(t.hero.videoTitle)}</span></span>
+          </a>
+          <p class="hero-video-cap">${brand('youtube', 'brand-logo--lg')}<span><strong>${esc(t.hero.videoTitle)}</strong><span>${esc(t.hero.videoSub)}</span></span></p>
+        </div>
+        ${catEyes(t.footer.eyesLabel, 'hero-eyes')}
+      </div>
+    </div>
+    <div class="hero-rec">${recBar(t)}</div>
+    <dl class="trust trust--${t.hero.trust.length}">${t.hero.trust.map((x) => `<div><dt>${x.brand ? brand(x.brand) : ''}${esc(x.value)}</dt><dd>${esc(x.label)}</dd></div>`).join('')}</dl>
+  </div>
+</section>`;
+
+const ytThumb = (id, size = 'hqdefault') => `https://i.ytimg.com/vi/${id}/${size}.jpg`;
+
+const promoSection = (lang, t) => {
+  const title = promo.title[lang] ?? promo.title.cs;
+  return `
+<section class="section section--tight promo" id="promo" aria-labelledby="promo-title">
+  <div class="container">
+    <div class="promo-grid">
+      <div class="promo-video glass">
+        <a class="yt yt--promo" href="https://www.youtube.com/watch?v=${promo.id}" data-yt="${promo.id}" data-title="${esc(title)}" target="_blank" rel="noopener noreferrer">
+          <img src="${ytThumb(promo.id, 'maxresdefault')}" data-fallback="${ytThumb(promo.id)}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          <span class="yt-play yt-play--lg">${icon('play')}<span class="sr-only">${esc(t.ui.playVideo)}: ${esc(title)}</span></span>
+          <span class="promo-views">${brand('youtube')}${esc(t.promo.views(new Intl.NumberFormat(lang).format(promo.views)))}</span>
+        </a>
+      </div>
+      <div class="promo-text">
+        <p class="eyebrow">${esc(t.promo.eyebrow)}</p>
+        <h2 id="promo-title">${esc(t.promo.h2)}</h2>
+        <p class="lead">${esc(t.promo.lead)}</p>
+        <p class="promo-caption">${esc(title)}</p>
+        <div class="hero-ctas">
+          <a class="btn btn--primary" href="#stanice">${icon('paw')}${esc(t.promo.cta)}</a>
+          ${ext(site.social.youtube.url, `${brand('youtube')}${esc(t.promo.ctaYt)}`, { cls: 'btn btn--ghost' })}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`;
+};
+
+const litterCardLink = (lang, l, t, inner) =>
+  `<a class="litter glass" href="${pagePath(lang, `litter-${l.letter}`)}">${inner}</a>`;
+
+const littersSection = (lang, t) => `
+<section class="section" id="vrhy" aria-labelledby="litters-title">
+  <div class="container">
+    ${sectionHead(t.litters.eyebrow, t.litters.h2, t.litters.lead, { id: 'litters-title' })}
+    <ul class="litters" role="list">
+      ${litters.map((l) => `<li>${litterCardLink(lang, l, t, `
+        <span class="litter-thumb"><img src="${ytThumb(l.thumb)}" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="litter-letter" aria-hidden="true">${l.letter}</span></span>
+        <span class="litter-body"><strong>${esc(t.litters.litter)} ${l.letter} · ${l.year}</strong><span>${esc(t.litters.mother)} ${esc(l.mother)}${l.kittens ? ` · ${esc(t.litters.kittens(l.kittens))}` : ''}</span><span class="litter-count">${icon('paw')}${esc(t.litterPage.open)}</span></span>`)}</li>`).join('')}
+    </ul>
+    <div class="ig-actions">
+      ${extraPlaylists.map((p) => ext(`https://www.youtube.com/playlist?list=${p.list}`, `${brand('youtube')}${esc(t.litters[p.key])}`, { cls: 'btn btn--ghost' })).join('')}
+      ${ext(site.social.youtube.url + '/videos', `${brand('youtube')}${esc(t.litters.more)}`, { cls: 'btn btn--ghost' })}
+    </div>
+  </div>
+</section>`;
+
+const why = (t) => `
+<section class="section section--tight" aria-labelledby="why-title">
+  <div class="container">
+    ${sectionHead(t.why.eyebrow, t.why.h2, '', { id: 'why-title' })}
+    <div class="grid grid-4">
+      ${t.why.items.map((it) => `<div class="feature glass reveal"><span class="icon-chip">${icon(it.icon)}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></div>`).join('')}
+    </div>
+  </div>
+</section>`;
+
+const catteriesSection = (lang, t, { withLink = true, headingTag = 'h3' } = {}) => `
+<section class="section" id="stanice" aria-labelledby="stanice-title">
+  <div class="container">
+    ${sectionHead(t.catteries.eyebrow, t.catteries.h2, t.catteries.lead, { id: 'stanice-title' })}
+    <div class="grid grid-2 catteries catteries--two">${catteries.map((c) => catteryCard(c, t, headingTag)).join('')}</div>
+    ${t.catteries.note ? `<p class="disclaimer">${icon('info')}<span>${esc(t.catteries.note)}</span></p>` : ''}
+    ${withLink ? `<p class="more-link"><a class="link" href="${pagePath(lang, 'catteries')}">${esc(t.catteries.allLink)}</a></p>` : ''}
+  </div>
+</section>`;
+
+const traits = (t) => `
+<div class="traits glass" role="list">
+  ${t.breedTeaser.traits.map((tr) => `<div class="trait" role="listitem"><span class="trait-label">${esc(tr.label)}</span><span class="trait-value">${tr.value} ${esc(t.breedTeaser.scale)}</span><div class="trait-bar" aria-hidden="true"><span class="w${tr.value}"></span></div></div>`).join('')}
+</div>`;
+
+const breedTeaser = (lang, t) => `
+<section class="section" aria-labelledby="breed-title">
+  <div class="container split">
+    <div>
+      ${sectionHead(t.breedTeaser.eyebrow, t.breedTeaser.h2, t.breedTeaser.lead, { id: 'breed-title' })}
+      <a class="btn btn--ghost" href="${pagePath(lang, 'breed')}">${esc(t.breedTeaser.cta)}${icon('arrow')}</a>
+    </div>
+    ${traits(t)}
+  </div>
+</section>`;
+
+const gallerySection = (t) => `
+<section class="section" aria-labelledby="gallery-title">
+  <div class="container">
+    ${sectionHead(t.gallery.eyebrow, t.gallery.h2, t.gallery.lead, { id: 'gallery-title' })}
+    <ul class="gallery" role="list">
+      ${gallery.map((name, i) => {
+        const full = largestJpg(name);
+        const alt = t.images[name] ?? '';
+        return `<li><button type="button" data-lightbox data-full="${full.src}" data-w="${full.w}" data-h="${full.h}" data-alt="${esc(alt)}" aria-label="${esc(t.ui.openPhoto)}: ${esc(alt)}">${picture(name, { alt, sizes: '(max-width: 560px) 46vw, (max-width: 1180px) 19vw, 220px', cover: 1 })}</button></li>`;
+      }).join('')}
+    </ul>
+    ${recBar(t)}
+  </div>
+</section>
+<dialog class="lightbox" id="lightbox" aria-label="${esc(t.gallery.h2)}">
+  <figure><img src="data:," alt="" width="1200" height="1200"><figcaption></figcaption></figure>
+  <button class="lb-btn lb-close" type="button">${icon('close')}<span class="sr-only">${esc(t.ui.close)}</span></button>
+  <button class="lb-btn lb-prev" type="button">${icon('left')}<span class="sr-only">${esc(t.ui.prev)}</span></button>
+  <button class="lb-btn lb-next" type="button">${icon('right')}<span class="sr-only">${esc(t.ui.next)}</span></button>
+</dialog>`;
+
+const videoCard = (v, lang, t) => {
+  const title = v.title[lang] ?? v.title.cs;
+  const desc = v.desc[lang] ?? v.desc.cs;
+  return `<article class="video-card glass reveal">
+  <a class="yt" href="https://www.youtube.com/watch?v=${v.id}" data-yt="${v.id}" data-title="${esc(title)}" target="_blank" rel="noopener noreferrer">
+    <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+    <span class="yt-play">${icon('play')}<span class="sr-only">${esc(t.ui.playVideo)}: ${esc(title)}</span></span>
+    ${v.views ? `<span class="promo-views promo-views--sm">${brand('youtube')}${esc(t.youtube.views(new Intl.NumberFormat(lang).format(v.views)))}</span>` : ''}
+  </a>
+  <div class="video-body"><h3>${esc(title)}</h3><p>${esc(desc)}</p></div>
+</article>`;
+};
+
+const statsList = (stats) =>
+  `<ul class="social-stats" role="list">${stats.map((x) => `<li><strong>${esc(x.value)}</strong><span>${esc(x.label)}</span></li>`).join('')}</ul>`;
+
+// společný rámeček pro YouTube / Instagram / Facebook (stejný vzhled)
+const socialPanel = ({ kind, url, label, eyebrow, h2, id, lead, stats, cta, body = '', compact = false }) => `
+<div class="social-panel social-panel--${kind}${compact ? ' social-panel--compact' : ''} glass reveal">
+  <div class="social-head">
+    ${ext(url, brand(kind, 'brand-logo--xxl'), { cls: 'social-logo', label })}
+    <div class="social-head-text">
+      <p class="eyebrow">${eyebrow}</p>
+      <h2${id ? ` id="${id}"` : ''}>${esc(h2)}</h2>
+      ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}
+    </div>
+    <div class="social-side">${statsList(stats)}${ext(url.includes('youtube') ? url + '?sub_confirmation=1' : url, `${brand(kind)}${esc(cta)}`, { cls: 'btn btn--primary' })}</div>
+  </div>
+  ${body}
+</div>`;
+
+const youtubeSection = (lang, t) => `
+<section class="section" id="videa" aria-labelledby="yt-title">
+  <div class="container">
+    ${socialPanel({
+      kind: 'youtube', url: site.social.youtube.url, label: `YouTube ${site.social.youtube.handle}`,
+      eyebrow: `${esc(t.youtube.eyebrow)} · ${esc(site.social.youtube.handle)}`, h2: t.youtube.h2, id: 'yt-title', lead: t.youtube.lead,
+      stats: t.youtube.stats, cta: t.youtube.cta,
+      body: `<div class="grid grid-3 social-videos">${[promo, ...videos].slice(0, 6).map((v) => videoCard(v, lang, t)).join('')}</div>
+    <p class="note">${esc(t.youtube.privacy)}</p>`,
+    })}
+    ${recBar(t)}
+  </div>
+</section>`;
+
+const instagramSection = (t, igData) => {
+  const posts = igData?.posts?.length
+    ? igData.posts.slice(0, 6).map((p) => `<li>${ext(p.permalink, `<img src="${esc(p.image)}" alt="${esc(p.alt || t.instagram.fallbackAlt)}" width="${p.width || 640}" height="${p.height || 640}" loading="lazy" decoding="async">`)}</li>`)
+    : instagramFallback.map((name) => `<li>${ext(site.social.instagram.url, picture(name, { alt: t.images[name] ?? t.instagram.fallbackAlt, sizes: '(max-width: 860px) 31vw, 190px', cover: 1 }))}</li>`);
+  return `
+<section class="section" id="instagram" aria-labelledby="ig-title">
+  <div class="container stack-social">
+    ${socialPanel({
+      kind: 'instagram', url: site.social.instagram.url, label: `Instagram @${site.social.instagram.handle}`,
+      eyebrow: `${esc(t.instagram.eyebrow)} · @${esc(site.social.instagram.handle)}`, h2: t.instagram.h2, id: 'ig-title', lead: t.instagram.lead,
+      stats: t.instagram.stats, cta: t.instagram.cta,
+      body: `<ul class="ig-grid" role="list">${posts.join('')}</ul>`,
+    })}
+    ${socialPanel({
+      kind: 'facebook', url: site.social.facebook.url, label: 'Facebook Russian Blue Cattery Vamiron, CZ', compact: true,
+      eyebrow: esc(t.facebook.eyebrow), h2: t.facebook.h2, lead: t.facebook.lead, stats: t.facebook.stats, cta: t.facebook.cta,
+    })}
+  </div>
+</section>`;
+};
+
+const coopSection = (lang, t) => `
+<section class="section" id="spoluprace" aria-labelledby="coop-title">
+  <div class="container">
+    <div class="coop glass reveal">
+      <div class="coop-main">
+        <p class="eyebrow">${esc(t.coop.eyebrow)}</p>
+        <h2 id="coop-title">${esc(t.coop.h2)}</h2>
+        <p class="lead">${esc(t.coop.lead)}</p>
+        <h3>${esc(t.coop.offerTitle)}</h3>
+        <ul class="bullets" role="list">${t.coop.offer.map((x) => `<li>${icon('check')}<span>${esc(x)}</span></li>`).join('')}</ul>
+        <p class="coop-partners"><span>${esc(t.coop.partnersTitle)}:</span>${site.partners.map((p) => ext(p.url, esc(p.name), { cls: 'partner-link' })).join('')}</p>
+        <div class="hero-ctas">
+          ${emailLink(t, 'btn btn--primary', { subject: t.coop.mailSubject, text: t.coop.cta })}
+        </div>
+        <p class="note">${esc(t.coop.note)}</p>
+      </div>
+      <div class="coop-side">
+        <h3>${esc(t.coop.statsTitle)}</h3>
+        <ul class="coop-stats" role="list">${t.coop.stats.map((s) => { const url = s.brand && site.social[s.brand]?.url; const inner = `${s.brand ? brand(s.brand, 'brand-logo--lg') : `<span class="icon-chip">${icon('globe')}</span>`}<span><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span>${url ? `<span class="coop-url">${esc(url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, ''))}</span>` : ''}</span>`; return `<li>${url ? ext(url, inner, { cls: 'coop-stat-link' }) : inner}</li>`; }).join('')}</ul>
+      </div>
+    </div>
+  </div>
+</section>`;
+
+const faqSection = (t) => `
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    ${sectionHead(t.faq.eyebrow, t.faq.h2, '', { id: 'faq-title' })}
+    <div class="faq">
+      ${t.faq.items.map((f, i) => `<details class="glass"${i === 0 ? ' open' : ''}><summary>${esc(f.q)}${icon('plus')}</summary><div class="answer"><p>${f.a}</p></div></details>`).join('')}
+    </div>
+  </div>
+</section>`;
+
+const guideTeaser = (lang, t) => `
+<section class="section section--tight" aria-labelledby="flags-title">
+  <div class="container split">
+    <div>
+      <h2 id="flags-title" class="section-head">${esc(t.guideTeaser.h2)}</h2>
+      <a class="btn btn--ghost" href="${pagePath(lang, 'guide')}">${esc(t.guideTeaser.cta)}${icon('arrow')}</a>
+    </div>
+    <ul class="flags glass reveal" role="list">${t.guideTeaser.items.map((x) => `<li>${icon('alert')}<span>${esc(x)}</span></li>`).join('')}</ul>
+  </div>
+</section>`;
+
+const aboutTeaser = (lang, t) => `
+<section class="section" aria-labelledby="about-title">
+  <div class="container split">
+    <div class="cats-duo">
+      <figure class="cat-card glass">${picture('vanessa-ruska-modra', { alt: t.images['vanessa-ruska-modra'], sizes: '(max-width: 860px) 45vw, 280px', cover: 0.8 })}<figcaption><strong>${esc(t.aboutTeaser.vanessa.name)}</strong><span>${esc(t.aboutTeaser.vanessa.meta)}</span></figcaption></figure>
+      <figure class="cat-card glass">${picture('adele-ruska-modra', { alt: t.images['adele-ruska-modra'], sizes: '(max-width: 860px) 45vw, 280px', cover: 0.8 })}<figcaption><strong>${esc(t.aboutTeaser.adele.name)}</strong><span>${esc(t.aboutTeaser.adele.meta)}</span></figcaption></figure>
+    </div>
+    <div>
+      ${sectionHead(t.aboutTeaser.eyebrow, t.aboutTeaser.h2, t.aboutTeaser.text, { id: 'about-title' })}
+      <a class="btn btn--ghost" href="${pagePath(lang, 'about')}">${esc(t.aboutTeaser.cta)}${icon('arrow')}</a>
+    </div>
+  </div>
+</section>`;
+
+const pageHero = (lang, key, t) => `
+<section class="page-hero">
+  <div class="container">
+    ${breadcrumbs(lang, key, t)}
+    <h1>${esc(t.pages[key].h1)}</h1>
+    <p class="lead">${esc(t.pages[key].lead)}</p>
+  </div>
+</section>`;
+
+// ---------- stránky vrhů ----------
+const fmtDate = (iso, lang) => new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date(`${iso}T12:00:00`));
+const daysBetween = (a, b) => Math.round((new Date(`${b}T12:00:00`) - new Date(`${a}T12:00:00`)) / 864e5);
+const KCOL = ['#34D399', '#8FA8C8', '#F4B860', '#F08FB0', '#B79CF2'];
+
+const weightChart = (lp, t) => {
+  const W = 1000, H = 380, P = { l: 56, r: 18, t: 30, b: 44 };
+  const pts = lp.weights.map((r, i) => ({ d: r.date ? daysBetween(lp.born, r.date) : 0, w: r.w })).filter((p) => p.d >= 0);
+  const maxD = Math.max(...pts.map((p) => p.d));
+  const maxW = Math.ceil((Math.max(...pts.flatMap((p) => p.w.filter((x) => x != null))) + 80) / 500) * 500;
+  const x = (d) => P.l + (d / maxD) * (W - P.l - P.r);
+  const y = (g) => H - P.b - (g / maxW) * (H - P.t - P.b);
+  const grid = [];
+  for (let g = 0; g <= maxW; g += 500) grid.push(`<line x1="${P.l}" x2="${W - P.r}" y1="${y(g)}" y2="${y(g)}" class="ch-grid"/><text x="${P.l - 8}" y="${y(g) + 4}" class="ch-lbl" text-anchor="end">${g}</text>`);
+  for (let d = 0; d <= maxD; d += 14) grid.push(`<text x="${x(d)}" y="${H - P.b + 20}" class="ch-lbl" text-anchor="middle">${d}</text>`);
+  const lines = lp.kittens.map((k, i) => {
+    const seq = pts.filter((p) => p.w[i] != null).map((p) => `${x(p.d).toFixed(1)},${y(p.w[i]).toFixed(1)}`).join(' ');
+    return `<polyline points="${seq}" fill="none" stroke="${KCOL[i % KCOL.length]}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }).join('');
+  return `<figure class="chart glass"><div class="chart-scroll" tabindex="0" role="region" aria-label="${esc(t.litterPage.chartLabel(lp.letter))}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t.litterPage.chartLabel(lp.letter))}">${grid.join('')}<text x="${W - P.r}" y="${H - 2}" class="ch-lbl" text-anchor="end">${esc(t.litterPage.axisDays)}</text><text x="${P.l - 8}" y="${P.t - 16}" class="ch-lbl" text-anchor="end">${esc(t.litterPage.axisGrams)}</text>${lines}</svg></div>
+  <figcaption><ul class="legend" role="list">${lp.kittens.map((k, i) => `<li><span class="dot dot-${i}" aria-hidden="true"></span>${esc(k.name)}</li>`).join('')}</ul></figcaption></figure>`;
+};
+
+const weightTable = (lp, t, lang) => `<details class="wtable glass"><summary>${esc(t.litterPage.tableToggle(lp.weights.length))}${icon('plus')}</summary>
+  <div class="table-scroll"><table><thead><tr><th scope="col">${esc(t.litterPage.tableDate)}</th>${lp.kittens.map((k, j) => `<th scope="col"><span class="dot dot-${j}" aria-hidden="true"></span>${esc(k.name)}</th>`).join('')}</tr></thead>
+  <tbody>${lp.weights.map((r) => `<tr><th scope="row">${esc(r.date ? fmtDate(r.date, lang) : r.label)}</th>${r.w.map((v) => `<td>${v ?? '–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+
+const ytFacade = (id, title, t, cls = '', big = false) => `<a class="yt${cls}" href="https://www.youtube.com/watch?v=${id}" data-yt="${id}" data-title="${esc(title)}" target="_blank" rel="noopener noreferrer">
+    <img src="https://i.ytimg.com/vi/${id}/${big ? 'maxresdefault' : 'mqdefault'}.jpg"${big ? ` data-fallback="https://i.ytimg.com/vi/${id}/sddefault.jpg"` : ''} alt="" width="${big ? 1280 : 320}" height="${big ? 720 : 180}"${big ? '' : ' loading="lazy"'} decoding="async">
+    <span class="yt-play yt-play--sm">${icon('play')}<span class="sr-only">${esc(t.ui.playVideo)}: ${esc(title)}</span></span></a>`;
+
+const litterPage = (L) => (lang, t) => {
+  const i = litterPages.findIndex((x) => x.letter === L);
+  const lp = litterPages[i];
+  const info = litters.find((x) => x.letter === L);
+  const T = t.litterPage;
+  const prev = litterPages[i - 1], next = litterPages[i + 1];
+  const motherArticle = { Vanessa: 'vanessa-ruska-modra-kocka', Adele: 'adele-vamiron-ruska-modra-kocka' };
+  const homes = Object.entries(lp.homes || {});
+  return `
+<section class="page-hero page-hero--litter">
+  <div class="container">
+    ${breadcrumbs(lang, `litter-${L}`, t)}
+    <h1><span class="litter-badge" aria-hidden="true">${L}</span>${esc(T.h1Fn(L))} <span class="muted-h">· ${new Date(lp.born).getFullYear()}</span></h1>
+    <div class="litter-story">${lp.story.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+  </div>
+</section>
+<div class="container litter-rec">${recBar(t)}</div>
+<section class="section section--tight litter-feature" aria-labelledby="fam-title"><div class="container litter-top${lp.main ? '' : ' litter-top--novideo'}">
+  ${lp.main ? `<div class="glass video-main video-main--hero">${ytFacade(lp.main.id, lp.main.title, t, ' yt--promo', true)}<p>${brand('youtube')}${esc(T.mainVideoTitle)}</p></div>` : ''}
+  <div class="glass family-band">
+    <h2 id="fam-title">${esc(T.parentsTitle)}</h2>
+    <ul class="family-grid family-grid--parents" role="list">
+      <li class="parent">${(() => { const art = motherArticle[lp.mother]; const inner = `<span class="icon-chip">${icon('paw')}</span><div><strong>${esc(lp.mother)}, CZ</strong><span>${esc(T.mother)}</span></div>`; return art ? `<a class="parent-link" href="${pagePath(lang, `article-${art}`)}">${inner}${icon('arrow')}</a>` : inner; })()}</li>
+      <li class="parent"><span class="icon-chip">${icon('pedigree')}</span><div><strong>${esc(lp.father)}</strong><span>${esc(T.father)}</span></div></li>
+    </ul>
+    <h2 class="family-sub">${esc(T.kittensTitle)}</h2>
+    <ul class="family-grid family-grid--kittens" role="list">
+      ${lp.kittens.map((k, j) => {
+        const weeks = k.lastDate ? Math.round(daysBetween(lp.born, k.lastDate) / 7) : null;
+        return `<li><span class="dot dot-${j}" aria-hidden="true"></span><div><strong>${esc(k.name)} Vamiron, CZ</strong>
+        <span>${k.time ? `${esc(fmtDate(lp.born, lang))}, ${esc(k.time)} · ` : ''}${esc(T.birthWeight)} ${k.birth} g${weeks ? ` · ${esc(T.lastWeight(k.last, weeks))}` : ''}</span></div></li>`;
+      }).join('')}
+    </ul>
+  </div>
+</div></section>
+<section class="section section--tight" aria-labelledby="w-title"><div class="container">
+  ${sectionHead('', T.weightsTitle, T.weightsLead, { id: 'w-title' })}
+  ${weightChart(lp, t)}
+  ${weightTable(lp, t, lang)}
+</div></section>
+${homes.length ? `<section class="section section--tight" aria-labelledby="h-title"><div class="container">
+  ${sectionHead('', T.homesTitle, T.homesLead, { id: 'h-title' })}
+  ${homes.map(([name, slug]) => `<h3 class="homes-name">${esc(name)} Vamiron, CZ</h3><ul class="homes" role="list">${[1, 2, 3, 4, 5].map((n) => {
+    const img = `domov-${slug}-${n}`; const full = largestJpg(img); const alt = `${name} Vamiron, CZ – ruská modrá kočka v novém domově (${n})`;
+    return `<li><button type="button" data-lightbox data-full="${full.src}" data-w="${full.w}" data-h="${full.h}" data-alt="${esc(alt)}" aria-label="${esc(t.ui.openPhoto)}: ${esc(alt)}">${picture(img, { alt, sizes: '(max-width: 760px) 46vw, 230px', cover: 1 })}</button></li>`;
+  }).join('')}</ul>`).join('')}
+</div></section>${lightboxDialog(t, T.homesTitle)}` : ''}
+<section class="section section--tight" aria-labelledby="v-title"><div class="container">
+  ${sectionHead('', T.videosTitle, T.videosLead(lp.videos.length + (lp.main ? 1 : 0)), { id: 'v-title' })}
+  <ul class="week-videos" role="list">${lp.videos.map((v) => `<li class="glass">${ytFacade(v.id, `${T.h1Fn(L)} – ${v.title}`, t)}<span>${esc(v.title)}</span></li>`).join('')}</ul>
+  <div class="ig-actions">${info ? ext(`https://www.youtube.com/playlist?list=${info.list}`, `${brand('youtube')}${esc(T.playlist)}`, { cls: 'btn btn--ghost' }) : ''}</div>
+  <p class="note">${esc(t.youtube.privacy)}</p>
+</div></section>
+<section class="section section--tight"><div class="container">
+  <div class="glass card-pad care-card"><h2>${esc(T.careTitle)}</h2><ul class="bullets care-list" role="list">${T.care.map((c) => `<li>${icon('check')}<span>${esc(c)}</span></li>`).join('')}</ul></div>
+</div></section>
+<nav class="section section--tight litter-nav" aria-label="${esc(T.all)}"><div class="container litter-nav-inner">
+  ${prev ? `<a class="btn btn--ghost" href="${pagePath(lang, `litter-${prev.letter}`)}">${icon('left')}${esc(T.prev)}: ${prev.letter}</a>` : '<span></span>'}
+  <a class="btn btn--ghost" href="${pagePath(lang, 'litters')}">${esc(T.all)}</a>
+  ${next ? `<a class="btn btn--ghost" href="${pagePath(lang, `litter-${next.letter}`)}">${esc(T.next)}: ${next.letter}${icon('right')}</a>` : '<span></span>'}
+</div></nav>`;
+};
+
+const littersHub = (lang, t) => {
+  const T = t.litterPage;
+  return `
+<section class="page-hero"><div class="container">
+  ${breadcrumbs(lang, 'litters', t)}
+  <h1>${esc(t.pages.litters.h1)}</h1>
+  <p class="lead">${esc(t.pages.litters.lead)}</p>
+</div></section>
+<section class="section section--tight"><div class="container">
+  <ul class="litter-hub" role="list">${[...litterPages].reverse().map((lp) => {
+    const info = litters.find((x) => x.letter === lp.letter);
+    return `<li><a class="litter-row glass" href="${pagePath(lang, `litter-${lp.letter}`)}">
+      <span class="litter-thumb"><img src="https://i.ytimg.com/vi/${info.thumb}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="litter-letter" aria-hidden="true">${lp.letter}</span></span>
+      <span class="litter-row-body"><strong>${esc(T.h1Fn(lp.letter))} · ${esc(fmtDate(lp.born, lang))}</strong>
+        <span>${esc(T.mother)} ${esc(lp.mother)} · ${esc(T.father)} ${esc(lp.father)}</span>
+        <span class="litter-names">${lp.kittens.map((k) => esc(k.name)).join(' · ')}</span>
+        <span class="litter-count">${icon('paw')}${esc(T.kittensNum(lp.kittens.length))} · ${lp.videos.length + (lp.main ? 1 : 0)} videí · ${esc(T.open)}${icon('arrow')}</span></span>
+    </a></li>`;
+  }).join('')}</ul>
+</div></section>` + catteriesSection(lang, t);
+};
+
+// ---------- stránky ----------
+// ---------- Články (blog) ----------
+const fmtArticleDate = (d, lang) => new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${d}T12:00:00`));
+const fillLinks = (html, lang) => html.replace(/\{\{(page|article):([^|}]+)\|([^}]+)\}\}/g, (_, kind, k, text) => `<a href="${pagePath(lang, kind === 'article' ? `article-${k}` : k)}">${text}</a>`);
+const wallpapers = (() => { try { return JSON.parse(readFileSync(new URL('../../data/wallpapers.json', import.meta.url), 'utf8')); } catch { return {}; } })();
+const mb = (b) => `${(b / 1048576).toFixed(1).replace('.', ',')} MB`;
+const wallpaperGallery = (set, t) => {
+  const W = t.blogPage.wp, data = wallpapers[set];
+  if (!data) return '';
+  const base = `/tapety/${set}/`;
+  return `<section class="wp-set" aria-labelledby="wp-${set}">
+  <div class="wp-head"><div><h2 id="wp-${set}">${esc(W[set].title)}</h2><p class="article-meta">${esc(W[set].meta(data.items.length))}</p></div>
+  <div class="wp-zips">${data.zips.map((z, i) => `<a class="btn btn--primary btn--sm" href="/tapety/${z.file}" download>${icon('download')}${esc(W.downloadAll)} <small>(${esc(W.part(i + 1, data.zips.length, z.from, z.to))}, ZIP ${mb(z.bytes)})</small></a>`).join('')}</div></div>
+  <ul class="wp-grid wp-grid--${set}" role="list">${data.items.map((it, i) => {
+    const alt = W.alt(set, i + 1);
+    return `<li class="wp-item"><button type="button" class="wp-thumb" data-lightbox data-full="${base}${it.file}" data-w="${it.w}" data-h="${it.h}" data-alt="${esc(alt)}" data-download="${it.file}" aria-label="${esc(W.preview)}: ${esc(alt)}"><img src="${base}nahled/${it.thumb}" alt="" width="${it.tw}" height="${it.th}" loading="lazy" decoding="async"></button>
+      <a class="wp-dl" href="${base}${it.file}" download>${icon('download')}${esc(W.download)} <small>${mb(it.bytes)}</small></a></li>`;
+  }).join('')}</ul>
+</section>`;
+};
+const articleBlock = (b, lang, t) => {
+  if (b.wallpapers) return wallpaperGallery(b.wallpapers, t);
+  if (b.h2) return `<h2>${esc(b.h2)}</h2>`;
+  if (b.h3) return `<h3>${esc(b.h3)}</h3>`;
+  if (b.p) return `<p>${fillLinks(b.p, lang)}</p>`;
+  if (b.quote) return `<blockquote>${fillLinks(b.quote, lang)}</blockquote>`;
+  if (b.note) return `<p class="article-note">${icon('alert')}<span>${fillLinks(b.note, lang)}</span></p>`;
+  if (b.ul) return `<ul class="article-list">${b.ul.map((x) => `<li>${fillLinks(x, lang)}</li>`).join('')}</ul>`;
+  if (b.ol) return `<ol class="article-list">${b.ol.map((x) => `<li>${fillLinks(x, lang)}</li>`).join('')}</ol>`;
+  return '';
+};
+const articleCard = (a, lang, t) => `<li><a class="article-card glass" href="${pagePath(lang, `article-${a.slug}`)}">
+  <span class="article-thumb">${picture(a.img, { alt: '', sizes: '(max-width: 760px) 92vw, 380px', cover: 16 / 9 })}</span>
+  <span class="article-card-body"><span class="article-meta"><span class="tag">${esc(a.tag)}</span>${a.date ? `<time datetime="${a.date}">${esc(fmtArticleDate(a.date, lang))}</time>` : ''}</span>
+  <strong>${esc(a.title)}</strong><span class="article-perex">${esc(a.perex)}</span><span class="article-more">${esc(t.blogPage.read)}${icon('arrow')}</span></span></a></li>`;
+const pageCard = (key, img, tag, lang, t) => `<li><a class="article-card glass" href="${pagePath(lang, key)}">
+  <span class="article-thumb">${picture(img, { alt: '', sizes: '(max-width: 760px) 92vw, 380px', cover: 16 / 9 })}</span>
+  <span class="article-card-body"><span class="article-meta"><span class="tag">${esc(tag)}</span></span>
+  <strong>${esc(t.pages[key].h1)}</strong><span class="article-perex">${esc(t.pages[key].lead)}</span><span class="article-more">${esc(t.blogPage.read)}${icon('arrow')}</span></span></a></li>`;
+const blogHub = (lang, t) => `
+<section class="page-hero"><div class="container">
+  ${breadcrumbs(lang, 'blog', t)}
+  <h1>${esc(t.pages.blog.h1)}</h1>
+  <p class="lead">${esc(t.pages.blog.lead)}</p>
+</div></section>
+<section class="section section--tight"><div class="container">
+  <ul class="article-grid" role="list">${pageCard('guide', 'kotatka-v-kosiku', t.blogPage.guideTag, lang, t)}${pageCard('breed', 'ruska-modra-zelene-oci', t.blogPage.breedTag, lang, t)}${articles.map((a) => articleCard(a, lang, t)).join('')}</ul>
+</div></section>
+<section class="section section--tight"><div class="container">${recBar(t)}</div></section>`;
+const articlePage = (a) => (lang, t) => {
+  const others = articles.filter((x) => x.slug !== a.slug).slice(0, 3);
+  return `
+<section class="page-hero page-hero--article"><div class="container article-wrap">
+  ${breadcrumbs(lang, `article-${a.slug}`, t)}
+  <p class="article-meta"><span class="tag">${esc(a.tag)}</span>${a.date ? `<time datetime="${a.date}">${esc(fmtArticleDate(a.date, lang))}</time>` : ''}</p>
+  <h1>${esc(a.title)}</h1>
+  <p class="lead">${esc(a.perex)}</p>
+</div></section>
+<div class="container litter-rec">${recBar(t)}</div>
+<article class="section section--tight"><div class="container article-wrap">
+  <figure class="article-figure glass">${picture(a.img, { alt: a.title, sizes: '(max-width: 860px) 92vw, 820px', imgCls: 'rounded' })}</figure>
+  <div class="prose article-body">${a.blocks.map((b) => articleBlock(b, lang, t)).join('\n')}</div>
+  <p><a class="btn btn--ghost" href="${pagePath(lang, 'blog')}">${icon('left')}${esc(t.blogPage.back)}</a></p>
+</div></article>
+<section class="section section--tight" aria-labelledby="rel-title"><div class="container">
+  ${sectionHead('', t.blogPage.related, '', { id: 'rel-title' })}
+  <ul class="article-grid" role="list">${others.map((x) => articleCard(x, lang, t)).join('')}</ul>
+</div></section>${a.blocks.some((b) => b.wallpapers) ? lightboxDialog(t, a.title) : ''}`;
+};
+
+export const pages = {
+  blog: blogHub,
+  ...Object.fromEntries(articles.map((a) => [`article-${a.slug}`, articlePage(a)])),
+  litters: littersHub,
+  ...Object.fromEntries(litterPages.map((lp) => [`litter-${lp.letter}`, litterPage(lp.letter)])),
+  home: (lang, t, ctx) =>
+    hero(lang, t) + catteriesSection(lang, t) + littersSection(lang, t) + gallerySection(t) +
+    youtubeSection(lang, t) + instagramSection(t, ctx.instagram) + coopSection(lang, t) +
+    why(t) + breedTeaser(lang, t) + guideTeaser(lang, t) + faqSection(t) + aboutTeaser(lang, t),
+
+  catteries: (lang, t) =>
+    pageHero(lang, 'catteries', t) +
+    `<section class="section section--tight" id="stanice" aria-label="${esc(t.catteries.h2)}"><div class="container">
+      <div class="grid grid-2 catteries catteries--two">${catteries.map((c) => catteryCard(c, t, 'h2')).join('')}</div>
+      ${t.catteries.note ? `<p class="disclaimer">${icon('info')}<span>${esc(t.catteries.note)}</span></p>` : ''}
+    </div></section>` +
+    why(t) +
+    `<section class="section section--tight"><div class="container split">
+      <div><h2 class="section-head">${esc(t.guideTeaser.h2)}</h2><a class="btn btn--ghost" href="${pagePath(lang, 'guide')}">${esc(t.guideTeaser.cta)}${icon('arrow')}</a></div>
+      <ul class="flags glass" role="list">${t.guideTeaser.items.map((x) => `<li>${icon('alert')}<span>${esc(x)}</span></li>`).join('')}</ul>
+    </div></section>`,
+
+  guide: (lang, t) =>
+    pageHero(lang, 'guide', t) +
+    `<section class="section section--tight" aria-labelledby="check-title"><div class="container">
+      <h2 id="check-title" class="section-head">${esc(t.guide.checklistTitle)}</h2>
+      <ol class="checklist grid grid-2" role="list">${t.guide.checklist.map((c, i) => `<li class="glass reveal"><span class="step-num" aria-hidden="true">${i + 1}</span><strong>${esc(c.t)}</strong><span>${esc(c.d)}</span></li>`).join('')}</ol>
+    </div></section>
+    <section class="section section--tight" aria-labelledby="red-title"><div class="container split">
+      <div><h2 id="red-title">${esc(t.guide.redFlagsTitle)}</h2></div>
+      <ul class="flags glass" role="list">${t.guide.redFlags.map((x) => `<li>${icon('alert')}<span>${esc(x)}</span></li>`).join('')}</ul>
+    </div></section>
+    <section class="section section--tight"><div class="container grid grid-2">
+      <div class="glass card-pad stack"><h2>${esc(t.guide.svsTitle)}</h2><p>${esc(t.guide.svsText)}</p><ul class="bullets" role="list">${t.guide.svsLinks.map((l) => `<li>${icon('external')}${ext(l.url, esc(l.label), { cls: 'link' })}</li>`).join('')}</ul></div>
+      <div class="glass card-pad stack"><h2>${esc(t.guide.nutritionTitle)}</h2><p>${esc(t.guide.nutritionText)}</p><ul class="bullets" role="list">${t.guide.nutrition.map((x) => `<li>${icon('check')}<span>${esc(x)}</span></li>`).join('')}</ul></div>
+    </div></section>` +
+    catteriesSection(lang, t) + faqSection(t),
+
+  breed: (lang, t) =>
+    pageHero(lang, 'breed', t) +
+    `<section class="section section--tight"><div class="container split">
+      <div class="stack-lg prose">${t.breed.sections.slice(0, 3).map((s) => `<div><h2>${esc(s.h2)}</h2>${s.p.map((p) => `<p>${p}</p>`).join('')}</div>`).join('')}</div>
+      <div class="stack">${traits(t)}${picture('ruska-modra-zelene-oci', { alt: t.images['ruska-modra-zelene-oci'], sizes: '(max-width: 860px) 92vw, 560px', cls: 'glass hero-frame' })}</div>
+    </div></section>
+    <section class="section section--tight"><div class="container split">
+      <div class="stack-lg prose">${t.breed.sections.slice(3).map((s) => `<div><h2>${esc(s.h2)}</h2>${s.p.map((p) => `<p>${p}</p>`).join('')}</div>`).join('')}</div>
+      <figure class="glass card-pad stack"><figcaption><h2>${esc(t.breed.statsTitle)}</h2></figcaption>
+        <ul class="bars" role="list">${(() => { const max = Math.max(...t.breed.stats.map((s) => s[1])); return t.breed.stats.map(([y, n]) => `<li><span>${y}</span><span class="bar bar-${Math.round((n / max) * 20)}" aria-hidden="true"></span><b>${n}</b></li>`).join(''); })()}</ul>
+        <p class="note">${esc(t.breed.statsNote)}</p></figure>
+    </div></section>` +
+    gallerySection(t) + catteriesSection(lang, t),
+
+  about: (lang, t) =>
+    pageHero(lang, 'about', t) +
+    `<section class="section section--tight about-contact" aria-labelledby="contact-title"><div class="container">
+      <div class="glass contact-bar"><h2 id="contact-title">${esc(t.about.contactTitle)}</h2>
+        <ul class="contact-links" role="list">
+          <li>${emailLink(t, '', { iconHtml: brand('mail') })}</li>
+          <li>${ext(site.social.instagram.url, `${brand('instagram')}<span>Instagram <small>@${esc(site.social.instagram.handle)}</small></span>`)}</li>
+          <li>${ext(site.social.facebook.url, `${brand('facebook')}<span>Facebook</span>`)}</li>
+          <li>${ext(site.social.youtube.url, `${brand('youtube')}<span>YouTube <small>${esc(site.social.youtube.handle)}</small></span>`)}</li>
+        </ul></div>
+    </div></section>
+    <section class="section section--tight"><div class="container grid grid-2">
+      ${t.about.cats.map((c) => `<article class="glass card-pad stack reveal about-cat">${picture(c.img, { alt: t.images[c.img], sizes: '(max-width: 640px) 92vw, 560px', imgCls: 'rounded' })}<h2>${esc(c.name)}</h2><ul class="pills" role="list">${c.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul><p>${esc(c.text)}</p>${c.article ? `<p><a class="link" href="${pagePath(lang, `article-${c.article}`)}">${esc(t.about.profileLink)}</a></p>` : ''}</article>`).join('')}
+    </div></section>
+    <section class="section section--tight"><div class="container split">
+      <div class="stack-lg prose">${t.about.sections.map((s) => `<div><h2>${esc(s.h2)}</h2>${s.p.map((p) => `<p>${p}</p>`).join('')}</div>`).join('')}</div>
+      <div class="stack">
+        <div class="glass card-pad stack"><h2>${esc(t.about.healthTitle)}</h2><ul class="pills" role="list">${t.about.health.map((h) => `<li>${esc(h)}</li>`).join('')}</ul></div>
+        <div class="glass card-pad stack"><h2>${esc(t.about.mediaTitle)}</h2><p>${esc(t.about.mediaText)}</p><p>${ext(t.about.mediaUrl, `${icon('external')}${esc(t.about.mediaLink)}`, { cls: 'link icon-link' })}</p></div>
+        <div class="glass card-pad stack"><h2>${esc(t.about.articlesTitle)}</h2><p>${esc(t.about.articlesText)}</p><p><a class="btn btn--ghost btn--sm" href="${pagePath(lang, 'blog')}">${esc(t.blogPage.all)}${icon('arrow')}</a></p></div>
+      </div>
+    </div></section>` +
+    catteriesSection(lang, t),
+
+  notFound: (lang, t) => `
+<section class="section notfound"><div class="container stack">
+  ${catEyes(t.footer.eyesLabel, 'footer-eyes center')}
+  <h1>${esc(t.pages.notFound.h1)}</h1>
+  <p class="lead center">${esc(t.pages.notFound.lead)}</p>
+  <div class="hero-ctas"><a class="btn btn--ghost" href="${pagePath(lang, 'home')}">${esc(t.pages.notFound.cta)}</a><a class="btn btn--primary" href="${pagePath(lang, 'catteries')}">${esc(t.ctaBar.button)}</a></div>
+</div></section>`,
+};

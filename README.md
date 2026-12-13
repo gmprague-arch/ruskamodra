@@ -1,0 +1,119 @@
+# ruskamodra – nový web (CZ verze, připravený na 9 jazyků)
+
+Statický web bez databáze a backendu. Hotový web je ve složce **`dist/`** – tu stačí nahrát na hosting.
+
+**Lighthouse (mobil, lokálně):** úvod 100 / 100 / 100 / 100, přenos cca 350 kB (původně cca 30 MB). CLS 0.
+
+---
+
+## Rychlý start
+
+Potřebujete jen [Node.js 20+](https://nodejs.org).
+
+```bash
+npm install          # jednou (stáhne sharp pro převod fotek)
+npm run images       # fotky z src/images-src → AVIF/WebP/JPEG v public/img (pár minut, nutné před prvním buildem)
+npm run build        # vygeneruje dist/ (pro hosting) a nahled/ (pro otevření z disku)
+npm run serve        # náhled na http://localhost:8080 (se stejnými bezpečnostními hlavičkami jako produkce)
+```
+
+Na Windows stačí totéž v PowerShellu ve složce projektu.
+
+### Jak si web prohlédnout
+
+- **Nejjednodušší:** dvojklik na `nahled/index.html`. Tahle kopie má relativní cesty a vložená písma,
+  takže funguje přímo z disku v jakémkoli prohlížeči.
+- **Složka `dist/` je určená k nahrání na hosting** (Cloudflare Pages). Z disku dvojklikem fungovat nebude,
+  protože používá cesty od kořene webu a přísné bezpečnostní hlavičky – to je správně.
+- Věrný náhled produkce: `npm run serve` a otevřít http://localhost:8080.
+
+---
+
+## Co kde upravit
+
+| Co | Soubor |
+|---|---|
+| Doména, jazyky, Instagram/YouTube/Facebook, e-mail, statistiky kanálu | `site.config.mjs` |
+| URL slugy pro všech 9 jazyků | `site.config.mjs` → `routes` |
+| Všechny české texty, SEO titulky, popisky, FAQ, alt texty | `src/i18n/cs.mjs` |
+| 3 doporučené stanice (odkazy, lokalita, odznaky) | `src/data/catteries.mjs` |
+| Vybraná YouTube videa | `src/data/videos.mjs` |
+| Fotogalerie | `src/data/gallery.mjs` + fotky do `src/images-src/` |
+| Design (barvy, sklo, odlesky) | `src/assets/css/main.css` |
+| Interaktivita (oči, lightbox, YouTube facade) | `src/assets/js/main.js` |
+
+Hledejte v souborech `TODO` – to jsou místa, kde chybí údaje.
+
+---
+
+## Přidání dalšího jazyka (EN, DE, SK, PL, RU, ES, PT, JA)
+
+1. Zkopírujte `src/i18n/cs.mjs` jako např. `src/i18n/en.mjs`.
+2. Přeložte **a lokalizujte** texty – klíčová slova podle toho, jak lidé v dané zemi hledají
+   (EN „Russian Blue kittens for sale“, DE „Russisch Blau Kitten kaufen“, PL „kot rosyjski niebieski hodowla“…).
+3. V `site.config.mjs` přepněte u jazyka `enabled: true`.
+4. Do `src/data/videos.mjs` doplňte titulky videí v daném jazyce (kanál je má).
+5. `npm run build` – automaticky vznikne `/en/…` se správnými slugy, hreflang maticí, sitemapou,
+   `og:locale` a přepínač jazyků bude vést na stejnou podstránku.
+
+Pozn. pro RU a JA: font Inter má cyrilici (stačí přidat soubory `inter-cyrillic-*` z @fontsource),
+nadpisový font Fraunces cyrilici ani japonštinu nemá – prohlížeč automaticky použije systémový patkový font.
+
+---
+
+## SEO
+
+- Kanonické URL, kompletní `hreflang` včetně `x-default`, `sitemap.xml` s `xhtml:link`, `robots.txt`.
+- JSON-LD: `Organization`, `WebSite`, `WebPage`/`CollectionPage`/`AboutPage`, `BreadcrumbList`,
+  `ItemList` (3 stanice), `VideoObject` (6 videí s datem a délkou z YouTube), `FAQPage` (na úvodu).
+- Open Graph + Twitter Card, obrázek 1200×630.
+- Ověření: <https://search.google.com/test/rich-results> a <https://validator.schema.org>.
+
+## Výkon
+
+- Fotky: AVIF → WebP → JPEG, `srcset` 400–1600 px, `width`/`height` (nulový CLS), `loading="lazy"`,
+  hero s `fetchpriority="high"`. EXIF/GPS se odstraňují.
+- YouTube **facade**: jen náhled + skleněné tlačítko Play, přehrávač z `youtube-nocookie.com` až po kliknutí.
+- Fonty hostované lokálně (GDPR), jen latin + latin-ext, `font-display: swap`.
+- Jeden CSS (27 kB) a jeden JS (7 kB) s hashem v názvu → roční cache.
+
+## Bezpečnost (cíl A+ na securityheaders.com)
+
+Build generuje hlavičky pro tři typy hostingu – použije se ten, který máte:
+
+- `dist/_headers` – **Cloudflare Pages** / Netlify (doporučeno, zdarma, HTTP/3, automatické HTTPS)
+- `dist/.htaccess` – Apache (Wedos, Forpsi, Active24…)
+- `dist/vercel.json` – Vercel
+
+Obsahují přísnou CSP (jen vlastní doména + `i.ytimg.com` pro náhledy + `youtube-nocookie.com` pro přehrávač),
+HSTS s `preload`, `nosniff`, `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `Referrer-Policy`,
+`Permissions-Policy` (kamera, mikrofon, poloha… zakázáno), COOP/CORP.
+Žádné inline skripty ani styly, žádné tokeny v prohlížeči, všechny externí odkazy mají `rel="noopener noreferrer"`.
+E-mail se skládá až v prohlížeči (ochrana proti botům).
+
+HSTS preload: až web poběží na HTTPS, přidejte doménu na <https://hstspreload.org>.
+
+## Instagram – nejnovější příspěvky
+
+`npm run instagram` stáhne 6 nejnovějších příspěvků **při buildu** (token nikdy není v prohlížeči),
+uloží náhledy lokálně jako WebP do `public/ig/` a build je zobrazí. Bez tokenu nebo když API neodpovídá
+se ukáže záložní galerie z vlastních fotek – web nikdy nespadne ani nezpomalí.
+
+Token: Meta for Developers → aplikace s produktem *Instagram API with Instagram Login* → long-lived token
+pro účet @vanesska_cat (musí být profesionální/creator účet). Lokálně: `IG_ACCESS_TOKEN=xxx npm run instagram`.
+
+## Automatické nasazení (volitelné)
+
+`_github/workflows/deploy.yml` (před nahráním na GitHub přejmenujte složku `_github` na `.github`) – po pushi na GitHub a každý den ráno: převede fotky, stáhne Instagram,
+obnoví token, sestaví web a nasadí na Cloudflare Pages. Secrets: `IG_ACCESS_TOKEN`, `CLOUDFLARE_API_TOKEN`,
+`CLOUDFLARE_ACCOUNT_ID`.
+
+## Licence fontů
+
+Inter a Fraunces – SIL Open Font License (viz `src/assets/fonts/LICENSE-*.txt`).
+
+## Google Analytics a cookie lišta
+
+- Měřicí ID je v `site.config.mjs` → `gaId` (převzato ze starého webu). Prázdná hodnota GA úplně vypne.
+- GA se **nenačte, dokud návštěvník neklikne „Povolit analytiku“** v cookie liště (GDPR). Volba se ukládá v `localStorage`, změnit ji jde odkazem „Nastavení cookies“ v patičce. Při odmítnutí se smažou cookies `_ga*`.
+- CSP v `_headers`, `.htaccess` a `vercel.json` povoluje Google jen tehdy, když je `gaId` vyplněné.

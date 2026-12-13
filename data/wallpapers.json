@@ -1,0 +1,814 @@
+{
+ "pc": {
+  "items": [
+   {
+    "file": "vamiron-tapeta-pc-001.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1309690,
+    "thumb": "vamiron-tapeta-pc-001.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-002.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1234384,
+    "thumb": "vamiron-tapeta-pc-002.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-003.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1357510,
+    "thumb": "vamiron-tapeta-pc-003.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-004.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1228372,
+    "thumb": "vamiron-tapeta-pc-004.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-005.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1113236,
+    "thumb": "vamiron-tapeta-pc-005.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-006.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1594277,
+    "thumb": "vamiron-tapeta-pc-006.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-007.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1608558,
+    "thumb": "vamiron-tapeta-pc-007.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-008.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1052758,
+    "thumb": "vamiron-tapeta-pc-008.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-009.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1218383,
+    "thumb": "vamiron-tapeta-pc-009.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-010.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1156985,
+    "thumb": "vamiron-tapeta-pc-010.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-011.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1214864,
+    "thumb": "vamiron-tapeta-pc-011.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-012.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1379503,
+    "thumb": "vamiron-tapeta-pc-012.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-013.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1392222,
+    "thumb": "vamiron-tapeta-pc-013.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-014.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1635901,
+    "thumb": "vamiron-tapeta-pc-014.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-015.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 800912,
+    "thumb": "vamiron-tapeta-pc-015.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-016.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1025847,
+    "thumb": "vamiron-tapeta-pc-016.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-017.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1367867,
+    "thumb": "vamiron-tapeta-pc-017.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-018.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1399143,
+    "thumb": "vamiron-tapeta-pc-018.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-019.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1414403,
+    "thumb": "vamiron-tapeta-pc-019.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-020.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1236073,
+    "thumb": "vamiron-tapeta-pc-020.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-021.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1634672,
+    "thumb": "vamiron-tapeta-pc-021.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-022.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 965720,
+    "thumb": "vamiron-tapeta-pc-022.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-023.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1466458,
+    "thumb": "vamiron-tapeta-pc-023.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-024.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1374249,
+    "thumb": "vamiron-tapeta-pc-024.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-025.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1391578,
+    "thumb": "vamiron-tapeta-pc-025.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-026.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1224576,
+    "thumb": "vamiron-tapeta-pc-026.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-027.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 850823,
+    "thumb": "vamiron-tapeta-pc-027.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-028.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1399516,
+    "thumb": "vamiron-tapeta-pc-028.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-029.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1000113,
+    "thumb": "vamiron-tapeta-pc-029.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-030.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1162361,
+    "thumb": "vamiron-tapeta-pc-030.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-031.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 880867,
+    "thumb": "vamiron-tapeta-pc-031.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-032.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1237811,
+    "thumb": "vamiron-tapeta-pc-032.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-033.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 775002,
+    "thumb": "vamiron-tapeta-pc-033.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-034.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1189507,
+    "thumb": "vamiron-tapeta-pc-034.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-035.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1416031,
+    "thumb": "vamiron-tapeta-pc-035.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-036.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1509997,
+    "thumb": "vamiron-tapeta-pc-036.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-037.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1631742,
+    "thumb": "vamiron-tapeta-pc-037.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-038.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1350825,
+    "thumb": "vamiron-tapeta-pc-038.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-039.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1472714,
+    "thumb": "vamiron-tapeta-pc-039.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-040.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1258583,
+    "thumb": "vamiron-tapeta-pc-040.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-041.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1391781,
+    "thumb": "vamiron-tapeta-pc-041.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-042.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1392410,
+    "thumb": "vamiron-tapeta-pc-042.webp",
+    "tw": 480,
+    "th": 270
+   },
+   {
+    "file": "vamiron-tapeta-pc-043.jpg",
+    "w": 1920,
+    "h": 1080,
+    "bytes": 1272331,
+    "thumb": "vamiron-tapeta-pc-043.webp",
+    "tw": 480,
+    "th": 270
+   }
+  ],
+  "zips": [
+   {
+    "file": "vamiron-tapety-pc-cast-1.zip",
+    "bytes": 23092702,
+    "count": 18,
+    "from": 1,
+    "to": 18
+   },
+   {
+    "file": "vamiron-tapety-pc-cast-2.zip",
+    "bytes": 23763915,
+    "count": 19,
+    "from": 19,
+    "to": 37
+   },
+   {
+    "file": "vamiron-tapety-pc-cast-3.zip",
+    "bytes": 8139422,
+    "count": 6,
+    "from": 38,
+    "to": 43
+   }
+  ]
+ },
+ "mobil": {
+  "items": [
+   {
+    "file": "vamiron-tapeta-mobil-001.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 927999,
+    "thumb": "vamiron-tapeta-mobil-001.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-002.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1042529,
+    "thumb": "vamiron-tapeta-mobil-002.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-003.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1050460,
+    "thumb": "vamiron-tapeta-mobil-003.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-004.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1136590,
+    "thumb": "vamiron-tapeta-mobil-004.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-005.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1124946,
+    "thumb": "vamiron-tapeta-mobil-005.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-006.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1022473,
+    "thumb": "vamiron-tapeta-mobil-006.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-007.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1451303,
+    "thumb": "vamiron-tapeta-mobil-007.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-008.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1082232,
+    "thumb": "vamiron-tapeta-mobil-008.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-009.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 929565,
+    "thumb": "vamiron-tapeta-mobil-009.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-010.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1125989,
+    "thumb": "vamiron-tapeta-mobil-010.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-011.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 984406,
+    "thumb": "vamiron-tapeta-mobil-011.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-012.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1053762,
+    "thumb": "vamiron-tapeta-mobil-012.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-013.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1015289,
+    "thumb": "vamiron-tapeta-mobil-013.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-014.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1048398,
+    "thumb": "vamiron-tapeta-mobil-014.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-015.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1393270,
+    "thumb": "vamiron-tapeta-mobil-015.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-016.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1038769,
+    "thumb": "vamiron-tapeta-mobil-016.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-017.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 878622,
+    "thumb": "vamiron-tapeta-mobil-017.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-018.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1011816,
+    "thumb": "vamiron-tapeta-mobil-018.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-019.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1212989,
+    "thumb": "vamiron-tapeta-mobil-019.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-020.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1162636,
+    "thumb": "vamiron-tapeta-mobil-020.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-021.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1091763,
+    "thumb": "vamiron-tapeta-mobil-021.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-022.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1064311,
+    "thumb": "vamiron-tapeta-mobil-022.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-023.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 821402,
+    "thumb": "vamiron-tapeta-mobil-023.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-024.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1140197,
+    "thumb": "vamiron-tapeta-mobil-024.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-025.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1042502,
+    "thumb": "vamiron-tapeta-mobil-025.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-026.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1017438,
+    "thumb": "vamiron-tapeta-mobil-026.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-027.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1028858,
+    "thumb": "vamiron-tapeta-mobil-027.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-028.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 931921,
+    "thumb": "vamiron-tapeta-mobil-028.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-029.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1012948,
+    "thumb": "vamiron-tapeta-mobil-029.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-030.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 883849,
+    "thumb": "vamiron-tapeta-mobil-030.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-031.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1058112,
+    "thumb": "vamiron-tapeta-mobil-031.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-032.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1002106,
+    "thumb": "vamiron-tapeta-mobil-032.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-033.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1024590,
+    "thumb": "vamiron-tapeta-mobil-033.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-034.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1067822,
+    "thumb": "vamiron-tapeta-mobil-034.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-035.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1294032,
+    "thumb": "vamiron-tapeta-mobil-035.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-036.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1001764,
+    "thumb": "vamiron-tapeta-mobil-036.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-037.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1198607,
+    "thumb": "vamiron-tapeta-mobil-037.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-038.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1304700,
+    "thumb": "vamiron-tapeta-mobil-038.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-039.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 921251,
+    "thumb": "vamiron-tapeta-mobil-039.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-040.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1041610,
+    "thumb": "vamiron-tapeta-mobil-040.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-041.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 1145811,
+    "thumb": "vamiron-tapeta-mobil-041.webp",
+    "tw": 300,
+    "th": 533
+   },
+   {
+    "file": "vamiron-tapeta-mobil-042.jpg",
+    "w": 1080,
+    "h": 1920,
+    "bytes": 910699,
+    "thumb": "vamiron-tapeta-mobil-042.webp",
+    "tw": 300,
+    "th": 533
+   }
+  ],
+  "zips": [
+   {
+    "file": "vamiron-tapety-mobil-cast-1.zip",
+    "bytes": 23853043,
+    "count": 22,
+    "from": 1,
+    "to": 22
+   },
+   {
+    "file": "vamiron-tapety-mobil-cast-2.zip",
+    "bytes": 20852881,
+    "count": 20,
+    "from": 23,
+    "to": 42
+   }
+  ]
+ }
+}

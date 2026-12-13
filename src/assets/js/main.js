@@ -1,0 +1,227 @@
+/* =============================================================
+   RUSKAMODRA – jediný skript webu (~4 kB min), bez knihoven.
+   Kompatibilní s přísnou CSP (žádný eval, žádné inline styly v HTML).
+   ============================================================= */
+(() => {
+  'use strict';
+  const doc = document.documentElement;
+  doc.classList.remove('no-js');
+  doc.classList.add('js');
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+
+  /* ---------- Header: stav při scrollu + mobilní menu ---------- */
+  const header = $('.site-header');
+  const stickyCta = $('.sticky-cta');
+  let ticking = false;
+  const onScroll = () => {
+    const y = window.scrollY;
+    header && header.classList.toggle('is-scrolled', y > 10);
+    stickyCta && stickyCta.classList.toggle('is-visible', y > 700);
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+  onScroll();
+
+  const toggle = $('.nav-toggle');
+  const nav = $('#site-nav');
+  if (toggle && nav) {
+    const setOpen = (open) => {
+      nav.dataset.open = String(open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => setOpen(nav.dataset.open !== 'true'));
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  }
+  // Rozbalovací menu (jazyky, vrhy): zavřít kliknutím mimo / Escape, na počítači otevřít najetím myší
+  const drops = $$('details.lang, details.drop');
+  document.addEventListener('click', (e) => {
+    drops.forEach((d) => { if (d.open && !d.contains(e.target)) d.removeAttribute('open'); });
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') drops.forEach((d) => d.removeAttribute('open')); });
+  const hoverMq = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1280px)');
+  drops.forEach((d) => {
+    let timer;
+    d.addEventListener('mouseenter', () => { if (!hoverMq.matches) return; clearTimeout(timer); drops.forEach((o) => o !== d && o.removeAttribute('open')); d.open = true; });
+    d.addEventListener('mouseleave', () => { if (!hoverMq.matches) return; timer = setTimeout(() => d.removeAttribute('open'), 220); });
+  });
+
+  /* ---------- E-mail chráněný proti botům ---------- */
+  $$('[data-mail-u]').forEach((el) => {
+    const addr = `${el.dataset.mailU}@${el.dataset.mailD}`;
+    el.setAttribute('href', `mailto:${addr}${el.dataset.mailS ? `?subject=${encodeURIComponent(el.dataset.mailS)}` : ''}`);
+    const label = el.querySelector('[data-mail-label]');
+    if (label) label.textContent = addr;
+  });
+
+  /* ---------- YouTube náhledy: maxres nemusí existovat → fallback na hqdefault ---------- */
+  $$('img[data-fallback]').forEach((img) => {
+    const swap = () => { if (img.dataset.fallback) { img.src = img.dataset.fallback; delete img.dataset.fallback; } };
+    img.addEventListener('error', swap);
+    img.addEventListener('load', () => { if (img.naturalWidth > 0 && img.naturalWidth <= 120) swap(); });
+    if (img.complete && img.naturalWidth > 0 && img.naturalWidth <= 120) swap();
+  });
+
+  /* ---------- Cookie lišta + Google Analytics (načte se AŽ po souhlasu) ---------- */
+  (() => {
+    const box = document.getElementById('consent');
+    if (!box) return;
+    const id = box.dataset.ga;
+    const KEY = 'rm-consent';
+    let state = null;
+    try { state = localStorage.getItem(KEY); } catch { /* soukromý režim */ }
+    const loadGa = () => {
+      if (window.__gaLoaded || !/^G-[A-Z0-9]+$/.test(id)) return;
+      window.__gaLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', id, { anonymize_ip: true });
+      const sc = document.createElement('script');
+      sc.async = true;
+      sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+      document.head.appendChild(sc);
+    };
+    const clearGa = () => {
+      const host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_ga/.test(n)).forEach((n) => {
+        ['; domain=.' + host, '; domain=' + host, ''].forEach((d) => { document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d; });
+      });
+    };
+    const set = (v) => {
+      try { localStorage.setItem(KEY, v); } catch { /* ignore */ }
+      box.hidden = true;
+      if (v === 'granted') loadGa();
+      else { clearGa(); if (window.__gaLoaded) location.reload(); }
+    };
+    box.querySelectorAll('[data-consent]').forEach((b) => b.addEventListener('click', () => set(b.dataset.consent)));
+    document.querySelectorAll('[data-consent-open]').forEach((b) => b.addEventListener('click', () => {
+      box.hidden = false;
+      box.querySelector('[data-consent="granted"]').focus();
+    }));
+    if (state === 'granted') loadGa();
+    else if (state !== 'denied') box.hidden = false;
+  })();
+
+  /* ---------- YouTube facade (lite-youtube princip) ---------- */
+  $$('a.yt[data-yt]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return; // nová záložka = normální odkaz
+      e.preventDefault();
+      const id = a.dataset.yt;
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+      iframe.title = a.dataset.title || 'YouTube video';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      const wrap = document.createElement('div');
+      wrap.className = a.className; // zachová zaoblení (např. yt--promo)
+      wrap.appendChild(iframe);
+      a.replaceWith(wrap);
+      iframe.focus();
+    });
+  });
+
+  /* ---------- Lightbox (nativní <dialog>) ---------- */
+  const dialog = $('#lightbox');
+  const items = $$('[data-lightbox]');
+  if (dialog && items.length && typeof dialog.showModal === 'function') {
+    const img = $('img', dialog);
+    const cap = $('figcaption', dialog);
+    let index = 0;
+    const show = (i) => {
+      index = (i + items.length) % items.length;
+      const it = items[index];
+      img.src = it.dataset.full;
+      img.alt = it.dataset.alt || '';
+      img.width = Number(it.dataset.w) || 1200;
+      img.height = Number(it.dataset.h) || 1200;
+      cap.textContent = it.dataset.alt || '';
+      const dl = $('.lb-dl', dialog);
+      if (dl) {
+        dl.hidden = !it.dataset.download;
+        if (it.dataset.download) { dl.href = it.dataset.full; dl.setAttribute('download', it.dataset.download); }
+      }
+    };
+    items.forEach((btn, i) => btn.addEventListener('click', () => { show(i); dialog.showModal(); }));
+    $('.lb-prev', dialog).addEventListener('click', () => show(index - 1));
+    $('.lb-next', dialog).addEventListener('click', () => show(index + 1));
+    $('.lb-close', dialog).addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+    let sx = null; // swipe na mobilu
+    dialog.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    dialog.addEventListener('touchend', (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+      sx = null;
+    }, { passive: true });
+  }
+
+  /* ---------- Reveal on scroll + trait bary ---------- */
+  const revealEls = $$('.reveal, .traits');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-in'));
+  }
+
+  /* ---------- Kočičky: mrkání v různém rytmu a oči, které se pořád rozhlížejí ---------- */
+  const eyes = $$('.cat-eyes');
+  if (!eyes.length || reduceMotion) return;
+  eyes.forEach((svg, n) => {
+    svg.style.setProperty('--blink-delay', `${(-(n * 3.7) % 11).toFixed(2)}s`);
+    svg.style.setProperty('--blink-dur', `${(10 + (n % 4) * 1.5).toFixed(2)}s`);
+  });
+  const visible = new Set();
+  const eio = new IntersectionObserver((entries) => {
+    entries.forEach((en) => (en.isIntersecting ? visible.add(en.target) : visible.delete(en.target)));
+  });
+  eyes.forEach((e) => eio.observe(e));
+  const look = (svg, x, y) => $$('.pupil', svg).forEach((p) => { p.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`; });
+  let px = 0, py = 0, pending = false, lastMove = -1e9;
+  // Bez myši (nebo na mobilu) se kočička sama rozhlíží: krátký pohled jinam, pak zase dopředu
+  const idle = new WeakMap();
+  setInterval(() => {
+    if (document.hidden || performance.now() - lastMove < 2500) return;
+    const now = performance.now();
+    visible.forEach((svg) => {
+      const next = idle.get(svg) || 0;
+      if (now < next) return;
+      const center = Math.random() < 0.3;
+      const a = Math.random() * Math.PI * 2, d = 0.45 + Math.random() * 0.55;
+      look(svg, center ? 0 : Math.cos(a) * 5 * d, center ? 0 : Math.sin(a) * 3.5 * d);
+      idle.set(svg, now + 900 + Math.random() * 2200);
+    });
+  }, 250);
+  if (!finePointer) return;
+  // Myš: oči sledují kurzor
+  const update = () => {
+    pending = false;
+    visible.forEach((svg) => {
+      $$('.pupil', svg).forEach((p) => {
+        const r = p.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const a = Math.atan2(py - cy, px - cx);
+        const d = Math.min(1, Math.hypot(px - cx, py - cy) / 300);
+        p.style.transform = `translate(${(Math.cos(a) * 5 * d).toFixed(2)}px, ${(Math.sin(a) * 3.5 * d).toFixed(2)}px)`;
+      });
+    });
+  };
+  window.addEventListener('pointermove', (e) => {
+    px = e.clientX; py = e.clientY; lastMove = performance.now();
+    if (!pending && visible.size) { pending = true; requestAnimationFrame(update); }
+  }, { passive: true });
+})();

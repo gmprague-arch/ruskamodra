@@ -1,0 +1,374 @@
+{
+  "adele-ruska-modra": {
+    "width": 916,
+    "height": 918,
+    "ratio": 0.9978,
+    "widths": [
+      400,
+      800,
+      916
+    ]
+  },
+  "clanek-prodej": {
+    "width": 900,
+    "height": 898,
+    "ratio": 1.0022,
+    "widths": [
+      400,
+      800,
+      900
+    ]
+  },
+  "clanek-socializace": {
+    "width": 1920,
+    "height": 673,
+    "ratio": 2.8529,
+    "widths": [
+      400,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "clanek-tapety": {
+    "width": 1920,
+    "height": 1080,
+    "ratio": 1.7778,
+    "widths": [
+      400,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "domov-alexander-1": {
+    "width": 700,
+    "height": 700,
+    "ratio": 1,
+    "widths": [
+      400,
+      700
+    ]
+  },
+  "domov-alexander-2": {
+    "width": 700,
+    "height": 700,
+    "ratio": 1,
+    "widths": [
+      400,
+      700
+    ]
+  },
+  "domov-alexander-3": {
+    "width": 700,
+    "height": 700,
+    "ratio": 1,
+    "widths": [
+      400,
+      700
+    ]
+  },
+  "domov-alexander-4": {
+    "width": 700,
+    "height": 700,
+    "ratio": 1,
+    "widths": [
+      400,
+      700
+    ]
+  },
+  "domov-alexander-5": {
+    "width": 700,
+    "height": 700,
+    "ratio": 1,
+    "widths": [
+      400,
+      700
+    ]
+  },
+  "domov-amos-1": {
+    "width": 700,
+    "height": 700,
+    "ratio": 1,
+    "widths": [
+      400,
+      700
+    ]
+  },
+  "domov-amos-2": {
+    "width": 700,
+    "height": 700,
+    "ratio": 1,
+    "widths": [
+      400,
+      700
+    ]
+  },
+  "domov-amos-3": {
+    "width": 700,
+    "height": 700,
+    "ratio": 1,
+    "widths": [
+      400,
+      700
+    ]
+  },
+  "domov-amos-4": {
+    "width": 700,
+    "height": 700,
+    "ratio": 1,
+    "widths": [
+      400,
+      700
+    ]
+  },
+  "domov-amos-5": {
+    "width": 700,
+    "height": 700,
+    "ratio": 1,
+    "widths": [
+      400,
+      700
+    ]
+  },
+  "domov-cathleen-1": {
+    "width": 700,
+    "height": 700,
+    "ratio": 1,
+    "widths": [
+      400,
+      700
+    ]
+  },
+  "domov-cathleen-2": {
+    "width": 700,
+    "height": 700,
+    "ratio": 1,
+    "widths": [
+      400,
+      700
+    ]
+  },
+  "domov-cathleen-3": {
+    "width": 700,
+    "height": 700,
+    "ratio": 1,
+    "widths": [
+      400,
+      700
+    ]
+  },
+  "domov-cathleen-4": {
+    "width": 700,
+    "height": 700,
+    "ratio": 1,
+    "widths": [
+      400,
+      700
+    ]
+  },
+  "domov-cathleen-5": {
+    "width": 700,
+    "height": 700,
+    "ratio": 1,
+    "widths": [
+      400,
+      700
+    ]
+  },
+  "domov-cliff-1": {
+    "width": 967,
+    "height": 967,
+    "ratio": 1,
+    "widths": [
+      400,
+      800,
+      967
+    ]
+  },
+  "domov-cliff-2": {
+    "width": 857,
+    "height": 857,
+    "ratio": 1,
+    "widths": [
+      400,
+      800,
+      857
+    ]
+  },
+  "domov-cliff-3": {
+    "width": 888,
+    "height": 888,
+    "ratio": 1,
+    "widths": [
+      400,
+      800,
+      888
+    ]
+  },
+  "domov-cliff-4": {
+    "width": 1028,
+    "height": 1028,
+    "ratio": 1,
+    "widths": [
+      400,
+      800,
+      1028
+    ]
+  },
+  "domov-cliff-5": {
+    "width": 895,
+    "height": 895,
+    "ratio": 1,
+    "widths": [
+      400,
+      800,
+      895
+    ]
+  },
+  "kotatka-na-dece": {
+    "width": 913,
+    "height": 723,
+    "ratio": 1.2628,
+    "widths": [
+      400,
+      800,
+      913
+    ]
+  },
+  "kotatka-na-skrabadle": {
+    "width": 913,
+    "height": 534,
+    "ratio": 1.7097,
+    "widths": [
+      400,
+      800,
+      913
+    ]
+  },
+  "kotatka-ruska-modra-hero": {
+    "width": 1360,
+    "height": 1326,
+    "ratio": 1.0256,
+    "widths": [
+      400,
+      800,
+      1200,
+      1360
+    ]
+  },
+  "kotatka-s-obojky": {
+    "width": 905,
+    "height": 723,
+    "ratio": 1.2517,
+    "widths": [
+      400,
+      800,
+      905
+    ]
+  },
+  "kotatka-v-kosiku": {
+    "width": 1080,
+    "height": 1080,
+    "ratio": 1,
+    "widths": [
+      400,
+      800,
+      1080
+    ]
+  },
+  "kotatka-v-pelisku": {
+    "width": 1920,
+    "height": 673,
+    "ratio": 2.8529,
+    "widths": [
+      400,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "kote-s-detmi-socializace": {
+    "width": 700,
+    "height": 700,
+    "ratio": 1,
+    "widths": [
+      400,
+      700
+    ]
+  },
+  "ruska-modra-na-cervenem": {
+    "width": 1500,
+    "height": 750,
+    "ratio": 2,
+    "widths": [
+      400,
+      800,
+      1200,
+      1500
+    ]
+  },
+  "ruska-modra-portret": {
+    "width": 1500,
+    "height": 750,
+    "ratio": 2,
+    "widths": [
+      400,
+      800,
+      1200,
+      1500
+    ]
+  },
+  "ruska-modra-vanoce": {
+    "width": 700,
+    "height": 700,
+    "ratio": 1,
+    "widths": [
+      400,
+      700
+    ]
+  },
+  "ruska-modra-zelene-oci": {
+    "width": 1398,
+    "height": 1394,
+    "ratio": 1.0029,
+    "widths": [
+      400,
+      800,
+      1200,
+      1398
+    ]
+  },
+  "spici-ruska-modra-s-kotetem": {
+    "width": 1900,
+    "height": 1900,
+    "ratio": 1,
+    "widths": [
+      400,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "tri-kotatka-ruske-modre": {
+    "width": 905,
+    "height": 533,
+    "ratio": 1.6979,
+    "widths": [
+      400,
+      800,
+      905
+    ]
+  },
+  "vanessa-ruska-modra": {
+    "width": 1240,
+    "height": 1156,
+    "ratio": 1.0727,
+    "widths": [
+      400,
+      800,
+      1200,
+      1240
+    ]
+  }
+}

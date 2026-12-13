@@ -1,0 +1,19 @@
+{
+  "name": "ruskamodra-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Statický vícejazyčný web ruskamodra – ruská modrá koťátka, doporučené chovatelské stanice",
+  "scripts": {
+    "images": "node scripts/optimize-images.mjs",
+    "tapety": "node scripts/wallpapers.mjs",
+    "instagram": "node scripts/fetch-instagram.mjs",
+    "build": "node scripts/build.mjs",
+    "all": "npm run images && npm run instagram && npm run build",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}
