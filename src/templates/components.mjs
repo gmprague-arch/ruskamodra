@@ -208,7 +208,7 @@ export const header = (lang, key, t) => {
     .join('');
   return `<header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="${pagePath(lang, 'home')}">${logoSvg()}<span class="brand-text"><span class="brand-name">${esc(site.brand)}</span><span class="brand-sub">${esc(t.schema.breed)}</span></span></a>
+    <a class="brand" href="${pagePath(lang, 'home')}">${logoSvg()}<span class="brand-text"><span class="brand-name">${esc(site.brand).replace(',', '<span class="brand-comma">,</span>')}</span><span class="brand-sub">${esc(t.schema.breed)}</span></span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">${icon('menu')}<span class="sr-only">${esc(t.ui.menu)}</span></button>
     <nav class="nav" id="site-nav" aria-label="${esc(t.ui.mainNav)}" data-open="false">
       <ul class="nav-list" role="list">${navItems}<li><a href="${pagePath(lang, 'home')}#spoluprace">${esc(t.ui.coopNav)}</a></li></ul>

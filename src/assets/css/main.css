@@ -1077,3 +1077,4 @@ p { text-wrap: pretty; }
   88% { transform: scaleY(1); animation-timing-function: linear; }
   91% { transform: scaleY(1); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
 }
+.brand-name .brand-comma{font-family:var(--font);font-weight:500;margin-right:.08em}
