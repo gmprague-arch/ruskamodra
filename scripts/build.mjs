@@ -16,6 +16,7 @@ import { articles } from '../src/data/articles.mjs';
 import { litterPages } from '../src/data/litter-pages.mjs';
 import { esc, enabledLangs, pagePath, absUrl, header, footer } from '../src/templates/components.mjs';
 import { pages } from '../src/templates/pages.mjs';
+import { redirects } from '../src/data/redirects.mjs';
 import { schemaFor } from '../src/templates/schema.mjs';
 
 const DIST = 'dist';
@@ -278,6 +279,15 @@ await writeFile(join(DIST, 'vercel.json'), JSON.stringify({
     ...['/assets/(.*)', '/img/(.*)', '/fonts/(.*)', '/ig/(.*)'].map((source) => ({ source, headers: [{ key: 'Cache-Control', value: CACHE_LONG }] })),
   ],
 }, null, 2));
+
+// ---------- PŘESMĚROVÁNÍ STARÝCH ADRES ----------
+for (const [from, key] of Object.entries(redirects)) {
+  const to = pagePath('cs', key);
+  const file = join(DIST, from.endsWith('/') ? `${from}index.html` : from);
+  if (existsSync(file)) continue; // nikdy nepřepsat skutečnou stránku
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, `<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>Stránka se přesunula</title><meta name="robots" content="noindex"><link rel="canonical" href="${absUrl(to)}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><p>Stránka se přesunula: <a href="${to}">${absUrl(to)}</a></p></body></html>\n`);
+}
 
 // ---------- NÁHLED BEZ SERVERU (složka nahled/ – otevřít dvojklikem nahled/index.html) ----------
 // Produkční dist/ používá absolutní cesty (/img/…), které při otevření souboru z disku (file://)

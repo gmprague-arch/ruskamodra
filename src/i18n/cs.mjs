@@ -176,7 +176,7 @@ export default {
   catteries: {
     eyebrow: 'Doporučujeme',
     h2: 'Ověřené a doporučené chovatelské stanice',
-    lead: 'Dvě stanice, kterým bychom svěřili vlastní kotě. Napište jim přímo – odpoví vám chovatelky, ne prostředník.',
+    lead: 'Dvě stanice, kterým bychom svěřili vlastní kotě. Napište jim přímo – odpoví vám přímo chovatelé, ne prostředník.',
     region: 'Česká republika',
     cta: { web: 'Kontaktovat stanici', facebook: 'Napsat na Facebooku', instagram: 'Napsat na Instagramu' },
     badges: {
@@ -202,7 +202,7 @@ export default {
   // kontextová doporučovací lišta (u galerie, videí, v patičce)
   recBar: {
     title: 'Chcete takové koťátko domů?',
-    text: 'Ozvěte se přímo chovatelkám z našich doporučených stanic. Rády vám koťátka ukážou a se vším poradí.',
+    text: 'Ozvěte se přímo chovatelům z našich doporučených stanic. Rádi vám koťátka ukážou a se vším poradí.',
   },
 
   breedTeaser: {
@@ -278,6 +278,9 @@ export default {
     guideTag: 'Průvodce',
     breedTag: 'Plemeno',
     related: 'Další články',
+    profileTitle: 'Profil',
+    littersTitle: 'Vrhy',
+    littersLead: (name) => `Všechny vrhy, které ${name} přivedla na svět. Každý má vlastní stránku s videi a tabulkou vah.`,
     wp: {
       pc: { title: 'Tapety pro počítač', meta: (n) => `${n} tapet · 1920 × 1080 px (Full HD, 16 : 9)` },
       mobil: { title: 'Tapety pro mobil', meta: (n) => `${n} tapet · 1080 × 1920 px (na výšku)` },

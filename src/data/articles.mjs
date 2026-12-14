@@ -186,18 +186,22 @@ export const articles = [
     title: 'Vanessa ❤️ – ruská modrá kočka, zakladatelka stanice',
     description: 'Vanessa, ruská modrá kočka s rodokmenem FIFe, narozená 24. 9. 2015 – zakladatelka chovatelské stanice VAMIRON, CZ a maminka vrhů A, B a D.',
     perex: 'Narozena 24. 9. 2015, FIFe rodokmen, kastrovaná. Zakladatelka naší stanice a maminka vrhů A, B a D.',
-    blocks: [
-      { p: 'Vanesska už má za sebou svou chovnou kariéru a je kastrovaná, ale nebojte, u nás rozhodně nezapadne do zapomnění. Nebude prodána ani darována, protože patřila a vždycky bude patřit do naší rodiny. My své kočky neměníme jako sezónní dekorace a nestavíme na filozofii „odsloužila, šup s ní pryč“. Na rozdíl od některých jiných stanic, kde poslední vrh znamená poslední šanci, se o naše kočičí členy rodiny staráme s láskou – bez výjimek a do konce jejich života. 😊' },
-      { ul: [
+    profile: {
+      name: 'Vanessa',
+      facts: [
         `Narozena: 24. 9. 2015, rodokmen ${ext('http://fifeweb.org/', 'FIFe')} (digitální rodokmen více než 10 generací k dispozici)`,
         'Plemeno: RUS, ruská modrá',
         'Pohlaví: kočka',
         'Testy: FIV, FeLV, Streptococcus canis, Chlamydophila, Mycoplasma, Colorpoint genotype C/C',
         'Váha: 2,9 kg',
-      ] },
+      ],
+      litters: ['A', 'B', 'D'],
+      ig: { url: 'https://www.instagram.com/explore/tags/vanesska_cat/', text: 'Všechny fotky Vanessky (včetně aktuálních) najdete na Instagramu' },
+    },
+    blocks: [
+      { p: 'Vanesska už má za sebou svou chovnou kariéru a je kastrovaná, ale nebojte, u nás rozhodně nezapadne do zapomnění. Nebude prodána ani darována, protože patřila a vždycky bude patřit do naší rodiny. My své kočky neměníme jako sezónní dekorace a nestavíme na filozofii „odsloužila, šup s ní pryč“. Na rozdíl od některých jiných stanic, kde poslední vrh znamená poslední šanci, se o naše kočičí členy rodiny staráme s láskou – bez výjimek a do konce jejich života. 😊' },
       { p: 'Když byla ještě malé koťátko, budila se kolem 4:30, protože si chtěla hrát a loudila o pozornost. Po cca 6–7 měsících se vše změnilo a Vanesska vstává až s námi. Vanesska ráda aportuje myšku, hrdě ji nosí ukazovat a čeká na další hod. Když už ji to nebaví, rozhlédne se, na které natažené nohy skočí, a přitiskne se. Vanesska rozhodně není samotářská, vyhledává společnost, ať jsme kdekoliv – v pracovně, kuchyni, obýváku, ložnici atd. Vždy si najde místo, kde se uvelebí, a i když spí, má přehled o našem pohybu. Večer většinou spinká na peřině v posteli :-)' },
       { p: 'Vanessa je mazlivá kočička, která je hravá a přitulená (k cizím lidem odměřená, a když má koťátka, je to velká ochranitelka). Vanesska je velmi starostlivá maminka a po celou dobu se o koťátka vzorně stará. Ráda si sedá na parapet a pozoruje ruch na ulici. Pokud na okně uvidí masařku, je o zábavu postaráno. Občas má povídavou ve formě mňoukání, kdy si říká o pohlazení, aportování nebo pamlsek.' },
-      { p: `${ext('https://www.instagram.com/explore/tags/vanesska_cat/', 'Všechny fotky Vanessky (včetně aktuálních) najdete na Instagramu')}` },
     ],
   },
   {
@@ -208,15 +212,21 @@ export const articles = [
     title: 'Adele Vamiron, CZ ❤️ – ruská modrá kočka',
     description: 'Adele Vamiron, CZ, ruská modrá kočka z prvního vrhu Vanessy (narozena 10. 2. 2017), maminka vrhů C, E, F, G a H.',
     perex: 'Narozena 10. 2. 2017 v prvním vrhu Vanessy. Maminka vrhů C, E, F, G a H.',
+    profile: {
+      name: 'Adele',
+      facts: [
+        `Narozena: 10. 2. 2017, rodokmen ${ext('http://fifeweb.org/', 'FIFe')} + digitální rodokmen více než 10 generací`,
+        'Plemeno: RUS, ruská modrá',
+        'Pohlaví: kočka',
+        'Testy: FIV, FeLV, Streptococcus canis, Chlamydophila, Mycoplasma, Herpesvirus, M. haemofelis, Colorpoint C/C',
+        'Váha: 3,3 kg',
+      ],
+      litters: ['C', 'E', 'F', 'G', 'H'],
+    },
     blocks: [
       { p: 'Ruská modrá kočka z prvního vrhu Vanessy, matka vrhů C, E, F, G a H.' },
       { p: 'Adélka je už kastrovaná, protože si poctivě odsloužila svou chovnou kariéru. Ale nebojte, u nás rozhodně nezapadne! Nebude prodána ani darována, protože je a vždycky bude součástí naší rodiny.' },
       { p: 'Adele Vamiron, CZ je naše Adélka. Od začátku byla Adéla mezi sourozenci rebelka a hlavní organizátorka všech lumpáren. Adélka je velmi temperamentní kočička, ale má velmi milou a přítulnou povahu. Není urážlivá ani vzteklá.' },
-      { ul: [
-        `Narozena: 10. 2. 2017, rodokmen ${ext('http://fifeweb.org/', 'FIFe')} + digitální rodokmen více než 10 generací`,
-        'Plemeno: RUS, ruská modrá · Pohlaví: kočka · Váha: 3,3 kg',
-        'Zdravotní testy: FIV, FeLV, Streptococcus canis, Chlamydophila, Mycoplasma, Herpesvirus, M. haemofelis, Colorpoint C/C',
-      ] },
     ],
   },
   {

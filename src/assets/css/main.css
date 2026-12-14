@@ -1080,3 +1080,49 @@ p { text-wrap: pretty; }
 .brand-name .brand-comma{font-family:var(--font);font-weight:500;margin-right:.08em}
 .trust--3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 560px) { .trust--3 { grid-template-columns: 1fr; } .trust--3 div { padding: .8rem; } }
+
+/* ===== Kolo 11 ===== */
+/* doporučovací lišta – výraznější */
+.recbar { border: 1px solid rgba(52, 211, 153, 0.45); background: linear-gradient(135deg, rgba(52, 211, 153, 0.12), rgba(15, 21, 34, 0.6) 55%); box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.08), 0 18px 44px -22px rgba(52, 211, 153, 0.45); }
+.recbar-icon { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.5); }
+.recbar-text strong { font-size: 1.12rem; color: #f4f8fd; }
+.litter-rec { margin-block: clamp(1.5rem, 3vw, 2.5rem); }
+
+/* barvy koťátek podle pohlaví */
+.dot-m0 { background: #34D399; } .dot-m1 { background: #60A5FA; } .dot-m2 { background: #2DD4BF; } .dot-m3 { background: #8FA8C8; }
+.dot-f0 { background: #F08FB0; } .dot-f1 { background: #FB923C; } .dot-f2 { background: #F87171; } .dot-f3 { background: #E879F9; } .dot-f4 { background: #F4B860; }
+
+/* rodiče: stejné rozložení, holky růžově, kluci modře */
+.family-grid .parent { padding: 0; }
+.family-grid .parent .parent-link { min-height: 100%; }
+.parent--f { background: rgba(240, 143, 176, 0.08) !important; border-color: rgba(240, 143, 176, 0.32) !important; }
+.parent--m { background: rgba(96, 165, 250, 0.08) !important; border-color: rgba(96, 165, 250, 0.32) !important; }
+.parent--f .icon-chip { color: #F08FB0; background: rgba(240, 143, 176, 0.14); border-color: rgba(240, 143, 176, 0.45); }
+.parent--m .icon-chip { color: #60A5FA; background: rgba(96, 165, 250, 0.14); border-color: rgba(96, 165, 250, 0.45); }
+div.parent-link:hover { background: none; }
+
+/* články přes celou šířku */
+.article-main { padding: clamp(1.2rem, 3vw, 2.2rem); }
+.article-main .article-body > :first-child { margin-top: 0; }
+.article-layout { display: grid; gap: clamp(1rem, 2.4vw, 1.75rem); align-items: start; }
+.article-aside { display: grid; gap: clamp(1rem, 2.4vw, 1.5rem); }
+@media (min-width: 1000px) {
+  .article-layout { grid-template-columns: 1.55fr 1fr; }
+  .article-aside { position: sticky; top: 6rem; }
+}
+.article-layout .article-figure { margin: 0; }
+.article-layout .article-figure img { max-height: none; aspect-ratio: 1 / 1; object-fit: cover; }
+.article-figure--cat img { object-position: 50% 78%; }
+@media (max-width: 999px) { .article-layout .article-figure img { aspect-ratio: 4 / 3; } }
+.profile-card h2 { font-size: clamp(1.1rem, 1.5vw, 1.3rem); margin-bottom: .8rem; }
+.profile-facts { display: grid; gap: .1rem; margin: 0; }
+.profile-facts > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .8rem; padding: .55rem 0; border-top: 1px solid rgba(200, 216, 234, 0.1); }
+.profile-facts > div:first-child { border-top: 0; }
+.profile-facts dt { color: var(--muted); font-size: .9rem; }
+.profile-facts dd { margin: 0; font-size: .95rem; }
+.profile-facts a { color: var(--silver-2); }
+.article-ig { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(200, 216, 234, 0.12); }
+.article-ig .btn { white-space: normal; text-align: left; gap: .7rem; }
+.article-ig .btn .brand-logo { flex: none; }
+.litter-nav-inner--center { justify-content: center; }
+.page-hero--article .article-meta { margin-top: .8rem; }
