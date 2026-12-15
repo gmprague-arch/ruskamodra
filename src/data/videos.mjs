@@ -92,7 +92,7 @@ export const litters = [
   { letter: 'D', year: 2019, born: '10. 2. 2019', mother: 'Vanessa', kittens: 3, videos: 28, list: 'PLBr0vR-ivW8RvwESVKuzHe_N-t3fvTcOq', thumb: 'wYAF4Nv5onQ' },
   { letter: 'C', year: 2018, born: '30. 6. 2018', mother: 'Adele', kittens: 3, videos: 24, list: 'PLBr0vR-ivW8RUoNouZiGO4gkwbk_uOUyG', thumb: 'zm9ViY3pP2U' },
   { letter: 'B', year: 2018, born: '3. 1. 2018', mother: 'Vanessa', kittens: 4, videos: 29, list: 'PLBr0vR-ivW8Qf33u4ZdU2pUgY1icLJSg5', thumb: '24V2VryUmSk' },
-  { letter: 'A', year: 2017, born: '9. 2. 2017', mother: 'Vanessa', kittens: 3, videos: 46, list: 'PLBr0vR-ivW8SPaok99neVw-gMlsiLEhvo', thumb: 'vzDAj5wzJnY' },
+  { letter: 'A', year: 2017, born: '9. 2. 2017', mother: 'Vanessa', kittens: 3, videos: 46, list: 'PLBr0vR-ivW8SPaok99neVw-gMlsiLEhvo', thumb: '4XLAUju8rf8' },
 ];
 
 // Další playlisty (odkazy pod vrhy)

@@ -1089,7 +1089,7 @@ p { text-wrap: pretty; }
 .litter-rec { margin-block: clamp(1.5rem, 3vw, 2.5rem); }
 
 /* barvy koťátek podle pohlaví */
-.dot-m0 { background: #34D399; } .dot-m1 { background: #60A5FA; } .dot-m2 { background: #2DD4BF; } .dot-m3 { background: #8FA8C8; }
+.dot-m0 { background: #34D399; } .dot-m1 { background: #60A5FA; } .dot-m2 { background: #818CF8; } .dot-m3 { background: #8FA8C8; }
 .dot-f0 { background: #F08FB0; } .dot-f1 { background: #FB923C; } .dot-f2 { background: #F87171; } .dot-f3 { background: #E879F9; } .dot-f4 { background: #F4B860; }
 
 /* rodiče: stejné rozložení, holky růžově, kluci modře */
@@ -1126,3 +1126,44 @@ div.parent-link:hover { background: none; }
 .article-ig .btn .brand-logo { flex: none; }
 .litter-nav-inner--center { justify-content: center; }
 .page-hero--article .article-meta { margin-top: .8rem; }
+
+/* ===== Kolo 12 ===== */
+/* tečka koťátka: blíž ke jménu a na střed velkého písmene */
+.family-grid--kittens > li { gap: .55rem; }
+.family-grid--kittens .dot { margin-top: calc(.35rem + 2px); width: 11px; height: 11px; }
+/* barvy matek a otců */
+.mom-a { color: #F08FB0; font-weight: 600; } .mom-v { color: #F87171; font-weight: 600; } .dad { color: #60A5FA; font-weight: 600; }
+.parent--v { background: rgba(248, 113, 113, 0.08) !important; border-color: rgba(248, 113, 113, 0.35) !important; }
+.parent--v .icon-chip { color: #F87171; background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.45); }
+.litter-names { display: flex; flex-wrap: wrap; gap: .2rem .8rem; }
+.kn { display: inline-flex; align-items: center; gap: .35rem; color: var(--silver-2); }
+.kn .dot { margin: 0; width: 9px; height: 9px; }
+/* náhledy vrhů jako zaoblené „televizky“ */
+.litter-row { grid-template-columns: 220px 1fr; align-items: center; }
+.litter-row .litter-thumb { height: auto; aspect-ratio: 16 / 10; margin: 10px 0 10px 10px; border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(200, 216, 234, 0.16); }
+.litter-row .litter-thumb img { border-radius: 16px; }
+.litter-row .litter-thumb::after { content: ''; position: absolute; inset: 0; border-radius: 16px; border: 1px solid rgba(200, 216, 234, 0.18); pointer-events: none; }
+@media (max-width: 560px) { .litter-row { grid-template-columns: 1fr; } .litter-row .litter-thumb { margin: 10px 10px 0; aspect-ratio: 16 / 9; } }
+/* kočky na úvodu jako odkaz */
+.cat-card-link { display: block; color: inherit; text-decoration: none; transition: transform .3s var(--ease); }
+.cat-card-link:hover { transform: translateY(-4px); }
+.cat-card-link:hover .cat-card { border-color: rgba(52, 211, 153, 0.4); }
+.cat-card .cat-card-more { display: flex; align-items: center; gap: .35rem; margin-top: .45rem; color: var(--emerald-2); font-size: .85rem; font-weight: 600; }
+.cat-card-more svg { width: 15px; height: 15px; }
+/* čísla s animací */
+.count { font-variant-numeric: tabular-nums; }
+.count-plus { margin-left: .04em; opacity: .85; }
+/* fotka Vanessy o kousek níž (víc ucha) */
+.article-figure--cat img[src*="vanessa"] { object-position: 50% 25%; }
+/* interaktivní graf */
+.chart-scroll { position: relative; }
+.chart svg { touch-action: pan-y; cursor: crosshair; }
+.ch-line { transition: opacity .2s, stroke-width .2s; }
+.chart.has-focus .ch-line { opacity: .18; }
+.chart.has-focus .ch-line.is-on { opacity: 1; stroke-width: 4; }
+.ch-cursor { stroke: rgba(200, 216, 234, 0.35); stroke-width: 1; stroke-dasharray: 4 4; }
+.ch-dot { stroke: #0b0f17; stroke-width: 2.5; }
+.chart-tip { position: absolute; z-index: 2; pointer-events: none; white-space: nowrap; padding: .4rem .7rem; border-radius: 10px; font-size: .88rem; font-weight: 600; color: #f4f8fd; background: rgba(11, 15, 23, 0.92); border: 1px solid var(--tc, rgba(200, 216, 234, 0.3)); box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.7); }
+.chart-hint { margin: 0 0 .6rem; font-size: .85rem; color: var(--muted); }
+.legend li { cursor: default; padding: .1rem .35rem; border-radius: 8px; transition: background .2s; }
+.legend li.is-on { background: rgba(200, 216, 234, 0.1); color: #f4f8fd; }
