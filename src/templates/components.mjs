@@ -260,7 +260,7 @@ export const footer = (lang, t) => {
       <p class="footer-coop"><a class="link" href="${pagePath(lang, 'home')}#spoluprace">${esc(t.footer.coopLink)}</a></p>
     </div>
   </div>
-  <div class="container footer-bottom"><span>© ${site.founded}–${year} ${esc(site.brandLong)}. ${esc(t.footer.rights)}</span><span>${esc(t.footer.privacy)} <button type="button" class="link-btn" data-consent-open>${esc(t.footer.cookieSettings)}</button></span></div>
+  <div class="container footer-bottom"><span>© ${site.founded}–${year} ${esc(t.brandLong)}. ${esc(t.footer.rights)}</span><span>${esc(t.footer.privacy)} <button type="button" class="link-btn" data-consent-open>${esc(t.footer.cookieSettings)}</button></span></div>
 </footer>
 ${site.gaId ? `<div class="consent glass" id="consent" role="region" aria-labelledby="consent-title" data-ga="${esc(site.gaId)}" hidden>
   <div><p class="consent-title" id="consent-title">${esc(t.consent.title)}</p><p>${esc(t.consent.text)}</p></div>

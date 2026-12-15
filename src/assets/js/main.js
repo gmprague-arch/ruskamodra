@@ -179,7 +179,7 @@
   }
 
   /* ---------- Čísla dosahu: animace načítání (při každém zobrazení) ---------- */
-  const fmtNum = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const fmtNum = (n) => Number(n).toLocaleString(document.documentElement.lang || 'cs');
   const counts = $$('.count[data-count]');
   if (counts.length && 'IntersectionObserver' in window && !reduceMotion) {
     const run = (el) => {

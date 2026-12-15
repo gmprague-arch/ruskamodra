@@ -332,3 +332,14 @@ export const articles = [
     ],
   },
 ];
+
+// ---------- Překlady (EN, DE) – sloučí přeložená pole přes české ----------
+import en from './articles.en.mjs';
+import de from './articles.de.mjs';
+const TR = { en, de };
+export const localArticle = (a, lang) => {
+  const o = TR[lang]?.[a.slug];
+  if (!o) return a;
+  const profile = a.profile ? { ...a.profile, ...(o.profile || {}), ig: a.profile.ig ? { ...a.profile.ig, ...(o.profile?.ig || {}) } : undefined } : undefined;
+  return { ...a, ...o, profile };
+};

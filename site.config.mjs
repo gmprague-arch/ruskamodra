@@ -25,8 +25,8 @@ export const site = {
   // a přepněte enabled na true.
   languages: [
     { code: 'cs', hreflang: 'cs', ogLocale: 'cs_CZ', label: 'Čeština', short: 'CS', enabled: true },
-    { code: 'en', hreflang: 'en', ogLocale: 'en_US', label: 'English', short: 'EN', enabled: false },
-    { code: 'de', hreflang: 'de', ogLocale: 'de_DE', label: 'Deutsch', short: 'DE', enabled: false },
+    { code: 'en', hreflang: 'en', ogLocale: 'en_US', label: 'English', short: 'EN', enabled: true },
+    { code: 'de', hreflang: 'de', ogLocale: 'de_DE', label: 'Deutsch', short: 'DE', enabled: true },
     { code: 'sk', hreflang: 'sk', ogLocale: 'sk_SK', label: 'Slovenčina', short: 'SK', enabled: false },
     { code: 'pl', hreflang: 'pl', ogLocale: 'pl_PL', label: 'Polski', short: 'PL', enabled: false },
     { code: 'ru', hreflang: 'ru', ogLocale: 'ru_RU', label: 'Русский', short: 'RU', enabled: false },

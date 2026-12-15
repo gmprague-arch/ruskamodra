@@ -14,10 +14,10 @@ export const promo = {
   title: {
     cs: '14 týdnů života: ruská modrá koťátka rostou | vrh C',
     en: '14 Weeks of Life: Russian Blue Kittens Growing Up | Litter C',
+      de: '14 Wochen Leben: Russisch-Blau-Kitten wachsen auf | Wurf C',
   },
   desc: {
-    cs: 'První vrh Adele jako maminky, narozen 30. 6. 2018 – mimo jiné Cliff a Cathleen. Od prvních vratkých krůčků až po odchod do nového domova.',
-  },
+    cs: 'První vrh Adele jako maminky, narozen 30. 6. 2018 – mimo jiné Cliff a Cathleen. Od prvních vratkých krůčků až po odchod do nového domova.', en: 'Adele’s first litter as a mother, born on 30 June 2018 – including Cliff and Cathleen. From the first wobbly steps to leaving for a new home.', de: 'Adeles erster Wurf als Mutter, geboren am 30. 6. 2018 – darunter Cliff und Cathleen. Von den ersten wackeligen Schritten bis zum Umzug ins neue Zuhause.' },
 };
 
 export const videos = [
@@ -30,8 +30,9 @@ export const videos = [
     title: {
       cs: 'Ruská modrá koťátka – 7. týden: malí průzkumníci | vrh C',
       en: 'Russian Blue Kittens at 7 Weeks – Little Explorers | Litter C',
+      de: 'Russisch-Blau-Kitten mit 7 Wochen – kleine Entdecker | Wurf C',
     },
-    desc: { cs: 'Sedmitýdenní koťátka vrhu C objevují svět. Zvědavost a hravost typická pro ruskou modrou.' },
+    desc: { cs: 'Sedmitýdenní koťátka vrhu C objevují svět. Zvědavost a hravost typická pro ruskou modrou.', en: 'The seven-week-old kittens of litter C discover the world. Curiosity and playfulness typical of the Russian Blue.', de: 'Die sieben Wochen alten Kitten des Wurfs C entdecken die Welt. Neugier und Verspieltheit, typisch für Russisch Blau.' },
   },
   {
     id: 'YasxYO3U2-M',
@@ -41,8 +42,9 @@ export const videos = [
     title: {
       cs: 'Ruská modrá koťátka od narození do 14. týdne | vrh F',
       en: 'Russian Blue Kittens Growing Up: Birth to 14 Weeks | Litter F',
+      de: 'Russisch-Blau-Kitten von der Geburt bis zur 14. Woche | Wurf F',
     },
-    desc: { cs: 'Pět koťátek vrhu F (4 holčičky a 1 kluk) a celé jejich dětství ve třech minutách.' },
+    desc: { cs: 'Pět koťátek vrhu F (4 holčičky a 1 kluk) a celé jejich dětství ve třech minutách.', en: 'The five kittens of litter F (4 girls and 1 boy) and their whole kittenhood in three minutes.', de: 'Die fünf Kitten des Wurfs F (4 Mädchen und 1 Junge) und ihre ganze Kindheit in drei Minuten.' },
   },
 
   {
@@ -53,8 +55,9 @@ export const videos = [
     title: {
       cs: 'Ruská modrá kočka: klidná, chytrá a mazlivá',
       en: 'Russian Blue Cat: Calm, Clever and Affectionate',
+      de: 'Russisch Blau: ruhig, klug und verschmust',
     },
-    desc: { cs: 'Jaká je ruská modrá doma? Klidná, chytrá a velmi přítulná, jak ukazují Vanessa a Adele.' },
+    desc: { cs: 'Jaká je ruská modrá doma? Klidná, chytrá a velmi přítulná, jak ukazují Vanessa a Adele.', en: 'What is a Russian Blue like at home? Calm, clever and very affectionate, as Vanessa and Adele show.', de: 'Wie ist eine Russisch Blau zu Hause? Ruhig, klug und sehr anhänglich, wie Vanessa und Adele zeigen.' },
   },
   {
     id: '7OAN4oU7AU8',
@@ -64,8 +67,9 @@ export const videos = [
     title: {
       cs: 'Ruská modrá kočka: stříbřitě modrá srst a zelené oči',
       en: 'Russian Blue Cat: Silver-Blue Coat and Green Eyes',
+      de: 'Russisch Blau: silberblaues Fell und grüne Augen',
     },
-    desc: { cs: 'Sametová stříbřitě modrá srst a smaragdové oči, typické znaky plemene zblízka.' },
+    desc: { cs: 'Sametová stříbřitě modrá srst a smaragdové oči, typické znaky plemene zblízka.', en: 'A velvety silver-blue coat and emerald eyes, the typical breed features up close.', de: 'Samtiges silberblaues Fell und smaragdgrüne Augen, die typischen Rassemerkmale aus der Nähe.' },
   },
   {
     id: '7rSz0aKGxio',
@@ -75,8 +79,9 @@ export const videos = [
     title: {
       cs: 'Ruská modrá koťátka – 8. týden: hraní a krmení | vrh C',
       en: 'Russian Blue Kittens at 8 Weeks – Play and Food | Litter C',
+      de: 'Russisch-Blau-Kitten mit 8 Wochen – Spielen und Fressen | Wurf C',
     },
-    desc: { cs: 'Osmitýdenní koťátka si hrají a učí se jíst. Takhle vypadá zdravé a čilé kotě.' },
+    desc: { cs: 'Osmitýdenní koťátka si hrají a učí se jíst. Takhle vypadá zdravé a čilé kotě.', en: 'Eight-week-old kittens play and learn to eat. This is what a healthy, lively kitten looks like.', de: 'Acht Wochen alte Kitten spielen und lernen fressen. So sieht ein gesundes, munteres Kitten aus.' },
   },
 ];
 

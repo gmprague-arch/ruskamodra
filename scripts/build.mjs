@@ -12,7 +12,7 @@ import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { site, routes, pageOrder, litterKeys, articleKeys } from '../site.config.mjs';
-import { articles } from '../src/data/articles.mjs';
+import { articles, localArticle } from '../src/data/articles.mjs';
 import { litterPages } from '../src/data/litter-pages.mjs';
 import { esc, enabledLangs, pagePath, absUrl, header, footer } from '../src/templates/components.mjs';
 import { pages } from '../src/templates/pages.mjs';
@@ -55,7 +55,8 @@ for (const l of enabledLangs) {
 }
 for (const l of enabledLangs) {
   const t = i18n[l.code];
-  for (const a of articles) {
+  for (const a0 of articles) {
+    const a = localArticle(a0, l.code);
     t.pages[`article-${a.slug}`] = { title: `${a.title} | VAMIRON, CZ`, description: a.description, navLabel: a.title, crumb: a.title, h1: a.title, lead: a.perex };
   }
 }
@@ -101,7 +102,7 @@ ${alternates}
 <meta name="color-scheme" content="dark">
 <meta name="author" content="${esc(site.owner)}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="${esc(site.brandLong)}">
+<meta property="og:site_name" content="${esc(t.brandLong)}">
 <meta property="og:title" content="${esc(meta.title)}">
 <meta property="og:description" content="${esc(meta.description)}">
 <meta property="og:url" content="${canonical}">

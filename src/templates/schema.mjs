@@ -13,7 +13,7 @@ const organization = (t) => ({
   '@type': 'Organization',
   '@id': ORG_ID,
   name: site.brand,
-  alternateName: site.brandLong,
+  alternateName: t.brandLong,
   url: `${site.url}/`,
   logo: { '@type': 'ImageObject', url: absUrl('/apple-touch-icon.png'), width: 180, height: 180 },
   image: absUrl(site.ogImage),
@@ -25,11 +25,11 @@ const organization = (t) => ({
   // e-mail záměrně neuvádíme (ochrana proti scrapování)
 });
 
-const website = (lang) => ({
+const website = (lang, t) => ({
   '@type': 'WebSite',
   '@id': SITE_ID,
   url: `${site.url}/`,
-  name: site.brandLong,
+  name: t.brandLong,
   publisher: { '@id': ORG_ID },
   inLanguage: site.languages.filter((l) => l.enabled).map((l) => l.hreflang),
 });
@@ -105,7 +105,7 @@ const faqPage = (lang, key, t) => ({
 });
 
 export function schemaFor(lang, key, t) {
-  const graph = [organization(t), website(lang)];
+  const graph = [organization(t), website(lang, t)];
   switch (key) {
     case 'home':
       graph.push(webPage(lang, key, t), catteryList(lang, t), ...videoObjects(lang), faqPage(lang, key, t));

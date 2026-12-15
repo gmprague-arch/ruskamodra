@@ -6,6 +6,7 @@
 //  Texty mohou obsahovat jednoduché HTML (<strong>, <a>) – jsou psané ručně.
 // =============================================================
 export default {
+  brandLong: 'VAMIRON, CZ – ruská modrá kočka',
   lang: 'cs',
   dir: 'ltr',
 
@@ -324,9 +325,11 @@ export default {
     tableDate: 'Datum',
     videosTitle: 'Videa týden po týdnu',
     videosLead: (n) => `${n} videí od narození až po odchod do nového domova.`,
+    videosCount: (n) => `${n} videí`,
     playlist: 'Celý playlist na YouTube',
     homesTitle: 'Jak se jim daří v novém domově',
     homesLead: 'Fotky od nových majitelů.',
+    homesAlt: (name, n) => `${name} Vamiron, CZ – ruská modrá kočka v novém domově (${n})`,
     careTitle: 'Jak jsme koťátka vychovávali',
     care: [
       'Koťátka odcházela po 13. týdnu (do zahraničí o 3–4 týdny později), 2× naočkovaná, odčervená, socializovaná, naučená na kočičí záchod i škrabadlo a hlavně vymazlená.',
