@@ -1173,3 +1173,28 @@ div.parent-link:hover { background: none; }
 .read-progress span { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--read, 0));
   background: linear-gradient(90deg, #c8d6e8, #8fe3c4); box-shadow: 0 0 6px rgba(143, 227, 196, .35); border-radius: 0 2px 2px 0; }
 @media (prefers-reduced-motion: no-preference) { .read-progress span { transition: transform .08s linear; } }
+
+/* ---------- Kolo 15: plynulé rolování a klidné animace ---------- */
+.read-progress { height: 5px; }
+.read-progress span { border-radius: 0 3px 3px 0; transition: none; }
+/* Sekce se pozvolna vynoří (jen průhlednost + posun) */
+.js .reveal { opacity: 0; transform: translate3d(0, 20px, 0);
+  transition: opacity 1.7s cubic-bezier(.22, .61, .36, 1), transform 1.7s cubic-bezier(.22, .61, .36, 1); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+/* Tlačítka a karty se po najetí myší nehýbou */
+.btn:hover, .btn--primary:hover, .btn--ghost:hover, .litter:hover, .litter-row:hover, .article-card:hover,
+.wp-thumb:hover, .quick-list a:hover, .ig-logo:hover { transform: none; }
+.yt:hover img, .litter:hover .litter-thumb img, .gallery button:hover img, .homes button:hover img,
+.ig-grid a:hover img, .yt:hover .yt-play { transform: none; }
+/* Slabý odlesk přes tlačítka, jeden pomalý přejezd (~2 s) */
+.btn--ghost::before { content: ''; position: absolute; inset: -40% auto -40% -80%; width: 60%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.12) 50%, transparent 100%);
+  transform: translateX(-120%) skewX(-18deg); }
+.btn--primary:hover::before, .btn--ghost:hover::before { animation: sheen2 2s cubic-bezier(.45, .05, .35, 1) 1 both; }
+@keyframes sheen2 { from { transform: translateX(-120%) skewX(-18deg); } to { transform: translateX(380%) skewX(-18deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .btn--primary:hover::before, .btn--ghost:hover::before { animation: none; }
+  .read-progress span { transition: none; }
+}
+html.is-wheeling { scroll-behavior: auto; }

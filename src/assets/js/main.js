@@ -172,7 +172,7 @@
   if ('IntersectionObserver' in window && !reduceMotion) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
+    }, { rootMargin: '0px 0px 6% 0px', threshold: 0 });
     revealEls.forEach((el) => io.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('is-in'));
@@ -311,4 +311,43 @@
   window.addEventListener('scroll', req, { passive: true });
   window.addEventListener('resize', req, { passive: true });
   update();
+})();
+
+// ---------- Plynulé rolování kolečkem myši (dotyk, klávesnice a posuvník zůstávají nativní) ----------
+(() => {
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const root = document.documentElement;
+  const TAU = 110; // ms – časová konstanta dobíhání (nezávislá na obnovovací frekvenci)
+  let target = window.scrollY, pos = window.scrollY, last = 0, running = false;
+  const maxY = () => root.scrollHeight - window.innerHeight;
+  const canScroll = (el, dy) => {
+    for (; el && el !== document.body && el !== root; el = el.parentElement) {
+      if (el.tagName === 'DIALOG' && el.open) return true;
+      const st = getComputedStyle(el);
+      if (/(auto|scroll)/.test(st.overflowY) && el.scrollHeight > el.clientHeight + 1) {
+        if (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+      }
+    }
+    return false;
+  };
+  const isMouseWheel = (e) => e.deltaMode === 1 || (e.deltaMode === 0 && Math.abs(e.deltaY) >= 40 && Number.isInteger(e.deltaY) && e.deltaX === 0);
+  const step = (now) => {
+    const dt = Math.min(64, now - (last || now)); last = now;
+    pos += (target - pos) * (1 - Math.exp(-dt / TAU));
+    if (Math.abs(target - pos) < 0.5) pos = target;
+    window.scrollTo({ top: pos, behavior: 'instant' });
+    if (pos !== target) requestAnimationFrame(step); else { running = false; root.classList.remove('is-wheeling'); }
+  };
+  window.addEventListener('wheel', (e) => {
+    if (mq.matches || !fine.matches || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || !isMouseWheel(e)) return;
+    if (canScroll(e.target, e.deltaY)) return;
+    e.preventDefault();
+    if (!running) { pos = target = window.scrollY; }
+    const d = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+    target = Math.max(0, Math.min(maxY(), target + d));
+    if (!running) { running = true; last = 0; root.classList.add('is-wheeling'); requestAnimationFrame(step); }
+  }, { passive: false });
+  // jiné rolování (posuvník, klávesy, odkazy) přeruší dobíhání
+  ['mousedown', 'keydown', 'touchstart'].forEach((ev) => window.addEventListener(ev, () => { if (running) target = pos = window.scrollY; }, { passive: true }));
 })();
