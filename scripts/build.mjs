@@ -135,6 +135,7 @@ function render(lang, key, t, ctx, opts = {}) {
 ${head(lang, key, t, opts).split('\n').filter(Boolean).join('\n')}
 </head>
 <body>
+<div class="read-progress" aria-hidden="true"><span></span></div>
 <a class="skip-link" href="#main">${esc(t.ui.skip)}</a>
 ${header(lang, key, t)}
 <main id="main">
