@@ -1171,5 +1171,5 @@ div.parent-link:hover { background: none; }
 /* ---------- Kolo 14: ukazatel dočtení stránky ---------- */
 .read-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 90; pointer-events: none; }
 .read-progress span { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--read, 0));
-  background: linear-gradient(90deg, #F4B860, #FACC15); box-shadow: 0 0 8px rgba(250, 204, 21, .55); border-radius: 0 2px 2px 0; }
+  background: linear-gradient(90deg, #c8d6e8, #8fe3c4); box-shadow: 0 0 6px rgba(143, 227, 196, .35); border-radius: 0 2px 2px 0; }
 @media (prefers-reduced-motion: no-preference) { .read-progress span { transition: transform .08s linear; } }
