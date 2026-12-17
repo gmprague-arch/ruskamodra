@@ -14,6 +14,7 @@ import { join, dirname } from 'node:path';
 import { site, routes, pageOrder, litterKeys, articleKeys } from '../site.config.mjs';
 import { articles, localArticle } from '../src/data/articles.mjs';
 import { litterPages } from '../src/data/litter-pages.mjs';
+import { privacy } from '../src/i18n/privacy.mjs';
 import { esc, enabledLangs, pagePath, absUrl, header, footer } from '../src/templates/components.mjs';
 import { pages } from '../src/templates/pages.mjs';
 import { redirects } from '../src/data/redirects.mjs';
@@ -40,6 +41,9 @@ for (const l of enabledLangs) {
   i18n[l.code] = (await import(file)).default;
   // stránky jednotlivých vrhů (A–H) – texty z t.litterPage, data z src/data/litter-pages.mjs
   const t = i18n[l.code], T = t.litterPage;
+  // zásady ochrany osobních údajů (texty v src/i18n/privacy.mjs, záloha: angličtina)
+  t.privacy = privacy[l.code] ?? privacy.en;
+  t.pages.privacy = t.privacy.meta;
   for (const lp of litterPages) {
     const year = lp.born.slice(0, 4);
     const date = new Intl.DateTimeFormat(l.code, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${lp.born}T12:00:00`));
