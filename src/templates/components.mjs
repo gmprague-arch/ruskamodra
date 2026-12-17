@@ -110,6 +110,7 @@ export const kitten = ({ label = '', cls = '', track = true } = {}) => {
     `<radialGradient id="kh${k}" cx="50%" cy="30%" r="55%"><stop offset="0" stop-color="#dfe8f2" stop-opacity=".55"/><stop offset="1" stop-color="#dfe8f2" stop-opacity="0"/></radialGradient>` +
     `<radialGradient id="ki${k}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#34d399" stop-opacity=".05"/><stop offset=".75" stop-color="#10b981" stop-opacity=".18"/><stop offset="1" stop-color="#064e3b" stop-opacity=".55"/></radialGradient>` +
     `<linearGradient id="ke${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7b3bd"/><stop offset="1" stop-color="#b9838f"/></linearGradient>` +
+    `<linearGradient id="kt${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3540"/><stop offset=".18" stop-color="#9c5a69"/><stop offset=".42" stop-color="#ec95a7"/><stop offset="1" stop-color="#f0a1b1"/></linearGradient>` +
     EYES.map((e, i) => `<clipPath id="kc${k}${i}"><path d="${e.clip}"/></clipPath>`).join('') +
     `</defs>` +
     // uši
@@ -120,7 +121,9 @@ export const kitten = ({ label = '', cls = '', track = true } = {}) => {
     `<path d="M100 38 C140 38 174 56 181 94 C185 118 176 134 166 146 C152 162 128 168 100 168 C72 168 48 162 34 146 C24 134 15 118 19 94 C26 56 60 38 100 38Z" fill="url(#kh${k})"/>` +
     // čumáček a tlamička
     `<ellipse cx="87" cy="139" rx="15" ry="11" fill="#c4d1df" opacity=".5"/><ellipse cx="113" cy="139" rx="15" ry="11" fill="#c4d1df" opacity=".5"/>` +
-    `<g class="tongue"><path d="M92.5 135 Q92 151 100 152.5 Q108 151 107.5 135Z" fill="#e88fa2" stroke="#b8606f" stroke-width="1.1"/><path d="M100 138 V147" stroke="#c46d7d" stroke-width="1.1" stroke-linecap="round"/></g>` +
+    `<ellipse class="mouth-gap" cx="100" cy="140.5" rx="6.5" ry="3.6" fill="#4a3540"/>` +
+    `<g class="tongue"><path d="M96.4 138.5 C95.8 142.5 94.8 146.5 96.4 148.6 Q100 151.2 103.6 148.6 C105.2 146.5 104.2 142.5 103.6 138.5Z" fill="url(#kt${k})"/>` +
+    `<path d="M95.6 144.5 C95.2 146.5 95.3 147.8 96.4 148.6 Q100 151.2 103.6 148.6 C104.7 147.8 104.8 146.5 104.4 144.5" fill="none" stroke="#c06a7b" stroke-width=".8" stroke-linecap="round"/><path d="M100 143.5 V147.5" stroke="#c96f80" stroke-width=".8" stroke-linecap="round"/></g>` +
     `<path d="M94 122 Q100 118 106 122 Q103 129 100 130 Q97 129 94 122Z" fill="#6a5f6e"/>` +
     `<path d="M100 130 V136 M100 136 Q95 142 89 139 M100 136 Q105 142 111 139" fill="none" stroke="#4d5868" stroke-width="1.8" stroke-linecap="round"/>` +
     `<path class="whisker" d="M76 133 32 126M76 139 30 141M77 145 36 156M124 133 168 126M124 139 170 141M123 145 164 156"/>` +

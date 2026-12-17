@@ -1199,14 +1199,25 @@ div.parent-link:hover { background: none; }
 }
 html.is-wheeling { scroll-behavior: auto; }
 
-/* ---------- Kolo 16: kočička se občas olízne zleva doprava ---------- */
-.cat-eyes .tongue { opacity: 0; pointer-events: none; }
+/* ---------- Kolo 16: kočička se občas olízne zleva doprava (jazýček z tlamičky) ---------- */
+.cat-eyes .tongue, .cat-eyes .mouth-gap { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-eyes .tongue { transform-box: view-box; transform-origin: 100px 135px; animation: lick 9s cubic-bezier(.45, .05, .35, 1) infinite; animation-delay: 3s; }
+  .hero-eyes .tongue { transform-box: view-box; transform-origin: 100px 140px; animation: lick 9s cubic-bezier(.45, .05, .35, 1) infinite; animation-delay: 3s; }
+  .hero-eyes .mouth-gap { transform-box: view-box; transform-origin: 100px 139px; animation: lick-mouth 9s ease-in-out infinite; animation-delay: 3s; }
 }
 @keyframes lick {
-  0%, 80% { opacity: 0; transform: translateY(-10px) rotate(32deg) scaleY(.3); }
-  83% { opacity: 1; transform: translateY(0) rotate(32deg) scaleY(1); }
-  92% { opacity: 1; transform: translateY(0) rotate(-32deg) scaleY(1); }
-  96%, 100% { opacity: 0; transform: translateY(-10px) rotate(-32deg) scaleY(.3); }
+  0%, 77.5% { opacity: 0; transform: rotate(0) scaleY(.15); }
+  78% { opacity: 1; transform: rotate(0) scaleY(.15); }
+  81% { opacity: 1; transform: rotate(0) scaleY(1); }
+  84.5% { opacity: 1; transform: translateY(-1.5px) rotate(78deg) scaleY(.9); }
+  88% { opacity: 1; transform: translateY(1px) rotate(0) scaleY(1.08); }
+  91.5% { opacity: 1; transform: translateY(-1.5px) rotate(-78deg) scaleY(.9); }
+  94.5% { opacity: 1; transform: rotate(0) scaleY(1); }
+  97% { opacity: 1; transform: rotate(0) scaleY(.15); }
+  97.5%, 100% { opacity: 0; transform: rotate(0) scaleY(.15); }
+}
+@keyframes lick-mouth {
+  0%, 76% { opacity: 0; transform: scaleY(.2); }
+  79.5%, 95.5% { opacity: 1; transform: scaleY(1); }
+  98.5%, 100% { opacity: 0; transform: scaleY(.2); }
 }
