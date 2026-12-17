@@ -578,6 +578,15 @@ export const pages = {
     </div></section>` +
     catteriesSection(lang, t),
 
+  privacy: (lang, t) =>
+    pageHero(lang, 'privacy', t) +
+    `<section class="section section--tight"><div class="container container--narrow">
+      <div class="glass card-pad stack-lg prose privacy">
+        <p class="note">${esc(t.privacy.updated)}</p>
+        ${t.privacy.sections.map((s) => `<div><h2>${esc(s.h2)}</h2>${s.p.map((p) => `<p>${p.replaceAll('{email}', emailLink(t, 'link', { iconHtml: ' ' }))}</p>`).join('')}</div>`).join('')}
+      </div>
+    </div></section>`,
+
   notFound: (lang, t) => `
 <section class="section notfound"><div class="container stack">
   ${catEyes(t.footer.eyesLabel, 'footer-eyes center')}

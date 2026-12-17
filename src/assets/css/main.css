@@ -113,6 +113,8 @@ body::before {
 .skip-link:focus { top: 1rem; }
 
 .container { width: min(100% - 2 * var(--pad), var(--max)); margin-inline: auto; }
+.container--narrow { width: min(100% - 2 * var(--pad), 52rem); }
+.privacy h2 { font-size: 1.35rem; }
 .section { padding-block: clamp(2rem, 3.6vw, 3rem); position: relative; }
 .section--tight { padding-block: clamp(1.75rem, 3.5vw, 2.75rem); }
 
