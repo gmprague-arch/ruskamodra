@@ -120,6 +120,7 @@ export const kitten = ({ label = '', cls = '', track = true } = {}) => {
     `<path d="M100 38 C140 38 174 56 181 94 C185 118 176 134 166 146 C152 162 128 168 100 168 C72 168 48 162 34 146 C24 134 15 118 19 94 C26 56 60 38 100 38Z" fill="url(#kh${k})"/>` +
     // čumáček a tlamička
     `<ellipse cx="87" cy="139" rx="15" ry="11" fill="#c4d1df" opacity=".5"/><ellipse cx="113" cy="139" rx="15" ry="11" fill="#c4d1df" opacity=".5"/>` +
+    `<g class="tongue"><path d="M92.5 135 Q92 151 100 152.5 Q108 151 107.5 135Z" fill="#e88fa2" stroke="#b8606f" stroke-width="1.1"/><path d="M100 138 V147" stroke="#c46d7d" stroke-width="1.1" stroke-linecap="round"/></g>` +
     `<path d="M94 122 Q100 118 106 122 Q103 129 100 130 Q97 129 94 122Z" fill="#6a5f6e"/>` +
     `<path d="M100 130 V136 M100 136 Q95 142 89 139 M100 136 Q105 142 111 139" fill="none" stroke="#4d5868" stroke-width="1.8" stroke-linecap="round"/>` +
     `<path class="whisker" d="M76 133 32 126M76 139 30 141M77 145 36 156M124 133 168 126M124 139 170 141M123 145 164 156"/>` +

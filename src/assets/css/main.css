@@ -1198,3 +1198,15 @@ div.parent-link:hover { background: none; }
   .read-progress span { transition: none; }
 }
 html.is-wheeling { scroll-behavior: auto; }
+
+/* ---------- Kolo 16: kočička se občas olízne zleva doprava ---------- */
+.cat-eyes .tongue { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-eyes .tongue { transform-box: view-box; transform-origin: 100px 135px; animation: lick 9s cubic-bezier(.45, .05, .35, 1) infinite; animation-delay: 3s; }
+}
+@keyframes lick {
+  0%, 80% { opacity: 0; transform: translateY(-10px) rotate(32deg) scaleY(.3); }
+  83% { opacity: 1; transform: translateY(0) rotate(32deg) scaleY(1); }
+  92% { opacity: 1; transform: translateY(0) rotate(-32deg) scaleY(1); }
+  96%, 100% { opacity: 0; transform: translateY(-10px) rotate(-32deg) scaleY(.3); }
+}
