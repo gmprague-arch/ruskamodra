@@ -2,6 +2,7 @@
 //  Sdílené komponenty a pomocné funkce pro šablony
 // =============================================================
 import { site, routes, pageOrder, litterLetters, parentKey, navHidden } from '../../site.config.mjs';
+import { CZ_OUTLINE, MAP_W, MAP_H, MAP_CITIES, project } from '../data/cz-map.mjs';
 import { litterPages } from '../data/litter-pages.mjs';
 import { catteries } from '../data/catteries.mjs';
 import { readFileSync } from 'node:fs';
@@ -128,6 +129,28 @@ export const kitten = ({ label = '', cls = '', track = true } = {}) => {
     `<path d="M100 130 V136 M100 136 Q95 142 89 139 M100 136 Q105 142 111 139" fill="none" stroke="#4d5868" stroke-width="1.8" stroke-linecap="round"/>` +
     `<path class="whisker" d="M76 133 32 126M76 139 30 141M77 145 36 156M124 133 168 126M124 139 170 141M123 145 164 156"/>` +
     eyes + `</svg>`;
+};
+// ---------- mapka ČR s doporučenými stanicemi ----------
+export const czMap = (t, list) => {
+  const m = t.catteries.map;
+  const cities = MAP_CITIES.map((c) => {
+    const [x, y] = project(c.lon, c.lat);
+    const end = x > 480;
+    return `<g class="map-city"><circle cx="${x}" cy="${y}" r="4"/><text x="${end ? x - 9 : x + 9}" y="${y + 4}"${end ? ' text-anchor="end"' : ''}>${esc(m.cities[c.id])}</text></g>`;
+  }).join('');
+  const pins = list.filter((c) => c.geo).map((c) => {
+    const [x, y] = project(c.geo.lon, c.geo.lat);
+    const left = c.geo.label === 'left';
+    const lx = left ? x - 24 : x + 24;
+    const anchor = left ? ' text-anchor="end"' : '';
+    const cat = kitten({ cls: 'map-kitten', track: false }).replace('<svg ', `<svg x="${x - 19}" y="${y - 40}" width="38" height="33" `);
+    return `<g class="map-pin"><circle class="map-dot" cx="${x}" cy="${y}" r="5"/>${cat}` +
+      `<text class="map-name" x="${lx}" y="${y - 22}"${anchor}>${esc(c.name.replace(/, CZ$/, ''))}</text>` +
+      `<text class="map-town" x="${lx}" y="${y - 4}"${anchor}>${esc(c.region || '')}</text></g>`;
+  }).join('');
+  return `<figure class="cz-map glass"><svg viewBox="0 0 ${MAP_W} ${MAP_H}" role="img" aria-label="${esc(m.aria)}">` +
+    `<path class="map-land" d="${CZ_OUTLINE}"/>${cities}${pins}</svg>` +
+    `<figcaption>${esc(m.caption)}</figcaption></figure>`;
 };
 // zpětná kompatibilita
 export const catEyes = (label, cls = '') => kitten({ label, cls });

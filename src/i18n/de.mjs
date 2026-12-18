@@ -167,6 +167,12 @@ export default {
   },
 
   catteries: {
+    map: {
+      h: 'Wo Sie sie finden',
+      aria: 'Karte von Tschechien mit den empfohlenen Zuchtstätten TASHIDELE in Chleny und Sirimal Cat in Březová nad Svitavou',
+      caption: 'Eine Zuchtstätte liegt in der Region Königgrätz, die andere in der Region Pardubice. Die Großstädte dienen nur zur Orientierung.',
+      cities: { praha: 'Prag', brno: 'Brno', ostrava: 'Ostrava' },
+    },
     eyebrow: 'Wir empfehlen',
     h2: 'Geprüfte und empfohlene Züchter',
     lead: 'Zwei Zuchten, denen wir ein eigenes Kitten anvertrauen würden. Schreiben Sie ihnen direkt – es antworten die Züchter selbst, kein Vermittler.',

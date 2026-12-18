@@ -175,6 +175,12 @@ export default {
   },
 
   catteries: {
+    map: {
+      h: 'Kde stanice najdete',
+      aria: 'Mapa České republiky s doporučenými chovatelskými stanicemi TASHIDELE v Chlenech a Sirimal Cat v Březové nad Svitavou',
+      caption: 'Jedna stanice je v Královéhradeckém kraji, druhá v Pardubickém. Velká města jsou jen pro orientaci.',
+      cities: { praha: 'Praha', brno: 'Brno', ostrava: 'Ostrava' },
+    },
     eyebrow: 'Doporučujeme',
     h2: 'Ověřené a doporučené chovatelské stanice',
     lead: 'Dvě stanice, kterým bychom svěřili vlastní kotě. Napište jim přímo – odpoví vám přímo chovatelé, ne prostředník.',

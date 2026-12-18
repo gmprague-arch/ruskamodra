@@ -10,7 +10,7 @@ import { litterPages } from '../data/litter-pages.mjs';
 import { articles, localArticle } from '../data/articles.mjs';
 import { trText, trStory } from '../i18n/data-tr.mjs';
 import {
-  esc, ext, icon, picture, pagePath, catEyes, quickCatteries, recBar, catteryCard,
+  esc, ext, icon, picture, pagePath, catEyes, czMap, quickCatteries, recBar, catteryCard,
   breadcrumbs, emailLink, largestJpg, brand, lightboxDialog,
 } from './components.mjs';
 
@@ -516,6 +516,8 @@ export const pages = {
     pageHero(lang, 'catteries', t) +
     `<section class="section section--tight" id="stanice" aria-label="${esc(t.catteries.h2)}"><div class="container">
       <div class="grid grid-2 catteries catteries--two">${catteries.map((c) => catteryCard(c, t, 'h2')).join('')}</div>
+      <h2 class="map-title">${esc(t.catteries.map.h)}</h2>
+      ${czMap(t, catteries)}
       ${t.catteries.note ? `<p class="disclaimer">${icon('info')}<span>${esc(t.catteries.note)}</span></p>` : ''}
     </div></section>` +
     why(t) +

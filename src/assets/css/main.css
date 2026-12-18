@@ -1221,3 +1221,21 @@ html.is-wheeling { scroll-behavior: auto; }
   86.5%, 95.5% { opacity: .9; transform: scaleY(.75); }
   98%, 100% { opacity: 0; transform: scaleY(.2); }
 }
+
+/* ---------- Kolo 17: mapka ČR s doporučenými stanicemi ---------- */
+.map-title { max-width: 860px; margin: clamp(2rem, 5vw, 3rem) auto 1rem; font-family: var(--font-display); font-size: clamp(1.35rem, 2.6vw, 1.8rem); }
+.cz-map { margin: 0 auto; max-width: 860px; padding: clamp(.75rem, 2.5vw, 1.5rem); border-radius: var(--radius); }
+.cz-map svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cz-map .map-land { fill: rgba(143, 168, 200, .10); stroke: var(--silver); stroke-width: 1.6; stroke-linejoin: round; }
+.map-city circle { fill: var(--silver-2); opacity: .75; }
+.map-city text { fill: var(--muted); font: 500 15px/1 var(--font); }
+.map-pin .map-dot { fill: var(--emerald-2); stroke: var(--bg); stroke-width: 2; }
+.map-pin .map-name { fill: var(--text); font: 700 16px/1 var(--font); }
+.map-pin .map-town { fill: var(--emerald-2); font: 500 13px/1 var(--font); }
+.cz-map figcaption { margin-top: .75rem; font-size: .9rem; color: var(--muted); }
+@media (max-width: 560px) {
+  .map-city text { font-size: 24px; }
+  .map-pin .map-name { font-size: 26px; }
+  .map-pin .map-name { transform: translateY(-5px); }
+  .map-pin .map-town { font-size: 21px; transform: translateY(8px); }
+}
