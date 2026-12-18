@@ -169,9 +169,10 @@ export default {
   catteries: {
     map: {
       h: 'Where to find them',
-      aria: 'Map of the Czech Republic showing the recommended catteries TASHIDELE in Chleny and Sirimal Cat in Březová nad Svitavou',
+      aria: 'Map of the Czech Republic with the recommended catteries. Click a cattery to open its website.',
       caption: 'One cattery is in the Hradec Králové Region, the other in the Pardubice Region. The big cities are shown for orientation only.',
-      cities: { praha: 'Prague', brno: 'Brno', ostrava: 'Ostrava' },
+      hint: 'Click a cat on the map to go straight to the cattery’s website.',
+      cities: { praha: 'Prague', brno: 'Brno', ostrava: 'Ostrava', plzen: 'Pilsen', liberec: 'Liberec', pardubice: 'Pardubice', kv: 'Karlovy Vary', cb: 'České Budějovice' },
     },
     eyebrow: 'We recommend',
     h2: 'Verified and recommended catteries',

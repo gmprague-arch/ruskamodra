@@ -513,11 +513,14 @@ export const pages = {
     why(t) + breedTeaser(lang, t) + guideTeaser(lang, t) + faqSection(t) + aboutTeaser(lang, t),
 
   catteries: (lang, t) =>
-    pageHero(lang, 'catteries', t) +
+    `<section class="page-hero page-hero--map"><div class="container hero-map-grid"><div>
+    ${breadcrumbs(lang, 'catteries', t)}
+    <h1>${esc(t.pages.catteries.h1)}</h1>
+    <p class="lead">${esc(t.pages.catteries.lead)}</p>
+    <p class="map-hint">${icon('pin')}<span>${esc(t.catteries.map.hint)}</span></p>
+  </div>${czMap(t, catteries)}</div></section>` +
     `<section class="section section--tight" id="stanice" aria-label="${esc(t.catteries.h2)}"><div class="container">
       <div class="grid grid-2 catteries catteries--two">${catteries.map((c) => catteryCard(c, t, 'h2')).join('')}</div>
-      <h2 class="map-title">${esc(t.catteries.map.h)}</h2>
-      ${czMap(t, catteries)}
       ${t.catteries.note ? `<p class="disclaimer">${icon('info')}<span>${esc(t.catteries.note)}</span></p>` : ''}
     </div></section>` +
     why(t) +

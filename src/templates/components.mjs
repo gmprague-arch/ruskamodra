@@ -135,20 +135,21 @@ export const czMap = (t, list) => {
   const m = t.catteries.map;
   const cities = MAP_CITIES.map((c) => {
     const [x, y] = project(c.lon, c.lat);
-    const end = x > 480;
-    return `<g class="map-city"><circle cx="${x}" cy="${y}" r="4"/><text x="${end ? x - 9 : x + 9}" y="${y + 4}"${end ? ' text-anchor="end"' : ''}>${esc(m.cities[c.id])}</text></g>`;
+    const pos = { left: [x - 9, y + 5, 'end'], below: [x, y + 21, 'middle'], above: [x, y - 11, 'middle'] }[c.label] || [x + 9, y + 5, ''];
+    return `<g class="map-city"><circle cx="${x}" cy="${y}" r="4"/><text x="${pos[0]}" y="${pos[1]}"${pos[2] ? ` text-anchor="${pos[2]}"` : ''}>${esc(m.cities[c.id])}</text></g>`;
   }).join('');
+  // kočička nad tečkou, název stanice vpravo na střed kočičky, obec vpravo u tečky; celý pin je odkaz
   const pins = list.filter((c) => c.geo).map((c) => {
     const [x, y] = project(c.geo.lon, c.geo.lat);
     const left = c.geo.label === 'left';
-    const lx = left ? x - 24 : x + 24;
-    const anchor = left ? ' text-anchor="end"' : '';
-    const cat = kitten({ cls: 'map-kitten', track: false }).replace('<svg ', `<svg x="${x - 19}" y="${y - 40}" width="38" height="33" `);
-    return `<g class="map-pin"><circle class="map-dot" cx="${x}" cy="${y}" r="5"/>${cat}` +
-      `<text class="map-name" x="${lx}" y="${y - 22}"${anchor}>${esc(c.name.replace(/, CZ$/, ''))}</text>` +
-      `<text class="map-town" x="${lx}" y="${y - 4}"${anchor}>${esc(c.region || '')}</text></g>`;
+    const end = left ? ' text-anchor="end"' : '';
+    const cat = kitten({ cls: 'map-kitten', track: false }).replace('<svg ', `<svg x="${x - 21}" y="${y - 44}" width="42" height="36" `);
+    return `<a class="map-pin" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(`${c.name} – ${c.region || ''}`)}">` +
+      `<circle class="map-pulse" cx="${x}" cy="${y}" r="5"/><circle class="map-dot" cx="${x}" cy="${y}" r="5"/>${cat}` +
+      `<text class="map-name" x="${left ? x - 26 : x + 26}" y="${y - 21}"${end}>${esc(c.name)}</text>` +
+      `<text class="map-town" x="${left ? x - 11 : x + 11}" y="${y + 9}"${end}>${esc(c.region || '')}</text></a>`;
   }).join('');
-  return `<figure class="cz-map glass"><svg viewBox="0 0 ${MAP_W} ${MAP_H}" role="img" aria-label="${esc(m.aria)}">` +
+  return `<figure class="cz-map glass"><svg viewBox="0 0 ${MAP_W} ${MAP_H}" role="group" aria-label="${esc(m.aria)}">` +
     `<path class="map-land" d="${CZ_OUTLINE}"/>${cities}${pins}</svg>` +
     `<figcaption>${esc(m.caption)}</figcaption></figure>`;
 };
