@@ -129,10 +129,12 @@ ${key === 'notFound' ? '' : `<script type="application/ld+json">${schemaFor(lang
 
 function render(lang, key, t, ctx, opts = {}) {
   const body = pages[key](lang, t, ctx);
+  // Stránky s náhledy YouTube: spojení na i.ytimg.com navázat hned, ať se náhledy načítají s předstihem
+  const ytPreconnect = body.includes('https://i.ytimg.com/') ? '\n<link rel="preconnect" href="https://i.ytimg.com">' : '';
   return `<!doctype html>
 <html lang="${t.lang}" dir="${t.dir}" class="no-js">
 <head>
-${head(lang, key, t, opts).split('\n').filter(Boolean).join('\n')}
+${head(lang, key, t, opts).split('\n').filter(Boolean).join('\n')}${ytPreconnect}
 </head>
 <body>
 <a class="skip-link" href="#main">${esc(t.ui.skip)}</a>
