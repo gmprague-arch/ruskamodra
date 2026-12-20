@@ -406,3 +406,20 @@
     if (!pending && visible.size) { pending = true; requestAnimationFrame(update); }
   }, { passive: true });
 })();
+
+// ---------- Ukazatel dočtení stránky ----------
+(() => {
+  const bar = document.querySelector('.read-progress');
+  if (!bar) return;
+  let pending = false;
+  const update = () => {
+    pending = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.setProperty('--read', p.toFixed(4));
+  };
+  const req = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req, { passive: true });
+  update();
+})();

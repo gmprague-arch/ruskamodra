@@ -113,6 +113,8 @@ body::before {
 .skip-link:focus { top: 1rem; }
 
 .container { width: min(100% - 2 * var(--pad), var(--max)); margin-inline: auto; }
+.container--narrow { width: min(100% - 2 * var(--pad), 52rem); }
+.privacy h2 { font-size: 1.35rem; }
 .section { padding-block: clamp(2rem, 3.6vw, 3rem); position: relative; }
 .section--tight { padding-block: clamp(1.75rem, 3.5vw, 2.75rem); }
 
@@ -1183,3 +1185,84 @@ div.parent-link:hover { background: none; }
 .chart-hint { margin: 0 0 .6rem; font-size: .85rem; color: var(--muted); }
 .legend li { cursor: default; padding: .1rem .35rem; border-radius: 8px; transition: background .2s; }
 .legend li.is-on { background: rgba(200, 216, 234, 0.1); color: #f4f8fd; }
+
+/* ---------- Kolo 14: ukazatel dočtení stránky ---------- */
+.read-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 90; pointer-events: none; }
+.read-progress span { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--read, 0));
+  background: linear-gradient(90deg, #c8d6e8, #8fe3c4); box-shadow: 0 0 6px rgba(143, 227, 196, .35); border-radius: 0 2px 2px 0; }
+@media (prefers-reduced-motion: no-preference) { .read-progress span { transition: transform .08s linear; } }
+
+/* ---------- Kolo 15: plynulé rolování a klidné animace ---------- */
+.read-progress { height: 5px; }
+.read-progress span { border-radius: 0 3px 3px 0; transition: none; }
+/* Tlačítka a karty se po najetí myší nehýbou */
+.btn:hover, .btn--primary:hover, .btn--ghost:hover, .litter:hover, .litter-row:hover, .article-card:hover,
+.wp-thumb:hover, .quick-list a:hover, .ig-logo:hover { transform: none; }
+.yt:hover img, .litter:hover .litter-thumb img, .gallery button:hover img, .homes button:hover img,
+.ig-grid a:hover img, .yt:hover .yt-play { transform: none; }
+/* Slabý odlesk přes tlačítka, jeden pomalý přejezd (~2 s) */
+.btn--ghost::before { content: ''; position: absolute; inset: -40% auto -40% -80%; width: 60%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.12) 50%, transparent 100%);
+  transform: translateX(-120%) skewX(-18deg); }
+.btn--primary:hover::before, .btn--ghost:hover::before { animation: sheen2 2s cubic-bezier(.45, .05, .35, 1) 1 both; }
+@keyframes sheen2 { from { transform: translateX(-120%) skewX(-18deg); } to { transform: translateX(380%) skewX(-18deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .btn--primary:hover::before, .btn--ghost:hover::before { animation: none; }
+  .read-progress span { transition: none; }
+}
+html.is-wheeling { scroll-behavior: auto; }
+
+/* ---------- Kolo 16: kočička se občas nenápadně olízne ---------- */
+.cat-eyes .tongue, .cat-eyes .mouth-gap { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-eyes .tongue { transform-box: view-box; transform-origin: 100px 140px; animation: lick 12s ease-in-out infinite; animation-delay: 3s; }
+  .hero-eyes .mouth-gap { transform-box: view-box; transform-origin: 100px 139px; animation: lick-mouth 12s ease-in-out infinite; animation-delay: 3s; }
+}
+/* jen špička jazýčku vykoukne, pomalu se stočí ke koutku na kočičině pravé straně a schová se */
+@keyframes lick {
+  0%, 84% { opacity: 0; transform: rotate(0) scaleY(.15); }
+  84.5% { opacity: 1; transform: rotate(0) scaleY(.15); }
+  88% { opacity: 1; transform: rotate(8deg) scaleY(.62); }
+  92.5% { opacity: 1; transform: translateY(-.5px) rotate(34deg) scaleY(.66); }
+  96.5% { opacity: 1; transform: rotate(10deg) scaleY(.2); }
+  97%, 100% { opacity: 0; transform: rotate(0) scaleY(.15); }
+}
+@keyframes lick-mouth {
+  0%, 83.5% { opacity: 0; transform: scaleY(.2); }
+  86.5%, 95.5% { opacity: .9; transform: scaleY(.75); }
+  98%, 100% { opacity: 0; transform: scaleY(.2); }
+}
+
+/* ---------- Kolo 17: mapka ČR s doporučenými stanicemi (nahoře vpravo, klikací) ---------- */
+.hero-map-grid { display: grid; gap: clamp(1.25rem, 3vw, 2.5rem); align-items: center; }
+@media (min-width: 960px) { .hero-map-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
+.map-hint { display: flex; gap: .5rem; align-items: center; margin-top: 1rem; color: var(--emerald-2); font-size: .95rem; }
+.map-hint svg { width: 18px; height: 18px; flex: none; }
+.cz-map { margin: 0; padding: clamp(.6rem, 2vw, 1.25rem); border-radius: var(--radius); }
+.cz-map svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cz-map .map-land { fill: rgba(143, 168, 200, .10); stroke: var(--silver); stroke-width: 1.6; stroke-linejoin: round; }
+.map-city circle { fill: var(--silver-2); opacity: .7; }
+.map-city text { fill: var(--muted); font: 500 14px/1 var(--font); }
+.map-pin { cursor: pointer; }
+.map-pin .map-dot { fill: var(--emerald-2); stroke: var(--bg); stroke-width: 2; }
+.map-pin .map-pulse { fill: var(--emerald-2); opacity: 0; }
+.map-pin .map-name { fill: var(--text); font: 700 16px/1 var(--font); transition: fill .3s; }
+.map-pin .map-town { fill: var(--emerald-2); font: 500 13px/1 var(--font); }
+.map-pin:hover .map-name, .map-pin:focus-visible .map-name { fill: var(--emerald-2); }
+.map-pin:focus-visible { outline: 2px solid var(--emerald-2); outline-offset: 4px; }
+.cz-map figcaption { margin-top: .6rem; font-size: .85rem; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .map-pin .map-pulse { transform-box: fill-box; transform-origin: center; animation: map-pulse 2.8s ease-out infinite; }
+  .map-pin + .map-pin .map-pulse { animation-delay: 1.4s; }
+  .map-city circle { animation: map-twinkle 4.5s ease-in-out infinite; }
+  .map-city:nth-of-type(2n) circle { animation-delay: 1.5s; }
+  .map-city:nth-of-type(3n) circle { animation-delay: 3s; }
+}
+@keyframes map-pulse { 0% { opacity: .55; transform: scale(1); } 80%, 100% { opacity: 0; transform: scale(3.6); } }
+@keyframes map-twinkle { 0%, 100% { opacity: .7; } 50% { opacity: .3; } }
+@media (max-width: 560px) {
+  .map-city text { font-size: 21px; }
+  .map-pin .map-name { font-size: 22px; }
+  .map-pin .map-town { font-size: 19px; transform: translateY(4px); }
+}

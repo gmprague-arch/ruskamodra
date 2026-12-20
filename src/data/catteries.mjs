@@ -16,7 +16,8 @@ export const catteries = [
     instagram: null,
     facebook: null,
     country: 'CZ',
-    region: null,              // volitelně např. 'Praha'
+    region: 'Chleny',          // obec podle kontaktu na webu stanice (12/2026)
+    geo: { lon: 16.2337, lat: 50.1353 },
     // Odznaky: pedigree (PP FIFe), health (zdravotní testy rodičů), social (rodinná socializace),
     // vet (očkování + čip + EU pas) – potvrzeno.
     badges: ['pedigree', 'health', 'social', 'vet'],
@@ -30,7 +31,8 @@ export const catteries = [
     instagram: null,
     facebook: null,
     country: 'CZ',
-    region: null,
+    region: 'Březová nad Svitavou',
+    geo: { lon: 16.5181, lat: 49.6436, label: 'left' },
     badges: ['pedigree', 'health', 'social', 'vet'],
     monogram: 'S',
   },
