@@ -459,15 +459,19 @@ p { text-wrap: pretty; }
 }
 .yt img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease), opacity .3s; opacity: .9; }
 .yt:hover img { transform: scale(1.04); opacity: 1; }
+/* tlačítko play = kočička s jazýčkem ve tvaru YouTube tlačítka (components.mjs → catPlay) */
 .yt-play {
-  position: absolute; inset: 0; margin: auto; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center;
-  background: rgba(11, 15, 23, 0.35); border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 10px 30px rgba(0, 0, 0, 0.5);
-  transition: transform .3s var(--ease), background-color .3s;
+  position: absolute; inset: 0; margin: auto; width: 86px; height: 75px; display: block; color: #ff0033;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+  transition: transform .3s var(--ease), color .3s;
 }
-@supports (backdrop-filter: blur(1px)) { .yt-play { backdrop-filter: blur(10px) saturate(160%); } }
-.yt-play svg { width: 28px; height: 28px; margin-left: 4px; color: #fff; }
-.yt:hover .yt-play { transform: scale(1.08); background: rgba(16, 185, 129, 0.55); }
+.cat-play { width: 100%; height: 100%; overflow: visible; }
+.cp-face { fill: currentColor; }
+.cp-tongue { transform-origin: 60px 77px; transform-box: view-box; }
+.yt:hover .yt-play, .yt:focus-visible .yt-play { transform: scale(1.08); color: #ff1f4b; }
+.yt:hover .cp-tongue, .yt:focus-visible .cp-tongue { animation: cp-blep .9s var(--ease) infinite alternate; }
+@keyframes cp-blep { from { transform: rotate(-7deg) scaleY(1); } to { transform: rotate(7deg) scaleY(1.12); } }
+@media (prefers-reduced-motion: reduce) { .yt:hover .cp-tongue, .yt:focus-visible .cp-tongue { animation: none; } }
 .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video-body { padding: 1.1rem 1.25rem 1.35rem; }
 .video-body h3 { font-size: 1.02rem; line-height: 1.35; }
@@ -479,8 +483,7 @@ p { text-wrap: pretty; }
 .promo-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
 .promo-video { padding: 8px; border-radius: 28px; }
 .yt--promo { border-radius: 22px; }
-.yt-play--lg { width: 96px; height: 96px; }
-.yt-play--lg svg { width: 36px; height: 36px; }
+.yt-play--lg { width: 118px; height: 102px; }
 .promo-views {
   position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: .45rem;
   padding: .45rem .8rem; border-radius: 999px; font-size: .9rem; font-weight: 650; color: #fff;
@@ -499,8 +502,7 @@ p { text-wrap: pretty; }
 .litter-thumb { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: radial-gradient(circle at 50% 40%, #1d2a40, #0b0f17 70%); }
 .litter-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
 .litter:hover .litter-thumb img { transform: scale(1.06); }
-.yt-play--sm { width: 52px; height: 52px; }
-.yt-play--sm svg { width: 20px; height: 20px; }
+.yt-play--sm { width: 60px; height: 52px; }
 .litter-letter {
   position: absolute; left: 12px; top: 10px; font-family: var(--font-display); font-size: 2.2rem; font-weight: 600; line-height: 1;
   color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
@@ -741,7 +743,6 @@ p { text-wrap: pretty; }
 .promo-video { padding: 10px; border-radius: calc(var(--radius) + 10px); }
 .yt--promo, .promo-video .yt { border-radius: var(--radius); }
 .week-videos .yt, .video-main .yt { border-radius: 12px; }
-.yt:hover .yt-play { background: rgba(143, 168, 200, 0.55); }
 .ig-grid a { border-radius: var(--radius-sm); }
 
 /* ---------- tlačítka: stříbrno-šedá ruské modré místo zelené ---------- */

@@ -11,7 +11,7 @@ import { articles, localArticle } from '../data/articles.mjs';
 import { trText, trStory } from '../i18n/data-tr.mjs';
 import {
   esc, ext, icon, picture, pagePath, catEyes, quickCatteries, recBar, catteryCard,
-  breadcrumbs, emailLink, largestJpg, brand, lightboxDialog,
+  breadcrumbs, emailLink, largestJpg, brand, lightboxDialog, catPlay,
 } from './components.mjs';
 
 // ---------- sekce ----------
@@ -35,7 +35,7 @@ const hero = (lang, t) => `
         <div class="hero-frame hero-video glass">
           <a class="yt yt--promo" href="https://www.youtube.com/watch?v=${promo.id}" data-yt="${promo.id}" data-title="${esc(promo.title[lang] ?? promo.title.cs)}" target="_blank" rel="noopener noreferrer">
             <img src="https://i.ytimg.com/vi/${promo.id}/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/${promo.id}/sddefault.jpg" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
-            <span class="yt-play yt-play--lg">${icon('play')}<span class="sr-only">${esc(t.ui.playVideo)}: ${esc(t.hero.videoTitle)}</span></span>
+            <span class="yt-play yt-play--lg">${catPlay()}<span class="sr-only">${esc(t.ui.playVideo)}: ${esc(t.hero.videoTitle)}</span></span>
           </a>
           <p class="hero-video-cap">${brand('youtube', 'brand-logo--lg')}<span><strong>${esc(t.hero.videoTitle)}</strong><span>${esc(t.hero.videoSub)}</span></span></p>
         </div>
@@ -61,7 +61,7 @@ const promoSection = (lang, t) => {
       <div class="promo-video glass">
         <a class="yt yt--promo" href="https://www.youtube.com/watch?v=${promo.id}" data-yt="${promo.id}" data-title="${esc(title)}" target="_blank" rel="noopener noreferrer">
           <img src="${ytThumb(promo.id, 'maxresdefault')}" data-fallback="${ytThumb(promo.id)}" alt="" width="1280" height="720" loading="lazy" decoding="async">
-          <span class="yt-play yt-play--lg">${icon('play')}<span class="sr-only">${esc(t.ui.playVideo)}: ${esc(title)}</span></span>
+          <span class="yt-play yt-play--lg">${catPlay()}<span class="sr-only">${esc(t.ui.playVideo)}: ${esc(title)}</span></span>
           <span class="promo-views">${brand('youtube')}${esc(t.promo.views(new Intl.NumberFormat(lang).format(promo.views)))}</span>
         </a>
       </div>
@@ -161,7 +161,7 @@ const videoCard = (v, lang, t) => {
   return `<article class="video-card glass reveal">
   <a class="yt" href="https://www.youtube.com/watch?v=${v.id}" data-yt="${v.id}" data-title="${esc(title)}" target="_blank" rel="noopener noreferrer">
     <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
-    <span class="yt-play">${icon('play')}<span class="sr-only">${esc(t.ui.playVideo)}: ${esc(title)}</span></span>
+    <span class="yt-play">${catPlay()}<span class="sr-only">${esc(t.ui.playVideo)}: ${esc(title)}</span></span>
     ${v.views ? `<span class="promo-views promo-views--sm">${brand('youtube')}${esc(t.youtube.views(new Intl.NumberFormat(lang).format(v.views)))}</span>` : ''}
   </a>
   <div class="video-body"><h3>${esc(title)}</h3><p>${esc(desc)}</p></div>
@@ -324,7 +324,7 @@ const weightTable = (lp, t, lang) => { const kc = kittenColors(lp); return `<det
 
 const ytFacade = (id, title, t, cls = '', big = false) => `<a class="yt${cls}" href="https://www.youtube.com/watch?v=${id}" data-yt="${id}" data-title="${esc(title)}" target="_blank" rel="noopener noreferrer">
     <img src="https://i.ytimg.com/vi/${id}/${big ? 'maxresdefault' : 'mqdefault'}.jpg"${big ? ` data-fallback="https://i.ytimg.com/vi/${id}/sddefault.jpg"` : ''} alt="" width="${big ? 1280 : 320}" height="${big ? 720 : 180}"${big ? '' : ' loading="lazy"'} decoding="async">
-    <span class="yt-play yt-play--sm">${icon('play')}<span class="sr-only">${esc(t.ui.playVideo)}: ${esc(title)}</span></span></a>`;
+    <span class="yt-play${big ? ' yt-play--lg' : ' yt-play--sm'}">${catPlay()}<span class="sr-only">${esc(t.ui.playVideo)}: ${esc(title)}</span></span></a>`;
 
 const litterPage = (L) => (lang, t) => {
   const i = litterPages.findIndex((x) => x.letter === L);

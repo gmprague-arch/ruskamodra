@@ -129,6 +129,29 @@ export const kitten = ({ label = '', cls = '', track = true } = {}) => {
 export const catEyes = (label, cls = '') => kitten({ label, cls });
 export const logoSvg = () => kitten({ cls: 'logo-kitten' });
 
+// ---------- tlačítko play: kočička s vyplazeným jazýčkem, play je nosánek ----------
+//  Tvar hlavy je zaoblený obdélník jako u YouTube; barvu určuje CSS (.cp-face).
+export const catPlay = () =>
+  `<svg class="cat-play" viewBox="0 0 120 104" aria-hidden="true" focusable="false">` +
+  // uši
+  `<path class="cp-face" d="M10 44 L15 3 Q17 -3 23 1 L54 26Z"/><path class="cp-face" d="M110 44 L105 3 Q103 -3 97 1 L66 26Z"/>` +
+  `<path d="M20 32 L22 10 L42 26Z" fill="#ffb3c4" opacity=".85"/><path d="M100 32 L98 10 L78 26Z" fill="#ffb3c4" opacity=".85"/>` +
+  // hlava = tlačítko ve tvaru YouTube
+  `<rect class="cp-face" x="4" y="20" width="112" height="76" rx="26"/>` +
+  // zavřená spokojená očka
+  `<path d="M28 44 Q35 36 42 44M78 44 Q85 36 92 44" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>` +
+  // tvářičky
+  `<ellipse cx="25" cy="60" rx="8" ry="5" fill="#ffb3c4" opacity=".55"/><ellipse cx="95" cy="60" rx="8" ry="5" fill="#ffb3c4" opacity=".55"/>` +
+  // jazýček
+  `<g class="cp-tongue"><path d="M52 77 Q51 102 60 102 Q69 102 68 77Z" fill="#ff7fa0" stroke="#d9466c" stroke-width="2" stroke-linejoin="round"/><path d="M60 82 V95" stroke="#d9466c" stroke-width="2" stroke-linecap="round"/></g>` +
+  // tlamička
+  `<path d="M60 71 V75 M60 75 Q54 82 46 77 M60 75 Q66 82 74 77" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` +
+  // play = nosánek
+  `<path d="M49 42 Q49 37 53.5 39.5 L72 50.5 Q76 53 72 55.5 L53.5 66.5 Q49 69 49 64Z" fill="#fff"/>` +
+  // vousky
+  `<path d="M14 66 -2 62M14 72 -2 76M106 66 122 62M106 72 122 76" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>` +
+  `</svg>`;
+
 // ---------- značková loga sociálních sítí ----------
 let brandId = 0;
 export const brand = (name, cls = '') => {
