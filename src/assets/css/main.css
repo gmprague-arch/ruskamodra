@@ -613,9 +613,24 @@ p { text-wrap: pretty; }
 .brand-logo { flex: none; width: 1.35em; height: auto; }
 @keyframes blink { 0%, 93%, 97%, 100% { transform: scaleY(0); } 95% { transform: scaleY(1); } }
 
-/* ---------- Reveal on scroll ---------- */
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+/* ---------- Plynulé vykreslování při rolování: z průsvitna do skutečna ---------- */
+.js .reveal {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity 1.7s cubic-bezier(.33, .1, .25, 1), transform 1.9s cubic-bezier(.22, .61, .36, 1);
+  transition-delay: var(--rd, 0s);
+}
 .js .reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- Obrázky: jemné vynoření po stažení, do té doby tichý třpyt v rámečku ---------- */
+.js img.lz-wait { opacity: 0 !important; }
+.js img.lz-in { animation: lzIn .9s var(--ease); }
+@keyframes lzIn { from { opacity: 0; } }
+.js :not(.glass):has(> img.lz-wait) {
+  background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 30%, rgba(214, 228, 244, 0.09) 50%, rgba(255, 255, 255, 0) 70%);
+  background-size: 220% 100%;
+  animation: lzShimmer 1.6s linear infinite;
+}
+@keyframes lzShimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
 
 /* ---------- 404 ---------- */
 .notfound { min-height: 60vh; display: grid; place-items: center; text-align: center; }
@@ -626,6 +641,7 @@ p { text-wrap: pretty; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .js .reveal { opacity: 1; transform: none; }
+  .js img.lz-wait { opacity: 1 !important; }
   .cat-eyes .lid { animation: none; }
   .glass::after { display: none; }
 }
