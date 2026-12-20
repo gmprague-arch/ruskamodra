@@ -1,0 +1,65 @@
+# Přesměrování staré domény ruskamodra.com na nový web www.ruskamodra.cz (301 = trvale).
+# Nahrajte tento soubor jako .htaccess do kořenové složky webu ruskamodra.com (místo starého webu).
+# Každá stará stránka vede na svůj protějšek, ostatní adresy na úvodní stránku.
+# Vygenerováno z src/data/redirects.mjs.
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 0) Ověřovací soubor Google Search Console nechat na místě (nutné pro „Změnu adresy“)
+RewriteRule ^google[0-9a-f]+\.html$ - [L]
+
+# 1) Stará stránka → odpovídající nová stránka
+RewriteRule ^index\.html$ https://www.ruskamodra.cz/ [R=301,L,NC]
+RewriteRule ^o-nas/$ https://www.ruskamodra.cz/o-nas/ [R=301,L,NC]
+RewriteRule ^o-nas/index\.html$ https://www.ruskamodra.cz/o-nas/ [R=301,L,NC]
+RewriteRule ^blog/$ https://www.ruskamodra.cz/clanky/ [R=301,L,NC]
+RewriteRule ^blog/index\.html$ https://www.ruskamodra.cz/clanky/ [R=301,L,NC]
+RewriteRule ^kontakt/$ https://www.ruskamodra.cz/o-nas/ [R=301,L,NC]
+RewriteRule ^kontakt/index\.html$ https://www.ruskamodra.cz/o-nas/ [R=301,L,NC]
+RewriteRule ^povaha/$ https://www.ruskamodra.cz/povaha-ruske-modre-kocky/ [R=301,L,NC]
+RewriteRule ^povaha/index\.html$ https://www.ruskamodra.cz/povaha-ruske-modre-kocky/ [R=301,L,NC]
+RewriteRule ^vanessa/$ https://www.ruskamodra.cz/clanky/vanessa-ruska-modra-kocka/ [R=301,L,NC]
+RewriteRule ^vanessa/index\.html$ https://www.ruskamodra.cz/clanky/vanessa-ruska-modra-kocka/ [R=301,L,NC]
+RewriteRule ^adele/$ https://www.ruskamodra.cz/clanky/adele-vamiron-ruska-modra-kocka/ [R=301,L,NC]
+RewriteRule ^adele/index\.html$ https://www.ruskamodra.cz/clanky/adele-vamiron-ruska-modra-kocka/ [R=301,L,NC]
+RewriteRule ^v-domovech/$ https://www.ruskamodra.cz/clanky/kotatka-vamiron-v-novych-domovech/ [R=301,L,NC]
+RewriteRule ^v-domovech/index\.html$ https://www.ruskamodra.cz/clanky/kotatka-vamiron-v-novych-domovech/ [R=301,L,NC]
+RewriteRule ^kontakt\.html$ https://www.ruskamodra.cz/o-nas/ [R=301,L,NC]
+RewriteRule ^o-nas\.html$ https://www.ruskamodra.cz/o-nas/ [R=301,L,NC]
+RewriteRule ^napsali-o-nas\.html$ https://www.ruskamodra.cz/clanky/napsali-o-nas-rozhovor-idnes/ [R=301,L,NC]
+RewriteRule ^obdobi-socializace-u-kotat\.html$ https://www.ruskamodra.cz/clanky/obdobi-socializace-u-kotat/ [R=301,L,NC]
+RewriteRule ^ruska-modra-kocka-prodej-bez-pp\.html$ https://www.ruskamodra.cz/clanky/ruska-modra-kocka-prodej-s-pp-nebo-bez-pp/ [R=301,L,NC]
+RewriteRule ^tapety-na-plochu-pc-a-mobilu\.html$ https://www.ruskamodra.cz/clanky/tapety-na-plochu-pc-a-mobilu/ [R=301,L,NC]
+RewriteRule ^ruska-modra-kotatka-s-pp\.html$ https://www.ruskamodra.cz/vrhy-kotatek/vrh-a/ [R=301,L,NC]
+RewriteRule ^kotatka-vrh-b-ruska-modra\.html$ https://www.ruskamodra.cz/vrhy-kotatek/vrh-b/ [R=301,L,NC]
+RewriteRule ^ruska-modra-kocka-kote\.html$ https://www.ruskamodra.cz/vrhy-kotatek/vrh-c/ [R=301,L,NC]
+RewriteRule ^vrh-d-ruska-modra-kocka-prodej\.html$ https://www.ruskamodra.cz/vrhy-kotatek/vrh-d/ [R=301,L,NC]
+RewriteRule ^ruska-modra-kotatka-vrh-e\.html$ https://www.ruskamodra.cz/vrhy-kotatek/vrh-e/ [R=301,L,NC]
+RewriteRule ^ruska-modra-kotatka-s-prukazem-puvodu-vrh-e\.html$ https://www.ruskamodra.cz/vrhy-kotatek/vrh-f/ [R=301,L,NC]
+RewriteRule ^russian-blue-kitten-cattery-breder-litter-g\.html$ https://www.ruskamodra.cz/vrhy-kotatek/vrh-g/ [R=301,L,NC]
+RewriteRule ^ruska-modra-kotatka\.html$ https://www.ruskamodra.cz/vrhy-kotatek/vrh-h/ [R=301,L,NC]
+RewriteRule ^blog/napsali-o-nas\.html$ https://www.ruskamodra.cz/clanky/napsali-o-nas-rozhovor-idnes/ [R=301,L,NC]
+RewriteRule ^blog/obdobi-socializace-u-kotat\.html$ https://www.ruskamodra.cz/clanky/obdobi-socializace-u-kotat/ [R=301,L,NC]
+RewriteRule ^blog/ruska-modra-kocka-prodej-bez-pp\.html$ https://www.ruskamodra.cz/clanky/ruska-modra-kocka-prodej-s-pp-nebo-bez-pp/ [R=301,L,NC]
+RewriteRule ^blog/tapety-na-plochu-pc-a-mobilu\.html$ https://www.ruskamodra.cz/clanky/tapety-na-plochu-pc-a-mobilu/ [R=301,L,NC]
+RewriteRule ^blog/ruska-modra-kotatka-s-pp\.html$ https://www.ruskamodra.cz/vrhy-kotatek/vrh-a/ [R=301,L,NC]
+RewriteRule ^blog/kotatka-vrh-b-ruska-modra\.html$ https://www.ruskamodra.cz/vrhy-kotatek/vrh-b/ [R=301,L,NC]
+RewriteRule ^blog/ruska-modra-kocka-kote\.html$ https://www.ruskamodra.cz/vrhy-kotatek/vrh-c/ [R=301,L,NC]
+RewriteRule ^blog/vrh-d-ruska-modra-kocka-prodej\.html$ https://www.ruskamodra.cz/vrhy-kotatek/vrh-d/ [R=301,L,NC]
+RewriteRule ^blog/ruska-modra-kotatka-vrh-e\.html$ https://www.ruskamodra.cz/vrhy-kotatek/vrh-e/ [R=301,L,NC]
+RewriteRule ^blog/ruska-modra-kotatka-s-prukazem-puvodu-vrh-e\.html$ https://www.ruskamodra.cz/vrhy-kotatek/vrh-f/ [R=301,L,NC]
+RewriteRule ^blog/russian-blue-kitten-cattery-breder-litter-g\.html$ https://www.ruskamodra.cz/vrhy-kotatek/vrh-g/ [R=301,L,NC]
+RewriteRule ^blog/ruska-modra-kotatka\.html$ https://www.ruskamodra.cz/vrhy-kotatek/vrh-h/ [R=301,L,NC]
+
+# 2) Tapety mají na novém webu stejné adresy
+RewriteRule ^(tapety/.*)$ https://www.ruskamodra.cz/$1 [R=301,L]
+
+# 3) Všechno ostatní (úvod, fotky, neznámé adresy) → úvodní stránka nového webu
+RewriteRule ^ https://www.ruskamodra.cz/ [R=301,L]
+</IfModule>
+
+# Záloha pro hosting bez mod_rewrite: aspoň vše na úvod nového webu
+<IfModule !mod_rewrite.c>
+RedirectMatch 301 ^/(.*)$ https://www.ruskamodra.cz/
+</IfModule>
