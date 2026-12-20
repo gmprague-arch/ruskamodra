@@ -100,7 +100,7 @@ export default {
     openPhoto: 'Enlarge photo',
     headerCta: 'Verified recommended catteries',
     emailLabel: 'Send an e-mail',
-    emailNoJs: 'gmprague [at] gmail [dot] com',
+    emailNoJs: 'info [at] ruskamodra [dot] cz',
     readMore: 'Read more',
     backToTop: 'Back to top',
     coopNav: 'Partnerships',

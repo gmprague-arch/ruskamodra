@@ -100,7 +100,7 @@ export default {
     openPhoto: 'Foto vergrößern',
     headerCta: 'Geprüfte empfohlene Züchter',
     emailLabel: 'E-Mail schreiben',
-    emailNoJs: 'gmprague [at] gmail [punkt] com',
+    emailNoJs: 'info [at] ruskamodra [punkt] cz',
     readMore: 'Weiterlesen',
     backToTop: 'Nach oben',
     coopNav: 'Kooperation',

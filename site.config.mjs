@@ -43,7 +43,7 @@ export const site = {
   },
 
   // E-mail se do HTML nevypisuje v čitelné podobě – skládá se až v prohlížeči (ochrana před boty).
-  email: { user: 'gmprague', domain: 'gmail.com' },
+  email: { user: 'info', domain: 'ruskamodra.cz' },
 
   // Čísla pro sekce „social proof“ a Spolupráce. Jen ověřená data! (stav k 13. 12. 2026)
   // Aktualizujte občas: YouTube → stránka kanálu „O kanálu“, Instagram → profil.

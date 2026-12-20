@@ -104,7 +104,7 @@ export default {
     openPhoto: 'Zvětšit fotografii',
     headerCta: 'Ověřené a doporučené stanice',
     emailLabel: 'Napsat e-mail',
-    emailNoJs: 'gmprague [zavináč] gmail [tečka] com',
+    emailNoJs: 'info [zavináč] ruskamodra [tečka] cz',
     readMore: 'Číst dál',
     backToTop: 'Nahoru',
     coopNav: 'Spolupráce',
