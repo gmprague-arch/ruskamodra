@@ -2,6 +2,7 @@
 //  Sdílené komponenty a pomocné funkce pro šablony
 // =============================================================
 import { site, routes, pageOrder, litterLetters, parentKey, navHidden } from '../../site.config.mjs';
+import { CZ_OUTLINE, MAP_W, MAP_H, MAP_CITIES, project } from '../data/cz-map.mjs';
 import { litterPages } from '../data/litter-pages.mjs';
 import { catteries } from '../data/catteries.mjs';
 import { readFileSync } from 'node:fs';
@@ -110,6 +111,7 @@ export const kitten = ({ label = '', cls = '', track = true } = {}) => {
     `<radialGradient id="kh${k}" cx="50%" cy="30%" r="55%"><stop offset="0" stop-color="#dfe8f2" stop-opacity=".55"/><stop offset="1" stop-color="#dfe8f2" stop-opacity="0"/></radialGradient>` +
     `<radialGradient id="ki${k}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#34d399" stop-opacity=".05"/><stop offset=".75" stop-color="#10b981" stop-opacity=".18"/><stop offset="1" stop-color="#064e3b" stop-opacity=".55"/></radialGradient>` +
     `<linearGradient id="ke${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7b3bd"/><stop offset="1" stop-color="#b9838f"/></linearGradient>` +
+    `<linearGradient id="kt${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3540"/><stop offset=".18" stop-color="#9c5a69"/><stop offset=".42" stop-color="#ec95a7"/><stop offset="1" stop-color="#f0a1b1"/></linearGradient>` +
     EYES.map((e, i) => `<clipPath id="kc${k}${i}"><path d="${e.clip}"/></clipPath>`).join('') +
     `</defs>` +
     // uši
@@ -120,10 +122,36 @@ export const kitten = ({ label = '', cls = '', track = true } = {}) => {
     `<path d="M100 38 C140 38 174 56 181 94 C185 118 176 134 166 146 C152 162 128 168 100 168 C72 168 48 162 34 146 C24 134 15 118 19 94 C26 56 60 38 100 38Z" fill="url(#kh${k})"/>` +
     // čumáček a tlamička
     `<ellipse cx="87" cy="139" rx="15" ry="11" fill="#c4d1df" opacity=".5"/><ellipse cx="113" cy="139" rx="15" ry="11" fill="#c4d1df" opacity=".5"/>` +
+    `<ellipse class="mouth-gap" cx="100" cy="140.5" rx="6.5" ry="3.6" fill="#4a3540"/>` +
+    `<g class="tongue"><path d="M96.4 138.5 C95.8 142.5 94.8 146.5 96.4 148.6 Q100 151.2 103.6 148.6 C105.2 146.5 104.2 142.5 103.6 138.5Z" fill="url(#kt${k})"/>` +
+    `<path d="M95.6 144.5 C95.2 146.5 95.3 147.8 96.4 148.6 Q100 151.2 103.6 148.6 C104.7 147.8 104.8 146.5 104.4 144.5" fill="none" stroke="#c06a7b" stroke-width=".8" stroke-linecap="round"/><path d="M100 143.5 V147.5" stroke="#c96f80" stroke-width=".8" stroke-linecap="round"/></g>` +
     `<path d="M94 122 Q100 118 106 122 Q103 129 100 130 Q97 129 94 122Z" fill="#6a5f6e"/>` +
     `<path d="M100 130 V136 M100 136 Q95 142 89 139 M100 136 Q105 142 111 139" fill="none" stroke="#4d5868" stroke-width="1.8" stroke-linecap="round"/>` +
     `<path class="whisker" d="M76 133 32 126M76 139 30 141M77 145 36 156M124 133 168 126M124 139 170 141M123 145 164 156"/>` +
     eyes + `</svg>`;
+};
+// ---------- mapka ČR s doporučenými stanicemi ----------
+export const czMap = (t, list) => {
+  const m = t.catteries.map;
+  const cities = MAP_CITIES.map((c) => {
+    const [x, y] = project(c.lon, c.lat);
+    const pos = { left: [x - 9, y + 5, 'end'], below: [x, y + 21, 'middle'], above: [x, y - 11, 'middle'] }[c.label] || [x + 9, y + 5, ''];
+    return `<g class="map-city"><circle cx="${x}" cy="${y}" r="4"/><text x="${pos[0]}" y="${pos[1]}"${pos[2] ? ` text-anchor="${pos[2]}"` : ''}>${esc(m.cities[c.id])}</text></g>`;
+  }).join('');
+  // kočička nad tečkou, název stanice vpravo na střed kočičky, obec vpravo u tečky; celý pin je odkaz
+  const pins = list.filter((c) => c.geo).map((c) => {
+    const [x, y] = project(c.geo.lon, c.geo.lat);
+    const left = c.geo.label === 'left';
+    const end = left ? ' text-anchor="end"' : '';
+    const cat = kitten({ cls: 'map-kitten', track: false }).replace('<svg ', `<svg x="${x - 21}" y="${y - 44}" width="42" height="36" `);
+    return `<a class="map-pin" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(`${c.name} – ${c.region || ''}`)}">` +
+      `<circle class="map-pulse" cx="${x}" cy="${y}" r="5"/><circle class="map-dot" cx="${x}" cy="${y}" r="5"/>${cat}` +
+      `<text class="map-name" x="${left ? x - 26 : x + 26}" y="${y - 21}"${end}>${esc(c.name)}</text>` +
+      `<text class="map-town" x="${left ? x - 11 : x + 11}" y="${y + 9}"${end}>${esc(c.region || '')}</text></a>`;
+  }).join('');
+  return `<figure class="cz-map glass"><svg viewBox="0 0 ${MAP_W} ${MAP_H}" role="group" aria-label="${esc(m.aria)}">` +
+    `<path class="map-land" d="${CZ_OUTLINE}"/>${cities}${pins}</svg>` +
+    `<figcaption>${esc(m.caption)}</figcaption></figure>`;
 };
 // zpětná kompatibilita
 export const catEyes = (label, cls = '') => kitten({ label, cls });
@@ -247,7 +275,7 @@ export const footer = (lang, t) => {
     </div>
     <div>
       <h2>${esc(t.footer.linksTitle)}</h2>
-      <ul class="footer-links" role="list">${pageOrder.map((p) => `<li><a href="${pagePath(lang, p.key)}">${esc(t.pages[p.key].navLabel)}</a></li>`).join('')}</ul>
+      <ul class="footer-links" role="list">${pageOrder.filter((p) => p.key !== 'privacy').map((p) => `<li><a href="${pagePath(lang, p.key)}">${esc(t.pages[p.key].navLabel)}</a></li>`).join('')}</ul>
     </div>
     <div>
       <h2>${esc(t.footer.followTitle)}</h2>
@@ -260,7 +288,7 @@ export const footer = (lang, t) => {
       <p class="footer-coop"><a class="link" href="${pagePath(lang, 'home')}#spoluprace">${esc(t.footer.coopLink)}</a></p>
     </div>
   </div>
-  <div class="container footer-bottom"><span>© ${site.founded}–${year} ${esc(t.brandLong)}. ${esc(t.footer.rights)}</span><span>${esc(t.footer.privacy)} <button type="button" class="link-btn" data-consent-open>${esc(t.footer.cookieSettings)}</button></span></div>
+  <div class="container footer-bottom"><span>© ${site.founded}–${year} ${esc(t.brandLong)}. ${esc(t.footer.rights)}</span><span>${esc(t.footer.privacy)} <a class="link" href="${pagePath(lang, 'privacy')}">${esc(t.pages.privacy.navLabel)}</a> · <button type="button" class="link-btn" data-consent-open>${esc(t.footer.cookieSettings)}</button></span></div>
 </footer>
 ${site.gaId ? `<div class="consent glass" id="consent" role="region" aria-labelledby="consent-title" data-ga="${esc(site.gaId)}" hidden>
   <div><p class="consent-title" id="consent-title">${esc(t.consent.title)}</p><p>${esc(t.consent.text)}</p></div>

@@ -43,7 +43,7 @@ export const site = {
   },
 
   // E-mail se do HTML nevypisuje v čitelné podobě – skládá se až v prohlížeči (ochrana před boty).
-  email: { user: 'gmprague', domain: 'gmail.com' },
+  email: { user: 'info', domain: 'ruskamodra.cz' },
 
   // Čísla pro sekce „social proof“ a Spolupráce. Jen ověřená data! (stav k 13. 12. 2026)
   // Aktualizujte občas: YouTube → stránka kanálu „O kanálu“, Instagram → profil.
@@ -115,6 +115,18 @@ export const routes = {
     pt: 'sobre-nos',
     ja: 'about',
   },
+  // Zásady ochrany osobních údajů (potřeba i pro ověření aplikace Google / YouTube API)
+  privacy: {
+    cs: 'ochrana-osobnich-udaju',
+    en: 'privacy-policy',
+    de: 'datenschutz',
+    sk: 'ochrana-osobnych-udajov',
+    pl: 'polityka-prywatnosci',
+    ru: 'politika-konfidencialnosti',
+    es: 'politica-de-privacidad',
+    pt: 'politica-de-privacidade',
+    ja: 'privacy-policy',
+  },
 };
 
 // Stránky vrhů A–H: rozcestník + jedna stránka pro každý vrh (slugy ve všech 9 jazycích)
@@ -135,7 +147,7 @@ export const articleKeys = articles.map((a) => `article-${a.slug}`);
 // nadřazená stránka (drobečková navigace)
 export const parentKey = (key) => (key.startsWith('litter-') ? 'litters' : key.startsWith('article-') || key === 'guide' || key === 'breed' ? 'blog' : null);
 // stránky, které nejsou v horním menu (jsou mezi články)
-export const navHidden = ['home', 'catteries', 'guide', 'breed'];
+export const navHidden = ['home', 'catteries', 'guide', 'breed', 'privacy'];
 
 // Pořadí stránek v navigaci a sitemapě (priority pro sitemap.xml)
 export const pageOrder = [
@@ -146,4 +158,5 @@ export const pageOrder = [
   { key: 'breed', priority: '0.7', changefreq: 'yearly' },
   { key: 'blog', priority: '0.6', changefreq: 'yearly' },
   { key: 'about', priority: '0.6', changefreq: 'yearly' },
+  { key: 'privacy', priority: '0.2', changefreq: 'yearly' },
 ];

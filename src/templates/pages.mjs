@@ -10,7 +10,7 @@ import { litterPages } from '../data/litter-pages.mjs';
 import { articles, localArticle } from '../data/articles.mjs';
 import { trText, trStory } from '../i18n/data-tr.mjs';
 import {
-  esc, ext, icon, picture, pagePath, catEyes, quickCatteries, recBar, catteryCard,
+  esc, ext, icon, picture, pagePath, catEyes, czMap, quickCatteries, recBar, catteryCard,
   breadcrumbs, emailLink, largestJpg, brand, lightboxDialog,
 } from './components.mjs';
 
@@ -513,7 +513,12 @@ export const pages = {
     why(t) + breedTeaser(lang, t) + guideTeaser(lang, t) + faqSection(t) + aboutTeaser(lang, t),
 
   catteries: (lang, t) =>
-    pageHero(lang, 'catteries', t) +
+    `<section class="page-hero page-hero--map"><div class="container hero-map-grid"><div>
+    ${breadcrumbs(lang, 'catteries', t)}
+    <h1>${esc(t.pages.catteries.h1)}</h1>
+    <p class="lead">${esc(t.pages.catteries.lead)}</p>
+    <p class="map-hint">${icon('pin')}<span>${esc(t.catteries.map.hint)}</span></p>
+  </div>${czMap(t, catteries)}</div></section>` +
     `<section class="section section--tight" id="stanice" aria-label="${esc(t.catteries.h2)}"><div class="container">
       <div class="grid grid-2 catteries catteries--two">${catteries.map((c) => catteryCard(c, t, 'h2')).join('')}</div>
       ${t.catteries.note ? `<p class="disclaimer">${icon('info')}<span>${esc(t.catteries.note)}</span></p>` : ''}
@@ -577,6 +582,15 @@ export const pages = {
       </div>
     </div></section>` +
     catteriesSection(lang, t),
+
+  privacy: (lang, t) =>
+    pageHero(lang, 'privacy', t) +
+    `<section class="section section--tight"><div class="container container--narrow">
+      <div class="glass card-pad stack-lg prose privacy">
+        <p class="note">${esc(t.privacy.updated)}</p>
+        ${t.privacy.sections.map((s) => `<div><h2>${esc(s.h2)}</h2>${s.p.map((p) => `<p>${p.replaceAll('{email}', emailLink(t, 'link', { iconHtml: ' ' }))}</p>`).join('')}</div>`).join('')}
+      </div>
+    </div></section>`,
 
   notFound: (lang, t) => `
 <section class="section notfound"><div class="container stack">

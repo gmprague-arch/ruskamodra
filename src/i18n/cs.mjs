@@ -104,7 +104,7 @@ export default {
     openPhoto: 'Zvětšit fotografii',
     headerCta: 'Ověřené a doporučené stanice',
     emailLabel: 'Napsat e-mail',
-    emailNoJs: 'gmprague [zavináč] gmail [tečka] com',
+    emailNoJs: 'info [zavináč] ruskamodra [tečka] cz',
     readMore: 'Číst dál',
     backToTop: 'Nahoru',
     coopNav: 'Spolupráce',
@@ -175,6 +175,13 @@ export default {
   },
 
   catteries: {
+    map: {
+      h: 'Kde stanice najdete',
+      aria: 'Mapa České republiky s doporučenými chovatelskými stanicemi. Kliknutím na stanici otevřete její web.',
+      caption: 'Jedna stanice je v Královéhradeckém kraji, druhá v Pardubickém. Velká města jsou jen pro orientaci.',
+      hint: 'Klikněte na kočičku na mapě a dostanete se rovnou na web stanice.',
+      cities: { praha: 'Praha', brno: 'Brno', ostrava: 'Ostrava', plzen: 'Plzeň', liberec: 'Liberec', pardubice: 'Pardubice', kv: 'Karlovy Vary', cb: 'České Budějovice' },
+    },
     eyebrow: 'Doporučujeme',
     h2: 'Ověřené a doporučené chovatelské stanice',
     lead: 'Dvě stanice, kterým bychom svěřili vlastní kotě. Napište jim přímo – odpoví vám přímo chovatelé, ne prostředník.',

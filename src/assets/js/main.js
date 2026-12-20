@@ -167,15 +167,126 @@
     }, { passive: true });
   }
 
-  /* ---------- Reveal on scroll + trait bary ---------- */
+  /* ---------- Přednačítání obrázků s předstihem ----------
+     Líně načítané fotky a náhledy YouTube se začnou stahovat zhruba 2,5 obrazovky
+     předtím, než k nim návštěvník doroluje. Náhledy YouTube se po načtení stránky
+     v klidu stáhnou všechny (jsou malé), aby ani na pomalém připojení nekazily efekt. */
+  const lazyImgs = $$('main img[loading="lazy"], footer img[loading="lazy"]');
+  const wake = (img) => { if (img.loading === 'lazy') img.loading = 'eager'; };
+  // Obrázek, který ještě není stažený, se po stažení jemně vynoří (žádné „problikávání“)
+  lazyImgs.forEach((img) => {
+    if (img.complete && img.naturalWidth > 0) return;
+    img.classList.add('lz-wait');
+    const done = () => { img.classList.remove('lz-wait'); img.classList.add('lz-in'); };
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', () => img.classList.remove('lz-wait'), { once: true });
+  });
+  if ('IntersectionObserver' in window) {
+    const pio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { wake(en.target); pio.unobserve(en.target); } });
+    }, { rootMargin: '250% 0px 250% 0px' });
+    lazyImgs.forEach((img) => pio.observe(img));
+  } else {
+    lazyImgs.forEach(wake);
+  }
+  const conn = navigator.connection || {};
+  if (!conn.saveData) {
+    const warmYt = () => {
+      const queue = lazyImgs.filter((img) => img.loading === 'lazy' && img.src.includes('i.ytimg.com'));
+      const next = () => {
+        const img = queue.shift();
+        if (!img) return;
+        if (img.complete || img.loading !== 'lazy') { next(); return; }
+        img.addEventListener('load', next, { once: true });
+        img.addEventListener('error', next, { once: true });
+        wake(img);
+      };
+      next(); next(); // dvě stahování souběžně, ať to nepřebíjí nic důležitějšího
+    };
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 300));
+    if (document.readyState === 'complete') idle(warmYt);
+    else window.addEventListener('load', () => idle(warmYt), { once: true });
+  }
+
+  /* ---------- Plynulé vykreslování při rolování (reveal) + trait bary ----------
+     Bloky se při příjezdu do obrazu pomalu vynoří z průsvitna a lehce přisednou.
+     Co přijede naráz (karty v mřížce), jde postupně jedno po druhém. Pokud blok
+     obsahuje fotku, která se ještě stahuje, krátce se na ni počká, aby se vynořila
+     rovnou i s fotkou. */
+  const AUTO_REVEAL = [
+    '.section-head', '.grid > *', '.litters > li', '.gallery > li', '.ig-grid > li', '.homes > li',
+    '.week-videos > li', '.article-grid > li', '.family-grid > li', '.faq > *', '.cat-card', '.cats-duo',
+    'figure.chart', 'details.wtable', '.care-card', '.contact-bar', '.article-figure', '.prose > *',
+    '.split > *', '.stack > .glass', '.coop', '.video-main', '.flags', '.litter-nav-inner > *', '.ig-actions',
+  ].map((s) => `main ${s}`).join(', ');
+  const fold = window.innerHeight;
+  // Automaticky jen to, co je pod okrajem obrazovky – nic už viditelného nezmizí a neproblikne
+  $$(AUTO_REVEAL).forEach((el) => { if (el.getBoundingClientRect().top > fold) el.classList.add('reveal'); });
+  $$('.site-footer .footer-grid > *').forEach((el) => { if (el.getBoundingClientRect().top > fold) el.classList.add('reveal'); });
+
   const revealEls = $$('.reveal, .traits');
+  const waitImgs = (el) => {
+    const pending = $$('img', el).filter((img) => !(img.complete && img.naturalWidth > 0));
+    if (!pending.length) return Promise.resolve();
+    pending.forEach(wake);
+    return Promise.race([
+      Promise.all(pending.map((img) => new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); }))),
+      new Promise((r) => setTimeout(r, 1200)), // na hodně pomalém připojení nečekat donekonečna
+    ]);
+  };
+  const show = (el, delay) => {
+    if (delay) el.style.setProperty('--rd', `${delay}ms`);
+    el.classList.add('is-in');
+    // Po doběhnutí vrátit prvku jeho vlastní přechody (hover efekty karet apod.)
+    if (el.classList.contains('reveal')) setTimeout(() => { el.classList.remove('reveal'); el.style.removeProperty('--rd'); }, delay + 2000);
+  };
   if ('IntersectionObserver' in window && !reduceMotion) {
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
+      const batch = entries.filter((en) => en.isIntersecting)
+        .sort((a, b) => (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left));
+      batch.forEach((en, i) => {
+        io.unobserve(en.target);
+        const delay = Math.min(i, 5) * 110;
+        waitImgs(en.target).then(() => requestAnimationFrame(() => show(en.target, delay)));
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
     revealEls.forEach((el) => io.observe(el));
   } else {
-    revealEls.forEach((el) => el.classList.add('is-in'));
+    revealEls.forEach((el) => { el.classList.add('is-in'); el.classList.remove('reveal'); });
+  }
+
+  /* ---------- Plynulé rolování kolečkem myši ----------
+     Jen pro klasické kolečko (velké skoky). Touchpad, dotyk, klávesnice a posuvník
+     zůstávají, jak je má prohlížeč – ty jsou plynulé samy. */
+  if (!reduceMotion && finePointer) {
+    let target = 0, current = 0, raf = 0, last = 0;
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    const scrollsItself = (el) => {
+      for (; el && el !== document.body && el !== doc; el = el.parentElement) {
+        if (el.scrollHeight > el.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(el).overflowY)) return true;
+      }
+      return false;
+    };
+    const step = (now) => {
+      const k = 1 - Math.pow(0.9, Math.min(64, now - last) / 16.7); // stejně plynulé při 60 i 120 Hz
+      last = now;
+      current += (target - current) * k;
+      if (Math.abs(target - current) < 0.5) current = target;
+      window.scrollTo({ top: current, behavior: 'instant' });
+      raf = current === target ? 0 : requestAnimationFrame(step);
+    };
+    window.addEventListener('wheel', (e) => {
+      if (e.defaultPrevented || e.ctrlKey || e.shiftKey || e.metaKey || !e.deltaY || e.deltaX) return;
+      const big = e.deltaMode !== 0 || Math.abs(e.deltaY) >= 50; // kolečko myši, ne touchpad
+      if (!big || document.querySelector('dialog[open]') || (nav && nav.dataset.open === 'true') || scrollsItself(e.target)) return;
+      e.preventDefault();
+      if (!raf) target = current = window.scrollY;
+      const delta = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1);
+      const max = doc.scrollHeight - window.innerHeight;
+      target = Math.max(0, Math.min(max, target + delta));
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+    }, { passive: false });
+    ['mousedown', 'keydown', 'touchstart'].forEach((type) => window.addEventListener(type, stop, { passive: true }));
   }
 
   /* ---------- Čísla dosahu: animace načítání (při každém zobrazení) ---------- */
@@ -294,4 +405,21 @@
     px = e.clientX; py = e.clientY; lastMove = performance.now();
     if (!pending && visible.size) { pending = true; requestAnimationFrame(update); }
   }, { passive: true });
+})();
+
+// ---------- Ukazatel dočtení stránky ----------
+(() => {
+  const bar = document.querySelector('.read-progress');
+  if (!bar) return;
+  let pending = false;
+  const update = () => {
+    pending = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.setProperty('--read', p.toFixed(4));
+  };
+  const req = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req, { passive: true });
+  update();
 })();

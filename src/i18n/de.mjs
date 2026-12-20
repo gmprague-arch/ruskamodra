@@ -100,7 +100,7 @@ export default {
     openPhoto: 'Foto vergrößern',
     headerCta: 'Geprüfte empfohlene Züchter',
     emailLabel: 'E-Mail schreiben',
-    emailNoJs: 'gmprague [at] gmail [punkt] com',
+    emailNoJs: 'info [at] ruskamodra [punkt] cz',
     readMore: 'Weiterlesen',
     backToTop: 'Nach oben',
     coopNav: 'Kooperation',
@@ -167,6 +167,13 @@ export default {
   },
 
   catteries: {
+    map: {
+      h: 'Wo Sie sie finden',
+      aria: 'Karte von Tschechien mit den empfohlenen Zuchtstätten. Ein Klick auf eine Zuchtstätte öffnet ihre Website.',
+      caption: 'Eine Zuchtstätte liegt in der Region Königgrätz, die andere in der Region Pardubice. Die Großstädte dienen nur zur Orientierung.',
+      hint: 'Klicken Sie auf eine Katze auf der Karte, um direkt zur Website der Zuchtstätte zu gelangen.',
+      cities: { praha: 'Prag', brno: 'Brno', ostrava: 'Ostrava', plzen: 'Pilsen', liberec: 'Liberec', pardubice: 'Pardubice', kv: 'Karlsbad', cb: 'Budweis' },
+    },
     eyebrow: 'Wir empfehlen',
     h2: 'Geprüfte und empfohlene Züchter',
     lead: 'Zwei Zuchten, denen wir ein eigenes Kitten anvertrauen würden. Schreiben Sie ihnen direkt – es antworten die Züchter selbst, kein Vermittler.',
