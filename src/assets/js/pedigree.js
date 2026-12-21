@@ -207,7 +207,7 @@
       const root = nodes.get(state.root);
       const span = Math.max(1, Math.min(state.gens, maxGen - root.gen, root.depth || 1)); // kolik sloupců předků se opravdu vejde do dat
       const narrow = state.wide === 'narrow';
-      const gapX = narrow ? 26 : span >= 5 ? 26 : 34, gapY = 6;
+      const gapX = narrow ? 26 : span >= 5 ? 26 : 34, gapY = 14;                  // rozestup karet v posledním sloupci, aby měla záře místo
       const leafH = narrow ? 62 : 56, rootH = narrow ? 92 : 108;
       const cardH = (g) => (g === 0 ? rootH : g === span ? leafH : g === 1 ? 74 : 64); // blíž ke koťátku větší karty
       const avail = scroller.clientWidth - 2 * parseFloat(getComputedStyle(scroller).paddingLeft);

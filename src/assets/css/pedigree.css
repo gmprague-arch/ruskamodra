@@ -73,19 +73,19 @@ button.pg-crumb:hover { background: var(--pg-field); color: #fff; }
 .pg-at:hover { background: rgba(200, 216, 234, .2); border-color: var(--pg-silver); }
 
 /* ---------- strom ---------- */
-.pg-scroll { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; padding: 14px 22px 26px; scrollbar-color: #5b6c84 transparent; border-radius: 0 0 22px 22px; }
+.pg-scroll { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; padding: 22px 24px 32px; scrollbar-color: #5b6c84 transparent; border-radius: 0 0 22px 22px; }
 .pg-stage { position: relative; margin-inline: auto; transition: height .45s var(--pg-ease); }
 .pg-links { position: absolute; inset: 0; overflow: visible; }
-.pg-links path { fill: none; stroke: var(--pg-m); stroke-width: 2; stroke-opacity: .6; }
-.pg-links .pg-link--f { stroke: var(--pg-f); }
+.pg-links path { fill: none; stroke: var(--pg-m); stroke-width: 2; stroke-opacity: .9; filter: drop-shadow(0 0 5px var(--pg-m)); }
+.pg-links .pg-link--f { stroke: var(--pg-f); filter: drop-shadow(0 0 5px var(--pg-f)); }
 .pg-links .is-drawn { animation: pg-fade .5s .18s both; }
 
 .pg-card {
   --c: var(--pg-silver);
   position: absolute; top: 0; left: 0; display: flex;
   background: linear-gradient(100deg, color-mix(in srgb, var(--c) 26%, #243044), #2a3547 62%, #263143);
-  border: 1px solid color-mix(in srgb, var(--c) 42%, #3a475b); border-radius: 14px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 8px 18px -10px rgba(0, 0, 0, .7);
+  border: 1.5px solid color-mix(in srgb, var(--c) 88%, transparent); border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 0 24px -2px color-mix(in srgb, var(--c) 78%, transparent); /* barevná záře */
   transition: transform .45s var(--pg-ease), width .3s, height .3s, opacity .25s, border-color .2s, background .2s, box-shadow .2s;
 }
 .pg-card--m { --c: var(--pg-m); }
@@ -100,10 +100,10 @@ button.pg-crumb:hover { background: var(--pg-field); color: #fff; }
 .pg-meta { color: #c3cfdf; font-size: 11.5px; font-weight: 400; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .pg-badge { display: inline-block; padding: 1px 6px; border-radius: 6px; background: linear-gradient(180deg, #e6eef7, #b7c8dc); color: #142031; font-family: var(--font, Inter, system-ui, sans-serif); font-size: 10px; font-weight: 750; line-height: 13px; letter-spacing: .02em; vertical-align: 1px; white-space: nowrap; }
 .pg-photo { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--c); }
-.pg-card.can-open:hover { border-color: #fff; box-shadow: 0 12px 26px -10px rgba(0, 0, 0, .85), 0 0 22px -6px var(--c); }
+.pg-card.can-open:hover { border-color: #fff; box-shadow: 0 0 30px 0 var(--c); }
 
 /* koťátko / aktuální předek */
-.pg-card.is-root { border: 2px solid var(--c); border-radius: 20px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 44px -10px var(--c); }
+.pg-card.is-root { border: 2px solid var(--c); border-radius: 20px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 46px -6px var(--c); }
 .pg-card.is-root .pg-name { font-family: var(--font-display, Fraunces, Georgia, serif); font-size: 18px; font-weight: 600; line-height: 1.15; -webkit-line-clamp: 3; }
 .is-root .pg-meta { font-size: 12.5px; }
 .is-root .pg-photo { width: 78px; height: 78px; }
