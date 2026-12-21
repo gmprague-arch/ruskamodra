@@ -182,7 +182,7 @@
       badges(c, name); name.append(c.name);
       const text = el('span', 'pg-text');
       text.append(name);
-      if (c.meta) text.append(el('span', 'pg-meta', c.meta));
+      text.append(el('span', 'pg-meta', c.meta || '\u00a0')); // prázdný řádek drží místo pro štítky
       if (c.photo) { const img = el('img', 'pg-photo'); img.src = c.photo; img.alt = ''; img.width = img.height = 240; main.append(img); }
       main.append(text);
       main.title = label(c);
