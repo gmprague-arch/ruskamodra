@@ -290,6 +290,17 @@ export default {
     },
   },
 
+  pedigree: {
+    show: 'Show pedigree',
+    lead: 'Ten generations of ancestors. Click any cat to move on to its ancestors.',
+    crumb: (name) => `${name}’s pedigree`,
+    titleFn: (name, L) => `${name}, CZ – 10-generation pedigree, litter ${L} | VAMIRON, CZ`,
+    descFn: (name, sire, dam) => `Interactive pedigree of the Russian Blue ${name}, CZ: 10 generations of ancestors, sire ${sire}, dam ${dam}. Search ancestors and spot repeated lines.`,
+    h1Fn: (name) => `Pedigree: ${name}, CZ`,
+    siblings: 'More pedigrees from this litter',
+    titles: 'Title abbreviations: CH Champion, IC International Champion, GIC Grand International Champion, EC European Champion, SC Supreme Champion, GC Grand Champion, NW National Winner, RW Regional Winner, DM Distinguished Merit.',
+    source: 'Source: PawPeds',
+  },
   litterPage: {
     titleFn: (L, year, names) => `Litter ${L} (${year}) – Russian Blue kittens ${names} | VAMIRON, CZ`,
     descFn: (L, date, n, mother, father, names) =>

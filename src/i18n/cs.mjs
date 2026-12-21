@@ -300,6 +300,17 @@ export default {
     },
   },
 
+  pedigree: {
+    show: 'Zobrazit rodokmen',
+    lead: 'Deset generací předků. Kliknutím na kočku se posunete k jejím předkům.',
+    crumb: (name) => `Rodokmen ${name}`,
+    titleFn: (name, L) => `${name}, CZ – rodokmen na 10 generací, vrh ${L} | VAMIRON, CZ`,
+    descFn: (name, sire, dam) => `Interaktivní rodokmen ruské modré kočky ${name}, CZ: 10 generací předků, otec ${sire}, matka ${dam}. Vyhledávání předků a opakujících se linií.`,
+    h1Fn: (name) => `Rodokmen: ${name}, CZ`,
+    siblings: 'Další rodokmeny vrhu',
+    titles: 'Zkratky titulů: CH šampion, IC mezinárodní šampion, GIC grand mezinárodní šampion, EC evropský šampion, SC supreme šampion, GC grand šampion, NW národní vítěz, RW regionální vítěz, DM Distinguished Merit (ocenění za odchov).',
+    source: 'Zdroj: PawPeds',
+  },
   litterPage: {
     titleFn: (L, year, names) => `Vrh ${L} (${year}) – ruská modrá koťátka ${names} | VAMIRON, CZ`,
     descFn: (L, date, n, mother, father, names) =>

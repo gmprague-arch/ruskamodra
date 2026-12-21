@@ -46,6 +46,24 @@ Hledejte v souborech `TODO` – to jsou místa, kde chybí údaje.
 
 ---
 
+## Rodokmeny koťat
+
+Stránky `/vrhy-kotatek/vrh-a/rodokmen-adele/` atd. Build vypíše běžnou tabulku `<table class="pedigree">` s 10 generacemi
+a `pedigree.js` ji v prohlížeči nahradí interaktivním stromem. Bez JavaScriptu zůstane tabulka.
+
+- **Další vrh:** `node scripts/import-pedigree.mjs "Cindy Vamiron.htm" vrh-c` a pak doplnit vrh do `files` a `females` v `src/data/pedigrees.mjs`.
+- **Vyhledávače:** stránky mají `noindex` a nejsou v sitemapě, dokud v `src/data/pedigrees.mjs` nenastavíte `pedigreesIndexed = true`.
+- **Vzhled a chování:** `src/assets/css/pedigree.css` a `src/assets/js/pedigree.js`. Oba soubory fungují i samostatně, stačí do hlavičky stránky s tabulkou vložit:
+
+```html
+<link rel="stylesheet" href="pedigree.css">
+<script src="pedigree.js" defer></script>
+```
+
+- **Ukázka v jednom souboru:** po buildu `node scripts/pedigree-demo.mjs <složka>`.
+
+---
+
 ## Přidání dalšího jazyka (EN, DE, SK, PL, RU, ES, PT, JA)
 
 1. Zkopírujte `src/i18n/cs.mjs` jako např. `src/i18n/en.mjs`.

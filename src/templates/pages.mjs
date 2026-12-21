@@ -7,6 +7,7 @@ import { catteries } from '../data/catteries.mjs';
 import { videos, promo, litters, extraPlaylists } from '../data/videos.mjs';
 import { gallery, instagramFallback } from '../data/gallery.mjs';
 import { litterPages } from '../data/litter-pages.mjs';
+import { pedigrees, pedigreeOf } from '../data/pedigrees.mjs';
 import { articles, localArticle } from '../data/articles.mjs';
 import { trText, trStory } from '../i18n/data-tr.mjs';
 import {
@@ -354,8 +355,9 @@ const litterPage = (L) => (lang, t) => {
     <ul class="family-grid family-grid--kittens" role="list">
       ${(() => { const kc = kittenColors(lp); return lp.kittens.map((k, j) => {
         const weeks = k.lastDate ? Math.round(daysBetween(lp.born, k.lastDate) / 7) : null;
-        return `<li><span class="${kc[j].cls}" aria-hidden="true"></span><div><strong>${esc(k.name)} Vamiron, CZ</strong>
-        <span>${k.time ? `${esc(fmtDate(lp.born, lang))}, ${esc(k.time)} · ` : ''}${esc(T.birthWeight)} ${k.birth} g${weeks ? ` · ${esc(T.lastWeight(k.last, weeks))}` : ''}</span></div></li>`;
+        const ped = pedigreeOf(L, k.name);
+        return `<li${ped ? ' class="has-pedigree"' : ''}><span class="${kc[j].cls}" aria-hidden="true"></span><div><strong>${esc(k.name)} Vamiron, CZ</strong>
+        <span>${k.time ? `${esc(fmtDate(lp.born, lang))}, ${esc(k.time)} · ` : ''}${esc(T.birthWeight)} ${k.birth} g${weeks ? ` · ${esc(T.lastWeight(k.last, weeks))}` : ''}</span>${ped ? `<a class="pedigree-link" href="${pagePath(lang, ped.key)}">${icon('tree')}${esc(t.pedigree.show)}<span class="sr-only"> – ${esc(ped.fullName)}</span></a>` : ''}</div></li>`;
       }).join(''); })()}
     </ul>
   </div>
@@ -386,6 +388,49 @@ ${homes.length ? `<section class="section section--tight" aria-labelledby="h-tit
   ${prev ? `<a class="btn btn--ghost" href="${pagePath(lang, `litter-${prev.letter}`)}">${icon('left')}${esc(T.prev)}: ${prev.letter}</a>` : '<span></span>'}
   <a class="btn btn--ghost" href="${pagePath(lang, 'litters')}">${esc(T.all)}</a>
   ${next ? `<a class="btn btn--ghost" href="${pagePath(lang, `litter-${next.letter}`)}">${esc(T.next)}: ${next.letter}${icon('right')}</a>` : '<span></span>'}
+</div></nav>`;
+};
+
+// ---------- rodokmen koťátka ----------
+//  Build vypíše klasickou tabulku (čitelnou i bez JavaScriptu), pedigree.js z ní udělá interaktivní strom.
+const pedigreeTable = (p, lang, t) => {
+  const { cats, tree, generations } = p.data;
+  const size = 2 ** generations;
+  const cell = (n) => {
+    const c = cats[tree[n - 2]], span = size / 2 ** Math.floor(Math.log2(n));
+    if (!c) return `<td class="unk" rowspan="${span}">—</td>`;
+    const [name, titles, year, country] = c;
+    const meta = [year, country].filter(Boolean).join(' · ');
+    return `<td class="${n % 2 ? 'f' : 'm'}" rowspan="${span}">${titles.length ? `<span class="t">${esc(titles.join(', '))}</span> ` : ''}${esc(name)}${meta ? ` <span class="meta">${meta}</span>` : ''}</td>`;
+  };
+  // řádek i začíná ty předky, jejichž pole buněk začíná právě na něm
+  const rows = Array.from({ length: size }, (_, i) => {
+    let tds = '';
+    for (let g = 1; g <= generations; g++) { const span = size / 2 ** g; if (i % span === 0) tds += cell(2 ** g + i / span); }
+    return `<tr>${tds}</tr>`;
+  });
+  return `<div class="pedigree-wrap" tabindex="0" role="region" aria-label="${esc(t.pages[p.key].h1)}"><table class="pedigree" data-name="${esc(p.fullName)}" data-sex="${p.sex}" data-meta="${esc(`${fmtDate(p.born, lang)} · CZ`)}"><caption>${esc(p.fullName)}</caption><tbody>
+${rows.join('\n')}
+</tbody></table></div>`;
+};
+
+const pedigreePage = (p) => (lang, t) => {
+  const P = t.pedigree;
+  const siblings = pedigrees.filter((x) => x.letter === p.letter);
+  return `
+<section class="page-hero page-hero--pedigree"><div class="container container--wide">
+  ${breadcrumbs(lang, p.key, t)}
+  <h1>${esc(t.pages[p.key].h1)}</h1>
+  <p class="lead">${esc(P.lead)}</p>
+</div></section>
+<section class="pedigree-section" aria-label="${esc(t.pages[p.key].h1)}"><div class="container container--wide">
+  ${pedigreeTable(p, lang, t)}
+  <p class="note">${esc(P.titles)}</p>
+  <p class="note">${esc(P.source)}</p>
+</div></section>
+<nav class="section section--tight litter-nav" aria-label="${esc(P.siblings)}"><div class="container litter-nav-inner litter-nav-inner--center">
+  <a class="btn btn--ghost" href="${pagePath(lang, `litter-${p.letter}`)}">${icon('left')}${esc(t.pages[`litter-${p.letter}`].crumb)}</a>
+  ${siblings.filter((x) => x !== p).map((x) => `<a class="btn btn--ghost" href="${pagePath(lang, x.key)}">${icon('tree')}${esc(P.crumb(x.name))}</a>`).join('')}
 </div></nav>`;
 };
 
@@ -507,6 +552,7 @@ export const pages = {
   ...Object.fromEntries(articles.map((a) => [`article-${a.slug}`, articlePage(a)])),
   litters: littersHub,
   ...Object.fromEntries(litterPages.map((lp) => [`litter-${lp.letter}`, litterPage(lp.letter)])),
+  ...Object.fromEntries(pedigrees.map((p) => [p.key, pedigreePage(p)])),
   home: (lang, t, ctx) =>
     hero(lang, t) + catteriesSection(lang, t) + littersSection(lang, t) + gallerySection(t) +
     youtubeSection(lang, t) + instagramSection(t, ctx.instagram) + coopSection(lang, t) +

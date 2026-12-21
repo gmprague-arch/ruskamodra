@@ -290,6 +290,17 @@ export default {
     },
   },
 
+  pedigree: {
+    show: 'Stammbaum anzeigen',
+    lead: 'Zehn Generationen von Ahnen. Mit einem Klick auf eine Katze gelangen Sie zu ihren Ahnen.',
+    crumb: (name) => `Stammbaum ${name}`,
+    titleFn: (name, L) => `${name}, CZ – Stammbaum über 10 Generationen, Wurf ${L} | VAMIRON, CZ`,
+    descFn: (name, sire, dam) => `Interaktiver Stammbaum der Russisch Blau ${name}, CZ: 10 Generationen, Vater ${sire}, Mutter ${dam}. Mit Ahnensuche und Hervorhebung wiederkehrender Linien.`,
+    h1Fn: (name) => `Stammbaum: ${name}, CZ`,
+    siblings: 'Weitere Stammbäume dieses Wurfs',
+    titles: 'Titelabkürzungen: CH Champion, IC Internationaler Champion, GIC Grand International Champion, EC Europa-Champion, SC Supreme Champion, GC Grand Champion, NW National Winner, RW Regional Winner, DM Distinguished Merit.',
+    source: 'Quelle: PawPeds',
+  },
   litterPage: {
     titleFn: (L, year, names) => `Wurf ${L} (${year}) – Russisch Blau Kitten ${names} | VAMIRON, CZ`,
     descFn: (L, date, n, mother, father, names) =>

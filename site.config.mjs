@@ -138,6 +138,12 @@ for (const L of litterLetters) {
 }
 export const litterKeys = litterLetters.map((L) => `litter-${L}`);
 
+// Rodokmeny koťat: podstránka vrhu, např. /vrhy-kotatek/vrh-a/rodokmen-adele/
+import { pedigrees } from './src/data/pedigrees.mjs';
+const pedigreeWord = { cs: 'rodokmen', en: 'pedigree', de: 'stammbaum', sk: 'rodokmen', pl: 'rodowod', ru: 'rodoslovnaya', es: 'pedigri', pt: 'pedigree', ja: 'pedigree' };
+for (const p of pedigrees) routes[p.key] = Object.fromEntries(Object.entries(pedigreeWord).map(([l, w]) => [l, `${routes[`litter-${p.letter}`][l]}/${w}-${p.slug}`]));
+export const pedigreeKeys = pedigrees.map((p) => p.key);
+
 // Články (blog) převzaté ze starého webu: rozcestník + jedna stránka na článek
 import { articles } from './src/data/articles.mjs';
 const blogBase = { cs: 'clanky', en: 'articles', de: 'artikel', sk: 'clanky', pl: 'artykuly', ru: 'stati', es: 'articulos', pt: 'artigos', ja: 'articles' };
@@ -145,7 +151,9 @@ routes.blog = { ...blogBase };
 for (const a of articles) routes[`article-${a.slug}`] = Object.fromEntries(Object.entries(blogBase).map(([l, base]) => [l, `${base}/${a.slug}`]));
 export const articleKeys = articles.map((a) => `article-${a.slug}`);
 // nadřazená stránka (drobečková navigace)
-export const parentKey = (key) => (key.startsWith('litter-') ? 'litters' : key.startsWith('article-') || key === 'guide' || key === 'breed' ? 'blog' : null);
+export const parentKey = (key) => (key.startsWith('pedigree-') ? `litter-${pedigrees.find((p) => p.key === key).letter}` : key.startsWith('litter-') ? 'litters' : key.startsWith('article-') || key === 'guide' || key === 'breed' ? 'blog' : null);
+// všechny nadřazené stránky od nejvyšší (bez úvodu)
+export const parentKeys = (key) => { const list = []; for (let k = parentKey(key); k; k = parentKey(k)) list.unshift(k); return list; };
 // stránky, které nejsou v horním menu (jsou mezi články)
 export const navHidden = ['home', 'catteries', 'guide', 'breed', 'privacy'];
 
