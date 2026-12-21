@@ -335,16 +335,25 @@ const litterPage = (L) => (lang, t) => {
   const prev = litterPages[i - 1], next = litterPages[i + 1];
   const motherArticle = { Vanessa: 'vanessa-ruska-modra-kocka', Adele: 'adele-vamiron-ruska-modra-kocka' };
   const homes = Object.entries(lp.homes || {});
+  const kc = kittenColors(lp);
   return `
 <section class="page-hero page-hero--litter">
   <div class="container">
     ${breadcrumbs(lang, `litter-${L}`, t)}
     <h1><span class="litter-badge" aria-hidden="true">${L}</span>${esc(T.h1Fn(L))} <span class="muted-h">· ${new Date(lp.born).getFullYear()}</span></h1>
-    <div class="litter-story">${trStory(lang, lp).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+    <div class="litter-intro">
+      <div class="glass video-main video-main--hero">${ytFacade(lp.main.id, trText(lang, lp.main.title), t, ' yt--promo', true)}<p>${brand('youtube')}${esc(lp.main.bonus ? T.bonusVideoTitle(L) : T.mainVideoTitle)}</p></div>
+      <div class="litter-story">${trStory(lang, lp).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+      <dl class="litter-facts">
+        <div><dt>${esc(T.factBorn)}</dt><dd>${esc(fmtDate(lp.born, lang))}</dd></div>
+        <div><dt>${esc(T.kittensTitle)}</dt><dd>${esc(T.sexes(kc.filter((k) => k.sex === 'm').length, kc.filter((k) => k.sex === 'f').length))}</dd></div>
+        <div><dt>${esc(T.birthWeight)}</dt><dd>${Math.min(...lp.kittens.map((k) => k.birth))}–${Math.max(...lp.kittens.map((k) => k.birth))} g</dd></div>
+        <div><dt>${esc(T.factVideos)}</dt><dd>${esc(T.videosCount(lp.videos.length + 1))}</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
-<section class="section section--tight litter-feature" aria-labelledby="fam-title"><div class="container litter-top${lp.main ? '' : ' litter-top--novideo'}">
-  ${lp.main ? `<div class="glass video-main video-main--hero">${ytFacade(lp.main.id, trText(lang, lp.main.title), t, ' yt--promo', true)}<p>${brand('youtube')}${esc(T.mainVideoTitle)}</p></div>` : ''}
+<section class="section section--tight litter-feature" aria-labelledby="fam-title"><div class="container">
   <div class="glass family-band">
     <h2 id="fam-title">${esc(T.parentsTitle)}</h2>
     <ul class="family-grid family-grid--parents" role="list">
@@ -352,13 +361,13 @@ const litterPage = (L) => (lang, t) => {
       <li class="parent parent--m"><div class="parent-link"><span class="icon-chip">${icon('paw')}</span><div><strong>${esc(lp.father)}</strong><span>${esc(T.father)}</span></div></div></li>
     </ul>
     <h2 class="family-sub">${esc(T.kittensTitle)}</h2>
-    <ul class="family-grid family-grid--kittens" role="list">
-      ${(() => { const kc = kittenColors(lp); return lp.kittens.map((k, j) => {
+    <ul class="family-grid family-grid--kittens family-grid--n${lp.kittens.length}" role="list">
+      ${lp.kittens.map((k, j) => {
         const weeks = k.lastDate ? Math.round(daysBetween(lp.born, k.lastDate) / 7) : null;
         const ped = pedigreeOf(L, k.name);
         return `<li${ped ? ' class="has-pedigree"' : ''}><span class="${kc[j].cls}" aria-hidden="true"></span><div><strong>${esc(k.name)} Vamiron, CZ</strong>
-        <span>${k.time ? `${esc(fmtDate(lp.born, lang))}, ${esc(k.time)} · ` : ''}${esc(T.birthWeight)} ${k.birth} g${weeks ? ` · ${esc(T.lastWeight(k.last, weeks))}` : ''}</span>${ped ? `<a class="pedigree-link" href="${pagePath(lang, ped.key)}">${icon('tree')}${esc(t.pedigree.show)}<span class="sr-only"> – ${esc(ped.fullName)}</span></a>` : ''}</div></li>`;
-      }).join(''); })()}
+        ${k.time ? `<span>${esc(fmtDate(lp.born, lang))}, ${esc(k.time)}</span>` : ''}<span>${esc(T.birthWeight)} ${k.birth} g</span>${weeks ? `<span>${esc(T.lastWeight(k.last, weeks))}</span>` : ''}${ped ? `<a class="pedigree-link" href="${pagePath(lang, ped.key)}">${icon('tree')}${esc(t.pedigree.show)}<span class="sr-only"> – ${esc(ped.fullName)}</span></a>` : ''}</div></li>`;
+      }).join('')}
     </ul>
   </div>
 </div></section>

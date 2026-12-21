@@ -943,7 +943,7 @@ p { text-wrap: pretty; }
 
 /* ---------- stránky vrhů: příběh + stanice hned pod nadpisem, dominantní video, rodiče a koťátka v jednom pruhu ---------- */
 .page-hero--litter { padding-bottom: 1.1rem; }
-.litter-story { max-width: 78ch; color: #d5dfeb; font-size: clamp(1rem, 1.25vw, 1.1rem); }
+.litter-story { color: #d5dfeb; font-size: clamp(1rem, 1.25vw, 1.1rem); }
 .litter-story p + p { margin-top: .7rem; }
 .litter-rec { margin-top: 0; margin-bottom: 0; }
 .litter-rec .recbar { margin-top: 0; }
@@ -1062,18 +1062,13 @@ p { text-wrap: pretty; }
 .coop-stats .coop-url { color: var(--silver-2); font-size: .8rem; text-decoration: underline; text-decoration-color: rgba(200, 216, 234, .35); text-underline-offset: 3px; overflow-wrap: anywhere; }
 
 /* ---------- kolo 9: vrh – menší video vedle rodičů a koťátek ---------- */
-.litter-top { display: grid; gap: 1.1rem; align-items: start; }
-@media (min-width: 1000px) { .litter-top { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } .litter-top--novideo { grid-template-columns: 1fr; } }
-.litter-top .video-main--hero { position: sticky; top: 90px; }
-.litter-top .family-band h2 { font-size: clamp(1.1rem, 1.5vw, 1.3rem); margin-bottom: .75rem; }
-.litter-top .family-band .family-sub { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid rgba(200, 216, 234, 0.12); }
-.family-grid--parents, .litter-top .family-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.family-band h2 { font-size: clamp(1.1rem, 1.5vw, 1.3rem); margin-bottom: .75rem; }
+.family-band .family-sub { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid rgba(200, 216, 234, 0.12); }
 .family-grid .parent:has(> .parent-link) { padding: 0; }
 .parent-link { display: flex; gap: .8rem; align-items: center; padding: .9rem 1rem; width: 100%; color: inherit; text-decoration: none; border-radius: inherit; transition: background .25s; }
 .parent-link:hover, .parent-link:focus-visible { background: rgba(200, 216, 234, 0.08); }
 .parent-link > div { flex: 1; }
 .parent-link > svg { width: 18px; height: 18px; color: var(--silver-2); flex: none; }
-@media (prefers-reduced-motion: reduce) { .litter-top .video-main--hero { position: static; } }
 
 /* ---------- kolo 9: video v úvodu + pruh se stanicemi ---------- */
 @media (min-width: 1000px) { .hero-grid { grid-template-columns: 1fr 1.05fr; } }
@@ -1277,3 +1272,30 @@ html.is-wheeling { scroll-behavior: auto; }
 .pedigree-link { display: inline-flex; align-items: center; gap: .45rem; margin-top: .55rem; font-size: .9rem; font-weight: 600; color: var(--emerald-2); text-underline-offset: 3px; }
 .pedigree-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .pedigree-link svg { width: 18px; height: 18px; flex: none; }
+
+/* ---------- stránka vrhu: video vlevo, text ho obtéká a pokračuje pod ním přes celou šířku ---------- */
+.litter-intro { display: flow-root; margin-top: 1.1rem; }
+.litter-intro .video-main--hero { margin-bottom: 1.2rem; }
+/* vedle videa 2 + 2, přes celou šířku čtyři vedle sebe */
+.litter-facts { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.2rem 0 0; }
+.litter-facts > div { flex: 1 1 clamp(150px, calc((700px - 100%) * 999), 40%); padding: .8rem 1rem; border-radius: var(--radius-sm); background: rgba(200, 216, 234, 0.05); border: 1px solid rgba(200, 216, 234, 0.12); }
+.litter-facts dt { color: var(--muted); font-size: .85rem; }
+.litter-facts dt::first-letter { text-transform: uppercase; }
+.litter-facts dd { margin: .1rem 0 0; font-weight: 600; color: var(--text); }
+@media (min-width: 760px) {
+  .litter-intro .video-main--hero { float: left; width: 50%; margin: .35rem clamp(1.25rem, 2.6vw, 2rem) 1rem 0; }
+}
+main:has(.page-hero--litter) .section-head, main:has(.page-hero--litter) .section-head .lead { max-width: none; }
+/* rodiče a koťátka přes celou šířku tabulky: 3 nebo 4 vedle sebe, pět koťátek jako 3 + 2 */
+.family-grid--parents { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.family-grid--kittens { grid-template-columns: minmax(0, 1fr); }
+.family-grid--kittens span:not(.dot) { display: block; }
+.family-grid--kittens > li > div { min-width: 0; }
+@media (min-width: 560px) { .family-grid--kittens { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 760px) {
+  .family-grid--n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .family-grid--n5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .family-grid--n5 > li { grid-column: span 2; }
+  .family-grid--n5 > li:nth-child(n + 4) { grid-column: span 3; }
+}
+@media (min-width: 1000px) { .family-grid--n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

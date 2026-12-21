@@ -7,7 +7,11 @@ export const litterPages = [
   "mother": "Vanessa",
   "father": "CH Pyotr, DE",
   "story": [
-   "Původní termín porodu jsme napočítali 8.2.2017, ale příroda si to přesunula až na čtvrtek 9.2.2017. Bylo 23:00, kdy Vanesska začínala mít mírné stahy a byla neklidná a bylo jasné, že den „D“ je tady. Kolem 23:30 se přesunula do ložnice a uvelebila se do postele mezi nás na deku. Do 30 min praskla plodová voda a Vanessa začala přemýšlet, kde bude rodit. Z papírové porodnice (velká papírový krabice) se dle našeho očekávání přemístila ke skříni (často skříň otvírala a líbilo se jí tam, tak jsme připravili i tuto možnost porodního místa) a než se před skříní 100% rozhodla, že tam, začala rodit na podlaze. K našemu překvapení vůbec nemňoukala a než se řeklo raz-dva, bylo první kotě na světě 0:05 (10.2.2017). Najednou tam ležel černý mokrý váleček (holčička) a Vanesska se hned ujala a začala olizovat. Za 10s první kotě mňouklo, Vanessa se trošku lekla, ale pro matku přírodu do byl asi pokyn „tady mě máš, tak se starej“. Vanesska pokračovala v sušení, překousávání pupeční šňůry a pozření placenty. V 5:05 hodiny ráno v rozmezí 10 minut přivedla na svět dvě zbývající koťátka (kluci). Po usušení a rozmasírování se koťátka napojila na bradavky Vanessky a začalo mlaskání. Vanesska u toho spokojeně vrněla a bylo na ní vidět: jsem vyčerpaná, ale šťastná. Během dne se šla najíst a napít, ale bylo vidět, že si otvor, kam se můžeme dostat ke koťátkům pečlivě hlídala. Pro nás je důležité, že vše proběhlo v plné asistenci Vanessky a všichni 4 jsou zdraví. Koťátka mají 113, 115 a 116 gramů. Jména přidělíme později, ale začneme od A :)"
+   "Původní termín porodu jsme napočítali 8.2.2017, ale příroda si to přesunula až na čtvrtek 9.2.2017. Bylo 23:00, kdy Vanesska začínala mít mírné stahy a byla neklidná a bylo jasné, že den „D“ je tady. Kolem 23:30 se přesunula do ložnice a uvelebila se do postele mezi nás na deku. Do 30 min praskla plodová voda a Vanessa začala přemýšlet, kde bude rodit.",
+   "Z papírové porodnice (velká papírová krabice) se dle našeho očekávání přemístila ke skříni (často skříň otvírala a líbilo se jí tam, tak jsme připravili i tuto možnost porodního místa) a než se před skříní 100% rozhodla, že tam, začala rodit na podlaze. K našemu překvapení vůbec nemňoukala a než se řeklo raz-dva, bylo první kotě na světě 0:05 (10.2.2017).",
+   "Najednou tam ležel černý mokrý váleček (holčička) a Vanesska se hned ujala a začala olizovat. Za 10s první kotě mňouklo, Vanessa se trošku lekla, ale pro matku přírodu to byl asi pokyn „tady mě máš, tak se starej“. Vanesska pokračovala v sušení, překousávání pupeční šňůry a pozření placenty.",
+   "V 5:05 hodiny ráno v rozmezí 10 minut přivedla na svět dvě zbývající koťátka (kluci). Po usušení a rozmasírování se koťátka napojila na bradavky Vanessky a začalo mlaskání. Vanesska u toho spokojeně vrněla a bylo na ní vidět: jsem vyčerpaná, ale šťastná. Během dne se šla najíst a napít, ale bylo vidět, že si otvor, kam se můžeme dostat ke koťátkům pečlivě hlídala.",
+   "Pro nás je důležité, že vše proběhlo v plné asistenci Vanessky a všichni 4 jsou zdraví. Koťátka mají 113, 115 a 116 gramů. Jména přidělíme později, ale začneme od A :)"
   ],
   "kittens": [
    {
@@ -736,13 +740,12 @@ export const litterPages = [
     ]
    }
   ],
-  "main": null,
+  "main": {
+   "id": "qevLah091HE",
+   "title": "Bonusové video",
+   "bonus": true
+  },
   "videos": [
-   {
-    "id": "qevLah091HE",
-    "title": "Bonusové video",
-    "week": null
-   },
    {
     "id": "vzDAj5wzJnY",
     "title": "1. týden",
