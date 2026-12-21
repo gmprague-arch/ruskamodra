@@ -16,6 +16,8 @@
    Koťátko (kořen) se bere z atributů tabulky data-name, data-sex, data-meta;
    když chybí, použije se <caption>, první <th>, nebo nadpis <h1> stránky.
 
+   Nepovinné: data-photo="fotka.jpg" na tabulce (koťátko) nebo na buňce předka ukáže v kartě portrét.
+
    Číslování předků: koťátko = 1, otec kočky n = 2n, matka = 2n + 1.
    Z čísla se dá spočítat generace, linie i cesta zpět ke koťátku.
    ============================================================= */
@@ -80,7 +82,7 @@
     const titles = take('.t').split(',').map(clean).filter(Boolean);
     const meta = take('.meta');
     const name = clean(c.textContent);
-    return { name, titles, meta, unk: td.classList.contains('unk') || !name || /^[—–-]$/.test(name) };
+    return { name, titles, meta, photo: td.dataset.photo || '', unk: td.classList.contains('unk') || !name || /^[—–-]$/.test(name) };
   }
 
   function parseTable(table) {
@@ -103,7 +105,7 @@
     }
     // koťátko
     const heading = table.querySelector('caption') || table.querySelector('th') || document.querySelector('h1');
-    const root = { n: 1, gen: 0, titles: [], unk: false, key: '#1', name: table.dataset.name || (heading ? clean(heading.textContent) : T.kitten), meta: table.dataset.meta || '', sex: table.dataset.sex || '' };
+    const root = { n: 1, gen: 0, titles: [], unk: false, key: '#1', name: table.dataset.name || (heading ? clean(heading.textContent) : T.kitten), meta: table.dataset.meta || '', photo: table.dataset.photo || '', sex: table.dataset.sex || '' };
     nodes.set(1, root);
     // kolik dalších generací je nad každou kočkou známo
     const depth = (n) => { const c = nodes.get(n); return !c || c.unk ? -1 : (c.depth = 1 + Math.max(depth(2 * n), depth(2 * n + 1))); };
@@ -178,7 +180,11 @@
       const main = button('pg-main');
       const name = el('span', 'pg-name');
       badges(c, name); name.append(c.name);
-      main.append(name, el('span', 'pg-meta', c.meta || '\u00a0'));
+      const text = el('span', 'pg-text');
+      text.append(name);
+      if (c.meta) text.append(el('span', 'pg-meta', c.meta));
+      if (c.photo) { const img = el('img', 'pg-photo'); img.src = c.photo; img.alt = ''; img.width = img.height = 240; main.append(img); }
+      main.append(text);
       main.title = label(c);
       card.append(main);
       if (c.depth > 0) { const more = el('span', 'pg-more', `+${c.depth} →`); more.title = T.deeper(c.depth); more.setAttribute('aria-hidden', 'true'); card.append(more); }
@@ -202,7 +208,8 @@
       const span = Math.max(1, Math.min(state.gens, maxGen - root.gen, root.depth || 1)); // kolik sloupců předků se opravdu vejde do dat
       const narrow = state.wide === 'narrow';
       const gapX = narrow ? 26 : span >= 5 ? 26 : 34, gapY = 6;
-      const leafH = narrow ? 62 : 56, rootH = narrow ? 76 : 78;
+      const leafH = narrow ? 62 : 56, rootH = narrow ? 92 : 108;
+      const cardH = (g) => (g === 0 ? rootH : g === span ? leafH : g === 1 ? 74 : 64); // blíž ke koťátku větší karty
       const avail = scroller.clientWidth - 2 * parseFloat(getComputedStyle(scroller).paddingLeft);
       const cardW = Math.max(narrow ? 172 : 164, Math.min(262, Math.floor((avail - gapX * span) / (span + 1))));
       const height = Math.max(2 ** span * (leafH + gapY) - gapY, rootH);
@@ -218,7 +225,7 @@
         for (let i = 0; i < count; i++) {
           const n = state.root * count + i;
           if (!nodes.has(n) || (g > 0 && !known(n >> 1))) continue; // nad neznámým předkem už nic nekreslíme
-          const h = g === 0 ? rootH : leafH;
+          const h = cardH(g);
           pos.set(n, { x: g * (cardW + gapX), y: ((i + 0.5) * height) / count - h / 2, h, g });
         }
       }
@@ -271,16 +278,15 @@
     /* Spojnice: z karty vpravo ven, svisle k otci (nahoru) a matce (dolů) */
     function drawLinks(pos, cardW, gapX, width, height, animate) {
       links.setAttribute('width', width); links.setAttribute('height', height); links.setAttribute('viewBox', `0 0 ${width} ${height}`);
-      let d = '';
+      const d = { m: '', f: '' };                                // k otci modrá, k matce růžová
       for (const [n, p] of pos) {
         if (p.g === 0) continue;
         const child = pos.get(n >> 1);
         const x1 = child.x + cardW, y1 = child.y + child.h / 2, x2 = p.x, y2 = p.y + p.h / 2;
         const mx = x1 + gapX / 2, dir = Math.sign(y2 - y1), r = Math.min(8, Math.abs(y2 - y1) / 2);
-        d += `M${x1} ${y1}H${mx - r}Q${mx} ${y1} ${mx} ${y1 + dir * r}V${y2 - dir * r}Q${mx} ${y2} ${mx + r} ${y2}H${x2}`;
+        d[n % 2 ? 'f' : 'm'] += `M${x1} ${y1}H${mx - r}Q${mx} ${y1} ${mx} ${y1 + dir * r}V${y2 - dir * r}Q${mx} ${y2} ${mx + r} ${y2}H${x2}`;
       }
-      const path = svgEl('path', { d, class: animate ? 'is-drawn' : '' });
-      links.replaceChildren(path);
+      links.replaceChildren(...['m', 'f'].map((s) => svgEl('path', { d: d[s], class: `pg-link--${s}${animate ? ' is-drawn' : ''}` })));
     }
 
     /* Drobečková navigace, rozsah generací a stav tlačítek */

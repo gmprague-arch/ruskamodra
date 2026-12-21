@@ -335,7 +335,7 @@ for (const f of await walkFiles(PREVIEW)) {
     const depth = f.split(/[\\/]/).length - 2;
     const prefix = depth > 0 ? '../'.repeat(depth) : './';
     let h = await readFile(f, 'utf8');
-    h = h.replace(/(href|src|data-full)="(\/[^"]*)"/g, (m, attr, url) => `${attr}="${toRel(url, prefix)}"`);
+    h = h.replace(/(href|src|data-full|data-photo)="(\/[^"]*)"/g, (m, attr, url) => `${attr}="${toRel(url, prefix)}"`);
     h = h.replace(/<link rel="preload"[^>]*as="font"[^>]*>\n?/g, '');
     h = h.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n?/, ''); // file:// náhled: CSP 'self' by blokoval místní soubory
     h = h.replace(/srcset="([^"]+)"/g, (m, set) => `srcset="${set.split(', ').map((s) => toRel(s.split(' ')[0], prefix) + ' ' + s.split(' ')[1]).join(', ')}"`);

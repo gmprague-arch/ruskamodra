@@ -401,7 +401,7 @@ const pedigreeTable = (p, lang, t) => {
     if (!c) return `<td class="unk" rowspan="${span}">—</td>`;
     const [name, titles, year, country] = c;
     const meta = [year, country].filter(Boolean).join(' · ');
-    return `<td class="${n % 2 ? 'f' : 'm'}" rowspan="${span}">${titles.length ? `<span class="t">${esc(titles.join(', '))}</span> ` : ''}${esc(name)}${meta ? ` <span class="meta">${meta}</span>` : ''}</td>`;
+    return `<td class="${n % 2 ? 'f' : 'm'}" rowspan="${span}"${p.photos[n] ? ` data-photo="${p.photos[n]}"` : ''}>${titles.length ? `<span class="t">${esc(titles.join(', '))}</span> ` : ''}${esc(name)}${meta ? ` <span class="meta">${meta}</span>` : ''}</td>`;
   };
   // řádek i začíná ty předky, jejichž pole buněk začíná právě na něm
   const rows = Array.from({ length: size }, (_, i) => {
@@ -409,7 +409,7 @@ const pedigreeTable = (p, lang, t) => {
     for (let g = 1; g <= generations; g++) { const span = size / 2 ** g; if (i % span === 0) tds += cell(2 ** g + i / span); }
     return `<tr>${tds}</tr>`;
   });
-  return `<div class="pedigree-wrap" tabindex="0" role="region" aria-label="${esc(t.pages[p.key].h1)}"><table class="pedigree" data-name="${esc(p.fullName)}" data-sex="${p.sex}" data-meta="${esc(`${fmtDate(p.born, lang)} · CZ`)}"><caption>${esc(p.fullName)}</caption><tbody>
+  return `<div class="pedigree-wrap" tabindex="0" role="region" aria-label="${esc(t.pages[p.key].h1)}"><table class="pedigree" data-name="${esc(p.fullName)}" data-sex="${p.sex}" data-photo="${p.photo}" data-meta="${esc(`${fmtDate(p.born, lang)} · CZ`)}"><caption>${esc(p.fullName)}</caption><tbody>
 ${rows.join('\n')}
 </tbody></table></div>`;
 };
