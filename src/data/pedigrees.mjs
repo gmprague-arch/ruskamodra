@@ -3,7 +3,7 @@
 //  Data předků: src/data/pedigrees/<file>.json (vytvoří scripts/import-pedigree.mjs).
 //  Sourozenci z jednoho vrhu mají stejné předky, stačí jeden soubor na vrh.
 // =============================================================
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { litterPages } from './litter-pages.mjs';
 
 // false = stránky rodokmenů mají noindex a nejsou v sitemap.xml.
@@ -17,6 +17,13 @@ const females = { A: ['Adele'] };                   // ostatní koťata vrhu jso
 const parentPhotos = { A: { 3: '/img/rodokmen-vanessa.jpg' } };
 
 export const kittenSlug = (name) => name.toLowerCase().replace(/[^a-z]+/g, '-');
+
+// Fotka koťátka do kolečka na stránce vrhu. Stačí přidat čtvercový soubor public/img/rodokmen-<koťátko>.jpg
+// (např. rodokmen-bella-mia.jpg); dokud chybí, ukáže se silueta kočky.
+export const kittenPhoto = (name) => {
+  const file = `/img/rodokmen-${kittenSlug(name)}.jpg`;
+  return existsSync(new URL(`../../public${file}`, import.meta.url)) ? file : null;
+};
 
 export const pedigrees = Object.entries(files).flatMap(([letter, file]) => {
   const data = JSON.parse(readFileSync(new URL(`./pedigrees/${file}.json`, import.meta.url), 'utf8'));

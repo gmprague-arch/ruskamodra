@@ -7,7 +7,7 @@ import { catteries } from '../data/catteries.mjs';
 import { videos, promo, litters, extraPlaylists } from '../data/videos.mjs';
 import { gallery, instagramFallback } from '../data/gallery.mjs';
 import { litterPages } from '../data/litter-pages.mjs';
-import { pedigrees, pedigreeOf } from '../data/pedigrees.mjs';
+import { pedigrees, pedigreeOf, kittenPhoto } from '../data/pedigrees.mjs';
 import { articles, localArticle } from '../data/articles.mjs';
 import { trText, trStory } from '../i18n/data-tr.mjs';
 import {
@@ -327,6 +327,13 @@ const ytFacade = (id, title, t, cls = '', big = false) => `<a class="yt${cls}" h
     <img src="https://i.ytimg.com/vi/${id}/${big ? 'maxresdefault' : 'mqdefault'}.jpg"${big ? ` data-fallback="https://i.ytimg.com/vi/${id}/sddefault.jpg"` : ''} alt="" width="${big ? 1280 : 320}" height="${big ? 720 : 180}"${big ? '' : ' loading="lazy"'} decoding="async">
     <span class="yt-play yt-play--sm">${icon('play')}<span class="sr-only">${esc(t.ui.playVideo)}: ${esc(title)}</span></span></a>`;
 
+// kolečko koťátka: fotka, nebo silueta kočky, když fotku nemáme
+const catSilhouette = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M17 9c5 2.500 8.500 6 10.500 9.200a22 22 0 0 1 9 0C38.500 15 42 11.500 47 9c1.800 6 2 11.500 1 16.500 1.300 2.500 2 5 2 7.500 0 5.500-3.200 9.800-7.500 12.300C50 49 55 56 56 66H8c1-10 6-17 13.500-20.700C17.200 42.800 14 38.500 14 33c0-2.500.700-5 2-7.500-1-5-.800-10.500 1-16.500Z"/></svg>';
+const kittenAvatar = (k, c) => {
+  const photo = kittenPhoto(k.name);
+  return `<span class="kitten-avatar kitten-avatar--${c.sex}"><span class="kitten-pic">${photo ? `<img src="${photo}" alt="${esc(k.name)} Vamiron, CZ" width="240" height="240" loading="lazy" decoding="async">` : catSilhouette}</span><span class="${c.cls}" aria-hidden="true"></span></span>`;
+};
+
 const litterPage = (L) => (lang, t) => {
   const i = litterPages.findIndex((x) => x.letter === L);
   const lp = litterPages[i];
@@ -365,7 +372,7 @@ const litterPage = (L) => (lang, t) => {
       ${lp.kittens.map((k, j) => {
         const weeks = k.lastDate ? Math.round(daysBetween(lp.born, k.lastDate) / 7) : null;
         const ped = pedigreeOf(L, k.name);
-        return `<li${ped ? ' class="has-pedigree"' : ''}><span class="${kc[j].cls}" aria-hidden="true"></span><div><strong>${esc(k.name)} Vamiron, CZ</strong>
+        return `<li${ped ? ' class="has-pedigree"' : ''}>${kittenAvatar(k, kc[j])}<div><strong>${esc(k.name)} Vamiron,&nbsp;CZ</strong>
         ${k.time ? `<span>${esc(fmtDate(lp.born, lang))}, ${esc(k.time)}</span>` : ''}<span>${esc(T.birthWeight)} ${k.birth} g</span>${weeks ? `<span>${esc(T.lastWeight(k.last, weeks))}</span>` : ''}${ped ? `<a class="pedigree-link" href="${pagePath(lang, ped.key)}">${icon('tree')}${esc(t.pedigree.show)}<span class="sr-only"> – ${esc(ped.fullName)}</span></a>` : ''}</div></li>`;
       }).join('')}
     </ul>

@@ -1142,8 +1142,6 @@ div.parent-link:hover { background: none; }
 
 /* ===== Kolo 12 ===== */
 /* tečka koťátka: blíž ke jménu a na střed velkého písmene */
-.family-grid--kittens > li { gap: .55rem; }
-.family-grid--kittens .dot { margin-top: calc(.35rem + 2px); width: 11px; height: 11px; }
 /* barvy matek a otců */
 .mom-a { color: #F08FB0; font-weight: 600; } .mom-v { color: #F87171; font-weight: 600; } .dad { color: #60A5FA; font-weight: 600; }
 .parent--v { background: rgba(248, 113, 113, 0.08) !important; border-color: rgba(248, 113, 113, 0.35) !important; }
@@ -1289,7 +1287,7 @@ main:has(.page-hero--litter) .section-head, main:has(.page-hero--litter) .sectio
 /* rodiče a koťátka přes celou šířku tabulky: 3 nebo 4 vedle sebe, pět koťátek jako 3 + 2 */
 .family-grid--parents { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
 .family-grid--kittens { grid-template-columns: minmax(0, 1fr); }
-.family-grid--kittens span:not(.dot) { display: block; }
+.family-grid--kittens > li > div > span { display: block; }
 .family-grid--kittens > li > div { min-width: 0; }
 @media (min-width: 560px) { .family-grid--kittens { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 760px) {
@@ -1299,3 +1297,16 @@ main:has(.page-hero--litter) .section-head, main:has(.page-hero--litter) .sectio
   .family-grid--n5 > li:nth-child(n + 4) { grid-column: span 3; }
 }
 @media (min-width: 1000px) { .family-grid--n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* kolečko koťátka: růžová holky, modrá kluci; barevná tečka odpovídá čáře v grafu vah */
+.family-grid--kittens > li { gap: 1rem; align-items: center; }
+.kitten-avatar { --c: #60A5FA; position: relative; flex: none; width: 88px; height: 88px; }
+.kitten-avatar--f { --c: #F08FB0; }
+.kitten-pic { display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 50%; border: 2px solid var(--c); background: radial-gradient(circle at 50% 30%, #2b3a52, #141c2a 75%); box-shadow: 0 0 20px -4px var(--c); }
+.kitten-pic img, .kitten-pic svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.kitten-pic svg { fill: color-mix(in srgb, var(--c) 45%, #8a9bb3); }
+.kitten-avatar .dot { position: absolute; right: 0; bottom: 0; margin: 0; border: 3px solid #161f2e; box-sizing: content-box; width: 11px; height: 11px; }
+@media (min-width: 1000px) { .family-grid--n4 .kitten-avatar { width: 72px; height: 72px; } .family-grid--n4 > li { gap: .8rem; } }
+/* úzké karty na tabletu: kolečko nad jménem */
+@media (min-width: 760px) and (max-width: 999px) {
+  .family-grid--n3 > li, .family-grid--n5 > li { flex-direction: column; text-align: center; justify-content: center; }
+}
