@@ -46,7 +46,10 @@
   const hoverMq = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1280px)');
   drops.forEach((d) => {
     let timer;
-    d.addEventListener('mouseenter', () => { if (!hoverMq.matches) return; clearTimeout(timer); drops.forEach((o) => o !== d && o.removeAttribute('open')); d.open = true; });
+    let openedAt = -Infinity;
+    d.addEventListener('mouseenter', () => { if (!hoverMq.matches) return; clearTimeout(timer); drops.forEach((o) => o !== d && o.removeAttribute('open')); if (!d.open) openedAt = performance.now(); d.open = true; });
+    // Klik hned po najetí by právě otevřenou nabídku zase zavřel
+    d.querySelector('summary').addEventListener('click', (e) => { if (e.detail && d.open && performance.now() - openedAt < 800) e.preventDefault(); });
     d.addEventListener('mouseleave', () => { if (!hoverMq.matches) return; timer = setTimeout(() => d.removeAttribute('open'), 220); });
   });
 

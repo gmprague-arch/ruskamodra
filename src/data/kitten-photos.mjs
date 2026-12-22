@@ -71,18 +71,19 @@ export const kittenPhotos = {
   },
 };
 
-// Kolečka na kartách a v rodokmenu: celá hlava i s ušima a kousek těla.
-// Soubor public/img/rodokmen-<klíč>.jpg vznikne z [soubor, střed x, střed y, poloměr], v pixelech fotky.
-// Cesta 'src/…' je v repozitáři, ostatní ve složce VRHY FOTO. Když kruh přesáhne horní okraj (Vanessa),
-// dokreslí se nahoře pozadí z krajní řady pixelů; hodí se jen pro jednobarevné pozadí.
+// Kolečka na kartách, na stránkách koťat a v rodokmenu. Vzor je Vanessa: velká hlava, kolem uší jen úzký okraj.
+// Pravidlo pro další kočky: špičky uší jsou asi v 93 % poloměru od středu, brada asi v 60–75 %, pod ní kousek těla.
+// Soubor public/img/rodokmen-<klíč>.jpg vznikne z [soubor, střed x, střed y, poloměr, okraj], v pixelech fotky.
+// Cesta 'src/…' je v repozitáři, ostatní ve složce VRHY FOTO. Když kruh přesáhne horní okraj fotky, pozadí se tam
+// dokreslí: 'copy' protáhne krajní řadu (jednobarevná zeď), 'mirror' ji zrcadlí (vzorované pozadí).
 export const circles = {
-  adele: ['A/Adele/20250712_114342.jpg', 1110, 1850, 1040],
-  alexander: ['A/ALEXANDER/20181005_200918.jpg', 1850, 800, 590],
-  amos: ['A/AMOS/IMG_20170513_181246_01.jpg', 1450, 650, 505],
-  cathleen: ['src/images-src/domov-cathleen-3.jpg', 355, 250, 245],
-  cliff: ['src/images-src/domov-cliff-3.jpg', 372, 370, 370],
-  vanessa: ['src/images-src/ruska-modra-portret.jpg', 830, 310, 385],
-  'ch-czar-pyotr-von-rhiannon-de': ['CH Pyotr.jpg', 1090, 270, 270],
+  adele: ['A/Adele/20250621_140044.jpg', 2370, 930, 930],
+  alexander: ['A/ALEXANDER/19693859_131439237443466_3921987999135935125_o.jpg', 378, 300, 322, 'mirror'],
+  amos: ['A/AMOS/IMG_20170513_181246_01.jpg', 1445, 560, 415],
+  cathleen: ['src/images-src/domov-cathleen-3.jpg', 350, 205, 205],
+  cliff: ['src/images-src/domov-cliff-3.jpg', 400, 230, 260, 'mirror'],
+  vanessa: ['src/images-src/ruska-modra-portret.jpg', 830, 310, 385, 'copy'],
+  'ch-czar-pyotr-von-rhiannon-de': ['CH Pyotr.jpg', 1065, 165, 172, 'mirror'],
 };
 
 // Hotové fotky koťátka pro jeho stránku (seznam vytváří scripts/kitten-photos.mjs)

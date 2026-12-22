@@ -56,12 +56,12 @@ for (const [letter, kittens] of Object.entries(kittenPhotos)) {
     console.log(`✔ vrh ${letter} · ${name}: ${photos.length} fotek`);
   }
 }
-for (const [key, [file, cx, cy, r]] of Object.entries(circles)) {
+for (const [key, [file, cx, cy, r, edge]] of Object.entries(circles)) {
   const src = file.startsWith('src/') ? file : join(SRC, file);
   if (!existsSync(src)) { console.log(`– kolečko ${key}: fotka není k dispozici, beze změny`); continue; }
   const top = Math.max(0, r - cy), m = (await sharp(src).metadata()).autoOrient;
-  if (cx < r || cx + r > m.width || cy + r > m.height) throw new Error(`kolečko ${key}: kruh přesahuje okraj fotky`);
-  const extended = await sharp(src).autoOrient().extend({ top, extendWith: 'copy' }).toBuffer();
+  if ((top && !edge) || cx < r || cx + r > m.width || cy + r > m.height) throw new Error(`kolečko ${key}: kruh přesahuje okraj fotky`);
+  const extended = await sharp(src).autoOrient().extend({ top, extendWith: edge ?? 'copy' }).toBuffer();
   await sharp(extended).extract({ left: cx - r, top: cy - r + top, width: 2 * r, height: 2 * r })
     .resize(AVATAR, AVATAR).jpeg({ quality: 82, mozjpeg: true }).toFile(`public/img/rodokmen-${key}.jpg`);
 }

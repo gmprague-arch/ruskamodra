@@ -67,9 +67,13 @@ a `pedigree.js` ji v prohlížeči nahradí interaktivním stromem. Bez JavaScri
 ## Fotky koťat
 
 - **Odkud:** původní fotky zůstávají ve složce `VRHY FOTO/<vrh>/<koťátko>/` v počítači a do repozitáře se nedávají.
-- **Výřezy:** `src/data/kitten-photos.mjs`. Formáty jsou 4:5 na výšku, 3:2 na šířku a 1:1 čtverec. `cela` = celá fotka, když by se kočka do formátu nevešla celá. `circles` jsou kolečka koťat i rodičů: celá hlava s ušima a kousek těla. Klíč je jméno bez diakritiky malými písmeny s pomlčkami, u otce i s titulem a zemí (např. `ic-benjamin-cz`).
+- **Výřezy:** `src/data/kitten-photos.mjs`. Formáty jsou 4:5 na výšku, 3:2 na šířku a 1:1 čtverec. `cela` = celá fotka, když by se kočka do formátu nevešla celá. `circles` jsou kolečka koťat i rodičů: velká celá hlava s ušima, kolem ní úzký okraj a dole kousek těla. Vzorem je kolečko Vanessy. Klíč je jméno bez diakritiky malými písmeny s pomlčkami, u otce i s titulem a zemí (např. `ic-benjamin-cz`).
 - **Příkaz:** `npm run fotky -- "C:\cesta\VRHY FOTO"` vytvoří `public/foto/` (nejvýš Full HD, bez EXIF a GPS), náhledy a kolečka. Pak `npm run build`.
 - Koťátko bez fotek v tomto seznamu ukáže starší fotky `domov-<jméno>-1` až `5` (Cathleen, Cliff). Když nemá žádné, je na stránce jen rodokmen.
+
+## Každá úprava platí pro všechny jazyky
+
+Obsah, fotky, rodokmeny i odkazy měňte vždy zároveň v češtině, angličtině a němčině (`src/i18n/{cs,en,de}.mjs` a texty v `src/data/`). Také náhled před zveřejněním musí obsahovat všechny tři jazyky, aby v něm fungoval přepínač.
 
 ## Přidání dalšího jazyka (EN, DE, SK, PL, RU, ES, PT, JA)
 
