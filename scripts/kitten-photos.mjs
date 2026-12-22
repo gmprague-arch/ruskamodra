@@ -56,13 +56,17 @@ for (const [letter, kittens] of Object.entries(kittenPhotos)) {
     console.log(`✔ vrh ${letter} · ${name}: ${photos.length} fotek`);
   }
 }
-for (const [key, [file, cx, cy, r, edge]] of Object.entries(circles)) {
+for (const [key, [file, cx, cy, r, edge, field]] of Object.entries(circles)) {
   const src = file.startsWith('src/') ? file : join(SRC, file);
   if (!existsSync(src)) { console.log(`– kolečko ${key}: fotka není k dispozici, beze změny`); continue; }
-  const top = Math.max(0, r - cy), m = (await sharp(src).metadata()).autoOrient;
-  if ((top && !edge) || cx < r || cx + r > m.width || cy + r > m.height) throw new Error(`kolečko ${key}: kruh přesahuje okraj fotky`);
-  const extended = await sharp(src).autoOrient().extend({ top, extendWith: edge ?? 'copy' }).toBuffer();
-  await sharp(extended).extract({ left: cx - r, top: cy - r + top, width: 2 * r, height: 2 * r })
+  const m = (await sharp(src).metadata()).autoOrient;
+  const [fx, fy, fw, fh] = field ?? [0, 0, m.width, m.height];  // u koláže jen pole s touto kočkou
+  const x = cx - r - fx, y = cy - r - fy, size = 2 * r;
+  const over = { top: Math.max(0, -y), left: Math.max(0, -x), right: Math.max(0, x + size - fw), bottom: Math.max(0, y + size - fh) };
+  if (over.bottom || ((over.top || over.left || over.right) && !edge)) throw new Error(`kolečko ${key}: kruh přesahuje okraj fotky`);
+  const whole = await sharp(src).autoOrient().extract({ left: fx, top: fy, width: fw, height: fh }).toBuffer();
+  const extended = await sharp(whole).extend({ ...over, extendWith: edge ?? 'copy' }).toBuffer();
+  await sharp(extended).extract({ left: x + over.left, top: y + over.top, width: size, height: size })
     .resize(AVATAR, AVATAR).jpeg({ quality: 82, mozjpeg: true }).toFile(`public/img/rodokmen-${key}.jpg`);
 }
 console.log(`✔ koleček: ${Object.keys(circles).length}`);
