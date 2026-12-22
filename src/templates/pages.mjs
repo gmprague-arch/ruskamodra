@@ -295,8 +295,6 @@ const fmtDate = (iso, lang) => new Intl.DateTimeFormat(lang, { day: 'numeric', m
 const daysBetween = (a, b) => Math.round((new Date(`${b}T12:00:00`) - new Date(`${a}T12:00:00`)) / 864e5);
 // barvy koťátek podle pohlaví: kluci zeleno-modré, holky růžovo-oranžové
 const KCOL = { m: ['#34D399', '#60A5FA', '#818CF8', '#8FA8C8'], f: ['#F08FB0', '#FB923C', '#F87171', '#E879F9', '#F4B860'] };
-// barvy matek: Adele růžová, Vanessa červená; otcové modří
-const MOM = { Adele: 'mom-a', Vanessa: 'mom-v' };
 const kittenColors = (lp) => { const n = { m: 0, f: 0 }; return lp.kittens.map((k) => { const s = females.has(k.name) ? 'f' : 'm'; const i = n[s]++; return { sex: s, cls: `dot dot-${s}${i}`, hex: KCOL[s][i % KCOL[s].length] }; }); };
 
 // Graf vah: každé koťátko má vlastní řádek, všechny řádky mají stejné měřítko i osu dnů.
@@ -348,6 +346,17 @@ const kittenAvatar = (k, c) => avatar(k.name, `${k.name} Vamiron, CZ`, c.sex, `<
 
 const motherArticle = { Vanessa: 'vanessa-ruska-modra-kocka', Adele: 'adele-vamiron-ruska-modra-kocka' };
 
+// Karty rodičů na stránce vrhu i koťátka: matka růžová, otec modrý, stejný vzhled jako v rodokmenu
+const parentCards = (lp, lang, T) => {
+  const art = motherArticle[lp.mother];
+  const card = (name, full, role, sex) => `${avatar(name, full, sex)}<div><strong>${esc(full)}</strong><span>${esc(role)}</span></div>`;
+  const mom = card(lp.mother, `${lp.mother}, CZ`, T.mother, 'f');
+  return `<ul class="family-grid family-grid--parents" role="list">
+      <li class="parent parent--f">${art ? `<a class="parent-link" href="${pagePath(lang, `article-${art}`)}">${mom}${icon('arrow')}</a>` : `<div class="parent-link">${mom}</div>`}</li>
+      <li class="parent parent--m"><div class="parent-link">${card(lp.father, lp.father, T.father, 'm')}</div></li>
+    </ul>`;
+};
+
 const litterPage = (L) => (lang, t) => {
   const i = litterPages.findIndex((x) => x.letter === L);
   const lp = litterPages[i];
@@ -375,10 +384,7 @@ const litterPage = (L) => (lang, t) => {
 <section class="section section--tight litter-feature" aria-labelledby="fam-title"><div class="container">
   <div class="glass family-band">
     <h2 id="fam-title">${esc(T.parentsTitle)}</h2>
-    <ul class="family-grid family-grid--parents" role="list">
-      <li class="parent parent--f${lp.mother === 'Vanessa' ? ' parent--v' : ''}">${(() => { const art = motherArticle[lp.mother]; const inner = `${avatar(lp.mother, `${lp.mother}, CZ`, 'f')}<div><strong>${esc(lp.mother)}, CZ</strong><span>${esc(T.mother)}</span></div>`; return art ? `<a class="parent-link" href="${pagePath(lang, `article-${art}`)}">${inner}${icon('arrow')}</a>` : `<div class="parent-link">${inner}</div>`; })()}</li>
-      <li class="parent parent--m"><div class="parent-link">${avatar(lp.father, lp.father, 'm')}<div><strong>${esc(lp.father)}</strong><span>${esc(T.father)}</span></div></div></li>
-    </ul>
+    ${parentCards(lp, lang, T)}
     <h2 class="family-sub">${esc(T.kittensTitle)}</h2>
     <ul class="family-grid family-grid--kittens family-grid--n${lp.kittens.length}" role="list">
       ${lp.kittens.map((k, j) => {
@@ -466,8 +472,6 @@ const kittenPage = (p) => (lang, t) => {
     [P.sexLabel, P.sex[p.sex]],
     [T.birthWeight, `${k.birth} g`],
     weeks && [P.lastWeightLabel(weeks), `${k.last} g`],
-    [T.mother, `${lp.mother}, CZ`],
-    [T.father, lp.father],
   ].filter(Boolean);
   return `
 <section class="page-hero page-hero--kitten"><div class="container container--wide">
@@ -478,7 +482,8 @@ const kittenPage = (p) => (lang, t) => {
       <h1>${esc(t.pages[p.key].h1)}</h1>
       ${photos.length ? `<p class="kitten-jump"><a class="btn btn--ghost btn--sm" href="#fotky">${icon('camera')}${esc(P.photosTitle)} (${photos.length})</a><a class="btn btn--ghost btn--sm" href="#rodokmen">${icon('tree')}${esc(P.title)}</a>${motherArticle[p.name] ? `<a class="btn btn--ghost btn--sm" href="${pagePath(lang, `article-${motherArticle[p.name]}`)}">${esc(T.motherLink)}${icon('arrow')}</a>` : ''}</p>` : ''}
     </div>
-    <dl class="litter-facts">${facts.map(([dt, dd]) => `<div><dt>${esc(dt)}</dt><dd>${esc(dd)}</dd></div>`).join('')}</dl>
+    ${parentCards(lp, lang, T)}
+    <dl class="kitten-facts">${facts.map(([dt, dd]) => `<div><dt>${esc(dt)}</dt><dd>${esc(dd)}</dd></div>`).join('')}</dl>
   </div>
 </div></section>
 ${photos.length ? `<section class="section section--kitten" id="fotky" aria-labelledby="f-title"><div class="container container--wide">
@@ -515,7 +520,7 @@ const litterRow = (lp, lang, T) => {
     return `<li><a class="litter-row glass" href="${pagePath(lang, `litter-${lp.letter}`)}">
       <span class="litter-thumb"><img src="https://i.ytimg.com/vi/${info.thumb}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="litter-letter" aria-hidden="true">${lp.letter}</span></span>
       <span class="litter-row-body"><strong>${esc(T.h1Fn(lp.letter))} · ${esc(fmtDate(lp.born, lang))}</strong>
-        <span>${esc(T.mother)} <b class="${MOM[lp.mother] ?? 'mom-a'}">${esc(lp.mother)}</b> · ${esc(T.father)} <b class="dad">${esc(lp.father)}</b></span>
+        <span>${esc(T.mother)} <b class="mom">${esc(lp.mother)}</b> · ${esc(T.father)} <b class="dad">${esc(lp.father)}</b></span>
         <span class="litter-names">${(() => { const kc = kittenColors(lp); return lp.kittens.map((k, j) => `<span class="kn"><span class="${kc[j].cls}" aria-hidden="true"></span>${esc(k.name)}</span>`).join(''); })()}</span>
         <span class="litter-count">${icon('paw')}${esc(T.kittensNum(lp.kittens.length))} · ${esc(T.videosCount(lp.videos.length + (lp.main ? 1 : 0)))} · ${esc(T.open)}${icon('arrow')}</span></span>
     </a></li>`;

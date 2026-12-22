@@ -75,6 +75,10 @@ a `pedigree.js` ji v prohlížeči nahradí interaktivním stromem. Bez JavaScri
 
 Obsah, fotky, rodokmeny i odkazy měňte vždy zároveň v češtině, angličtině a němčině (`src/i18n/{cs,en,de}.mjs` a texty v `src/data/`). Také náhled před zveřejněním musí obsahovat všechny tři jazyky, aby v něm fungoval přepínač.
 
+## Jednotný vzhled koček
+
+Kočky a matky jsou vždy růžové (`#F08FB0`), kocouři a otcové modří (`#60A5FA`): kolečko, rámeček i záře karty. Platí to pro stránky vrhů, stránky koťat i rodokmeny, pro všechny kočky stejně. Karty rodičů kreslí jedna funkce `parentCards` v `src/templates/pages.mjs`.
+
 ## Přidání dalšího jazyka (EN, DE, SK, PL, HU, RU, ES, PT, JA)
 
 1. Zkopírujte `src/i18n/cs.mjs` jako např. `src/i18n/en.mjs`.

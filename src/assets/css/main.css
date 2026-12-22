@@ -1169,9 +1169,7 @@ div.parent-link:hover { background: none; }
 /* ===== Kolo 12 ===== */
 /* tečka koťátka: blíž ke jménu a na střed velkého písmene */
 /* barvy matek a otců */
-.mom-a { color: #F08FB0; font-weight: 600; } .mom-v { color: #F87171; font-weight: 600; } .dad { color: #60A5FA; font-weight: 600; }
-.parent--v { background: rgba(248, 113, 113, 0.08) !important; border-color: rgba(248, 113, 113, 0.35) !important; }
-.parent--v .icon-chip { color: #F87171; background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.45); }
+.mom { color: #F08FB0; font-weight: 600; } .dad { color: #60A5FA; font-weight: 600; }
 .litter-names { display: flex; flex-wrap: wrap; gap: .2rem .8rem; }
 .kn { display: inline-flex; align-items: center; gap: .35rem; color: var(--silver-2); }
 .kn .dot { margin: 0; width: 9px; height: 9px; }
@@ -1288,8 +1286,17 @@ main:has(.page-hero--kitten) .section-head, main:has(.page-hero--kitten) .sectio
 .kitten-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: 1rem; }
 .kitten-hero > div { flex: 1 1 190px; min-width: 0; }
 .kitten-hero .kitten-avatar { width: clamp(104px, 13vw, 168px); height: clamp(104px, 13vw, 168px); }
-.kitten-hero .litter-facts { flex: 1 1 100%; margin: .4rem 0 0; }
-.kitten-hero .litter-facts > div { flex: 1 1 150px; }
+.kitten-hero .family-grid--parents { flex: 1 1 100%; margin: .6rem 0 0; }
+.kitten-hero .family-grid--parents strong { font-family: var(--font-display); font-size: clamp(1.15rem, 1.7vw, 1.45rem); font-weight: 600; line-height: 1.2; }
+.kitten-hero .family-grid--parents .kitten-avatar { width: clamp(92px, 9vw, 120px); height: clamp(92px, 9vw, 120px); }
+/* ostatní údaje: tenké rámečky v jednom řádku, na mobilu pod sebou */
+.kitten-facts { flex: 1 1 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin: .2rem 0 0; }
+.kitten-facts > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 .7rem; padding: .45rem .85rem; border: 1px solid rgba(200, 216, 234, .14); border-radius: 12px; background: rgba(200, 216, 234, .04); }
+.kitten-facts dt { color: var(--muted); font-size: .85rem; }
+.kitten-facts dt::first-letter { text-transform: uppercase; }
+.kitten-facts dd { margin: 0; font-size: .95rem; font-weight: 600; color: var(--text); }
+@media (max-width: 1100px) { .kitten-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .kitten-facts { grid-template-columns: minmax(0, 1fr); gap: .45rem; } }
 .kitten-jump { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0; }
 .kitten-jump svg { width: 17px; height: 17px; }
 .pedigree-section .note { margin-top: .8rem; max-width: 100ch; }
@@ -1339,9 +1346,13 @@ main:has(.page-hero--litter) .section-head, main:has(.page-hero--litter) .sectio
 @media (min-width: 760px) and (max-width: 999px) {
   .family-grid--n3 > li, .family-grid--n5 > li { flex-direction: column; text-align: center; justify-content: center; }
 }
-/* rodiče mají stejné kolečko; Vanessa v červené jako její karta */
+/* rodiče: matka růžová, otec modrý, karta a záře jako v rodokmenu (pedigree.css → .pg-card) */
+.family-grid--parents { gap: 1.1rem; }
+.family-grid--parents .parent { --c: #60A5FA; border: 1.5px solid color-mix(in srgb, var(--c) 88%, transparent) !important; background: linear-gradient(100deg, color-mix(in srgb, var(--c) 26%, #243044), #2a3547 62%, #263143) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 0 24px -2px color-mix(in srgb, var(--c) 60%, transparent); }
+.family-grid--parents .parent--f { --c: #F08FB0; }
 .family-grid--parents .parent-link { gap: 1rem; }
-.parent--v .kitten-avatar { --c: #F87171; }
+.family-grid--parents .parent span:not([class]) { color: #c3cfdf; }
 
 /* ---------- jediná doporučená stanice: karta přes celou šířku ---------- */
 .catteries--one .cattery-rank { display: none; }
