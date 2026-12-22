@@ -74,6 +74,10 @@ async function composeGenerations(specs, generations = 10) {
 
 const generations = compose ? await composeGenerations(parts) : await readGenerations(input);
 
+// opravy podle chovatele (databáze uvádí jinou zemi): jméno → země
+const COUNTRY = { 'Czar Pyotr von Rhiannon': 'DE' };
+for (const cells of generations) for (const c of cells) if (c && COUNTRY[c[0]]) c[3] = COUNTRY[c[0]];
+
 const cats = [], index = new Map(), tree = [];
 for (const cells of generations) for (const c of cells) {
   if (!c) { tree.push(-1); continue; }

@@ -6,9 +6,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { litterPages } from './litter-pages.mjs';
 
-// false = stránky rodokmenů mají noindex a nejsou v sitemap.xml.
-// Až je budete chtít ukázat ve vyhledávačích, změňte na true.
-export const pedigreesIndexed = false;
+// true = rodokmeny jsou v sitemap.xml a smí do vyhledávačů; false = noindex a mimo sitemap.
+export const pedigreesIndexed = true;
 
 // vrh → soubor s předky; vrhy se stejnými rodiči mají stejný soubor
 //   A, B, D: Czar Pyotr × Vanessa · C, E: Benjamin × Adele · F, G: Cid × Adele · H: Warek × Adele
