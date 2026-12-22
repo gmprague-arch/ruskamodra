@@ -299,24 +299,35 @@ const KCOL = { m: ['#34D399', '#60A5FA', '#818CF8', '#8FA8C8'], f: ['#F08FB0', '
 const MOM = { Adele: 'mom-a', Vanessa: 'mom-v' };
 const kittenColors = (lp) => { const n = { m: 0, f: 0 }; return lp.kittens.map((k) => { const s = females.has(k.name) ? 'f' : 'm'; const i = n[s]++; return { sex: s, cls: `dot dot-${s}${i}`, hex: KCOL[s][i % KCOL[s].length] }; }); };
 
+// Graf vah: každé koťátko má vlastní řádek, všechny řádky mají stejné měřítko i osu dnů.
+// Rozměry jsou v procentech přímo v SVG (CSP nepovoluje vložené styly), text tak zůstane čitelný i na mobilu.
 const weightChart = (lp, t) => {
-  const W = 1000, H = 380, P = { l: 56, r: 18, t: 30, b: 44 };
-  const pts = lp.weights.map((r, i) => ({ d: r.date ? daysBetween(lp.born, r.date) : 0, w: r.w })).filter((p) => p.d >= 0);
+  const H = 124, TOP = 26, BASE = 112;
+  const pts = lp.weights.map((r) => ({ d: r.date ? daysBetween(lp.born, r.date) : 0, w: r.w })).filter((p) => p.d >= 0);
   const maxD = Math.max(...pts.map((p) => p.d));
-  const maxW = Math.ceil((Math.max(...pts.flatMap((p) => p.w.filter((x) => x != null))) + 80) / 500) * 500;
-  const x = (d) => P.l + (d / maxD) * (W - P.l - P.r);
-  const y = (g) => H - P.b - (g / maxW) * (H - P.t - P.b);
-  const grid = [];
-  for (let g = 0; g <= maxW; g += 500) grid.push(`<line x1="${P.l}" x2="${W - P.r}" y1="${y(g)}" y2="${y(g)}" class="ch-grid"/><text x="${P.l - 8}" y="${y(g) + 4}" class="ch-lbl" text-anchor="end">${g}</text>`);
-  for (let d = 0; d <= maxD; d += 14) grid.push(`<text x="${x(d)}" y="${H - P.b + 20}" class="ch-lbl" text-anchor="middle">${d}</text>`);
+  const maxW = Math.max(...pts.flatMap((p) => p.w.filter((x) => x != null)));
+  const x = (d) => +((d / maxD) * 100).toFixed(2);
+  const y = (g) => +(BASE - (g / maxW) * (BASE - TOP)).toFixed(1);
   const kc = kittenColors(lp);
-  const lines = lp.kittens.map((k, i) => {
-    const seq = pts.filter((p) => p.w[i] != null).map((p) => `${x(p.d).toFixed(1)},${y(p.w[i]).toFixed(1)}`).join(' ');
-    return `<polyline class="ch-line" data-i="${i}" points="${seq}" fill="none" stroke="${kc[i].hex}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const days = [];
+  for (let d = 0; d <= maxD; d += 14) days.push(d);
+  const grid = days.map((d) => `<line class="ch-grid" x1="${x(d)}%" x2="${x(d)}%" y1="${TOP - 8}" y2="${BASE}"/>`).join('');
+  const series = lp.kittens.map((k, i) => pts.filter((p) => p.w[i] != null).map((p) => [p.d, p.w[i]]));
+  const lanes = lp.kittens.map((k, i) => {
+    const p = series[i], last = p.at(-1);
+    const near = (d) => p.reduce((a, b) => (Math.abs(b[0] - d) < Math.abs(a[0] - d) ? b : a));
+    // popsaná měření: narození, asi 4. a 8. týden a poslední vážení
+    const marks = [...new Set([p[0], ...[28, 56].filter((d) => d < last[0] - 14).map(near), last])];
+    const line = p.map(([d, w]) => `${x(d) * 10},${y(w)}`).join(' ');
+    return `<li class="wlane" data-i="${i}"><p class="wlane-name"><span class="${kc[i].cls}" aria-hidden="true"></span><strong>${esc(k.name)}</strong><span class="wlane-now" aria-hidden="true"></span></p>
+    <svg class="wlane-plot" width="100%" height="${H}" aria-hidden="true" focusable="false">${grid}<line class="ch-base" x1="0" x2="100%" y1="${BASE}" y2="${BASE}"/><svg width="100%" height="${H}" viewBox="0 0 1000 ${H}" preserveAspectRatio="none"><polygon points="0,${BASE} ${line} ${x(last[0]) * 10},${BASE}" fill="${kc[i].hex}" fill-opacity=".13"/><polyline points="${line}" fill="none" stroke="${kc[i].hex}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+    <g class="ch-marks">${marks.map((m, j) => `<circle class="ch-dot" cx="${x(m[0])}%" cy="${y(m[1])}" r="4.5" fill="${kc[i].hex}"/><text class="ch-val" x="${x(m[0])}%" y="${y(m[1]) - 11}" text-anchor="${j ? 'end' : 'start'}">${m[1]} g</text>`).join('')}</g><g class="ch-now" visibility="hidden"><line class="ch-cursor" y1="${TOP - 8}" y2="${BASE}"/><circle class="ch-dot" r="5.5" fill="${kc[i].hex}"/></g></svg></li>`;
   }).join('');
-  const data = { W, H, P, maxD, maxW, s: lp.kittens.map((k, i) => ({ n: k.name, c: kc[i].hex, p: pts.filter((q) => q.w[i] != null).map((q) => [q.d, q.w[i]]) })) };
-  return `<figure class="chart glass" data-chart="${esc(JSON.stringify(data))}" data-tip="${esc(t.litterPage.chartTip('{n}', '{w}', '{d}'))}"><div class="chart-scroll" tabindex="0" role="region" aria-label="${esc(t.litterPage.chartLabel(lp.letter))}"><div class="chart-tip" hidden></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t.litterPage.chartLabel(lp.letter))}">${grid.join('')}<text x="${W - P.r}" y="${H - 2}" class="ch-lbl" text-anchor="end">${esc(t.litterPage.axisDays)}</text><text x="${P.l - 8}" y="${P.t - 16}" class="ch-lbl" text-anchor="end">${esc(t.litterPage.axisGrams)}</text>${lines}<line class="ch-cursor" x1="0" x2="0" y1="${P.t}" y2="${H - P.b}" visibility="hidden"/><circle class="ch-dot" r="6" cx="0" cy="0" visibility="hidden"/></svg></div>
-  <figcaption><p class="chart-hint">${esc(t.litterPage.chartHint)}</p><ul class="legend" role="list">${lp.kittens.map((k, i) => `<li data-i="${i}"><span class="${kc[i].cls}" aria-hidden="true"></span>${esc(k.name)}</li>`).join('')}</ul></figcaption></figure>`;
+  const axis = days.map((d) => `<text class="ch-lbl" x="${x(d)}%" y="16" text-anchor="${d === 0 ? 'start' : x(d) > 97 ? 'end' : 'middle'}">${d}</text>`).join('');
+  const data = { maxD, maxW, top: TOP, base: BASE, s: series };
+  return `<figure class="chart glass" data-chart="${esc(JSON.stringify(data))}" data-now="${esc(t.litterPage.chartNow('{w}', '{d}'))}"><figcaption><p class="chart-hint">${esc(t.litterPage.chartHint)}</p></figcaption>
+  <ul class="wlanes" role="list" aria-label="${esc(t.litterPage.chartLabel(lp.letter))}">${lanes}</ul>
+  <div class="waxis"><svg width="100%" height="22" aria-hidden="true" focusable="false">${axis}</svg><p>${esc(t.litterPage.axisDays)}</p></div></figure>`;
 };
 
 const weightTable = (lp, t, lang) => { const kc = kittenColors(lp); return `<details class="wtable glass"><summary>${esc(t.litterPage.tableToggle(lp.weights.length))}${icon('plus')}</summary>

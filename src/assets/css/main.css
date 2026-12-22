@@ -708,13 +708,27 @@ p { text-wrap: pretty; }
 .video-main { padding: .6rem; }
 .video-main p { margin: .6rem .4rem .2rem; color: var(--muted); font-size: .9rem; }
 .chart { margin: 0; padding: clamp(.8rem, 2vw, 1.4rem); }
-.chart-scroll { overflow-x: auto; }
-.chart svg { width: 100%; min-width: 620px; height: auto; display: block; }
-.ch-grid { stroke: rgba(200, 216, 234, .12); stroke-width: 1; }
-.ch-lbl { fill: #9fb0c6; font-size: 12px; font-family: inherit; }
-.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: .8rem; font-size: .9rem; }
-.legend li { display: inline-flex; gap: .45rem; align-items: center; }
-.legend .dot { margin-top: 0; }
+.wlanes { list-style: none; margin: 0; padding: 0; touch-action: pan-y; cursor: crosshair; }
+.wlane { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 0 1.2rem; align-items: center; padding: .7rem .4rem .7rem 0; border-top: 1px solid rgba(200, 216, 234, .1); }
+.wlane-name { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .1rem .6rem; align-items: center; }
+.wlane-name .dot { margin-top: 0; }
+.wlane-now { grid-column: 2; min-height: 1.5em; font-size: .88rem; color: var(--silver-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wlane-plot { display: block; overflow: visible; }
+.ch-grid { stroke: rgba(200, 216, 234, .08); stroke-width: 1; }
+.ch-base { stroke: rgba(200, 216, 234, .22); stroke-width: 1; }
+.ch-lbl { fill: #9fb0c6; font-size: 13px; font-family: inherit; }
+.ch-val { fill: #dfe8f3; font-size: 13px; font-weight: 600; font-family: inherit; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: #111826; stroke-width: 4px; stroke-linejoin: round; }
+.ch-marks { transition: opacity .2s; }
+.chart.is-reading .ch-marks { opacity: .3; }
+.waxis { padding: .2rem .4rem 0 calc(170px + 1.2rem); }
+.waxis svg { display: block; overflow: visible; }
+.waxis p { margin: .1rem 0 0; font-size: .85rem; color: var(--muted); text-align: right; }
+@media (max-width: 720px) {
+  .wlane { grid-template-columns: minmax(0, 1fr); padding-inline: .2rem; }
+  .wlane-name { grid-template-columns: auto auto minmax(0, 1fr); }
+  .wlane-now { grid-column: 3; text-align: right; }
+  .waxis { padding-inline: .2rem; }
+}
 .wtable { margin-top: 1rem; }
 .wtable summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.2rem; font-weight: 600; }
 .wtable summary::-webkit-details-marker { display: none; }
@@ -1176,17 +1190,9 @@ div.parent-link:hover { background: none; }
 /* fotka Vanessy o kousek níž (víc ucha) */
 .article-figure--cat img[src*="vanessa"] { object-position: 50% 25%; }
 /* interaktivní graf */
-.chart-scroll { position: relative; }
-.chart svg { touch-action: pan-y; cursor: crosshair; }
-.ch-line { transition: opacity .2s, stroke-width .2s; }
-.chart.has-focus .ch-line { opacity: .18; }
-.chart.has-focus .ch-line.is-on { opacity: 1; stroke-width: 4; }
-.ch-cursor { stroke: rgba(200, 216, 234, 0.35); stroke-width: 1; stroke-dasharray: 4 4; }
-.ch-dot { stroke: #0b0f17; stroke-width: 2.5; }
-.chart-tip { position: absolute; z-index: 2; pointer-events: none; white-space: nowrap; padding: .4rem .7rem; border-radius: 10px; font-size: .88rem; font-weight: 600; color: #f4f8fd; background: rgba(11, 15, 23, 0.92); border: 1px solid var(--tc, rgba(200, 216, 234, 0.3)); box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.7); }
-.chart-hint { margin: 0 0 .6rem; font-size: .85rem; color: var(--muted); }
-.legend li { cursor: default; padding: .1rem .35rem; border-radius: 8px; transition: background .2s; }
-.legend li.is-on { background: rgba(200, 216, 234, 0.1); color: #f4f8fd; }
+.ch-cursor { stroke: rgba(200, 216, 234, 0.45); stroke-width: 1; stroke-dasharray: 4 4; }
+.ch-dot { stroke: #0b0f17; stroke-width: 2; }
+.chart-hint { margin: 0 0 .9rem; font-size: .9rem; color: var(--muted); }
 
 /* ---------- Kolo 14: ukazatel dočtení stránky ---------- */
 .read-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 90; pointer-events: none; }

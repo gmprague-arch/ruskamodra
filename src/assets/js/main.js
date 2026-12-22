@@ -311,55 +311,32 @@
     counts.forEach((el) => cio.observe(el));
   }
 
-  /* ---------- Graf vah: najetí na čáru ukáže jméno, den a gramy ---------- */
+  /* ---------- Graf vah: najetí (nebo dotyk) ukáže váhu všech koťátek ve stejný den ---------- */
   $$('figure.chart[data-chart]').forEach((fig) => {
     let D; try { D = JSON.parse(fig.dataset.chart); } catch { return; }
-    const svg = $('svg', fig), tip = $('.chart-tip', fig), cur = $('.ch-cursor', fig), dot = $('.ch-dot', fig);
-    const lines = $$('.ch-line', fig), legend = $$('.legend li', fig);
-    const X = (d) => D.P.l + (d / D.maxD) * (D.W - D.P.l - D.P.r);
-    const Y = (g) => D.H - D.P.b - (g / D.maxW) * (D.H - D.P.t - D.P.b);
-    const at = (pts, d) => { // váha v daný den (lineárně mezi měřeními)
-      if (d <= pts[0][0]) return pts[0][1];
-      for (let k = 1; k < pts.length; k++) if (d <= pts[k][0]) { const [d0, w0] = pts[k - 1], [d1, w1] = pts[k]; return w0 + (w1 - w0) * ((d - d0) / ((d1 - d0) || 1)); }
-      return null;
+    const lanes = $$('.wlane', fig).map((el, i) => ({ plot: $('.wlane-plot', el), now: $('.ch-now', el), cur: $('.ch-cursor', el), dot: $('.ch-now .ch-dot', el), text: $('.wlane-now', el), pts: D.s[i] }));
+    const box = $('.wlanes', fig);
+    const hide = () => {
+      fig.classList.remove('is-reading');
+      lanes.forEach((l) => { l.now.setAttribute('visibility', 'hidden'); l.text.textContent = ''; });
     };
-    const focus = (i) => {
-      fig.classList.toggle('has-focus', i != null);
-      lines.forEach((l) => l.classList.toggle('is-on', +l.dataset.i === i));
-      legend.forEach((l) => l.classList.toggle('is-on', +l.dataset.i === i));
+    const show = (e) => {
+      const r = lanes[0].plot.getBoundingClientRect();
+      if (e.clientX < r.left - 12 || e.clientX > r.right + 12) { hide(); return; }
+      const d = Math.max(0, Math.min(D.maxD, ((e.clientX - r.left) / r.width) * D.maxD));
+      fig.classList.add('is-reading');
+      lanes.forEach((l) => {
+        const [bd, bw] = l.pts.reduce((a, b) => (Math.abs(b[0] - d) < Math.abs(a[0] - d) ? b : a));
+        const x = `${(bd / D.maxD) * 100}%`;
+        l.cur.setAttribute('x1', x); l.cur.setAttribute('x2', x);
+        l.dot.setAttribute('cx', x); l.dot.setAttribute('cy', D.base - (bw / D.maxW) * (D.base - D.top));
+        l.now.setAttribute('visibility', 'visible');
+        l.text.textContent = fig.dataset.now.replace('{w}', fmtNum(bw)).replace('{d}', bd);
+      });
     };
-    const hide = () => { focus(null); tip.hidden = true; cur.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); };
-    const show = (i, d) => {
-      const s = D.s[i];
-      let best = s.p[0];
-      s.p.forEach((q) => { if (Math.abs(q[0] - d) < Math.abs(best[0] - d)) best = q; });
-      const [bd, bw] = best;
-      focus(i);
-      cur.setAttribute('x1', X(bd)); cur.setAttribute('x2', X(bd)); cur.setAttribute('visibility', 'visible');
-      dot.setAttribute('cx', X(bd)); dot.setAttribute('cy', Y(bw)); dot.setAttribute('fill', s.c); dot.setAttribute('visibility', 'visible');
-      tip.textContent = fig.dataset.tip.replace('{n}', s.n).replace('{w}', fmtNum(bw)).replace('{d}', bd);
-      tip.style.setProperty('--tc', s.c);
-      tip.hidden = false;
-      const r = svg.getBoundingClientRect(), sc = r.width / D.W;
-      const left = X(bd) * sc, top = Y(bw) * sc;
-      tip.style.left = `${Math.max(8, Math.min(r.width - tip.offsetWidth - 8, left - tip.offsetWidth / 2))}px`;
-      tip.style.top = `${Math.max(4, top - tip.offsetHeight - 14)}px`;
-    };
-    svg.addEventListener('pointermove', (e) => {
-      const r = svg.getBoundingClientRect(), sc = D.W / r.width;
-      const vx = (e.clientX - r.left) * sc, vy = (e.clientY - r.top) * sc;
-      const d = Math.max(0, Math.min(D.maxD, ((vx - D.P.l) / (D.W - D.P.l - D.P.r)) * D.maxD));
-      let bi = null, bdist = 1e9;
-      D.s.forEach((s, i) => { const w = at(s.p, d); if (w == null) return; const dist = Math.abs(Y(w) - vy); if (dist < bdist) { bdist = dist; bi = i; } });
-      if (bi == null || bdist > 40) { hide(); return; }
-      show(bi, d);
-    });
-    svg.addEventListener('pointerleave', hide);
-    legend.forEach((li) => {
-      const i = +li.dataset.i;
-      li.addEventListener('pointerenter', () => show(i, D.s[i].p[D.s[i].p.length - 1][0]));
-      li.addEventListener('pointerleave', hide);
-    });
+    box.addEventListener('pointerdown', show);
+    box.addEventListener('pointermove', show);
+    box.addEventListener('pointerleave', hide);
   });
 
   /* ---------- Kočičky: mrkání v různém rytmu a oči, které se pořád rozhlížejí ---------- */
