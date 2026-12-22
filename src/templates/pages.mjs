@@ -329,10 +329,11 @@ const ytFacade = (id, title, t, cls = '', big = false) => `<a class="yt${cls}" h
 
 // kolečko koťátka: fotka, nebo silueta kočky, když fotku nemáme
 const catSilhouette = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M17 9c5 2.500 8.500 6 10.500 9.200a22 22 0 0 1 9 0C38.500 15 42 11.500 47 9c1.800 6 2 11.500 1 16.500 1.300 2.500 2 5 2 7.500 0 5.500-3.200 9.800-7.500 12.300C50 49 55 56 56 66H8c1-10 6-17 13.500-20.700C17.200 42.800 14 38.500 14 33c0-2.500.700-5 2-7.500-1-5-.800-10.500 1-16.500Z"/></svg>';
-const kittenAvatar = (k, c) => {
-  const photo = kittenPhoto(k.name);
-  return `<span class="kitten-avatar kitten-avatar--${c.sex}"><span class="kitten-pic">${photo ? `<img src="${photo}" alt="${esc(k.name)} Vamiron, CZ" width="240" height="240" loading="lazy" decoding="async">` : catSilhouette}</span><span class="${c.cls}" aria-hidden="true"></span></span>`;
+const avatar = (name, alt, sex, extra = '') => {
+  const photo = kittenPhoto(name);
+  return `<span class="kitten-avatar kitten-avatar--${sex}"><span class="kitten-pic">${photo ? `<img src="${photo}" alt="${esc(alt)}" width="240" height="240" loading="lazy" decoding="async">` : catSilhouette}</span>${extra}</span>`;
 };
+const kittenAvatar = (k, c) => avatar(k.name, `${k.name} Vamiron, CZ`, c.sex, `<span class="${c.cls}" aria-hidden="true"></span>`);
 
 const litterPage = (L) => (lang, t) => {
   const i = litterPages.findIndex((x) => x.letter === L);
@@ -364,8 +365,8 @@ const litterPage = (L) => (lang, t) => {
   <div class="glass family-band">
     <h2 id="fam-title">${esc(T.parentsTitle)}</h2>
     <ul class="family-grid family-grid--parents" role="list">
-      <li class="parent parent--f${lp.mother === 'Vanessa' ? ' parent--v' : ''}">${(() => { const art = motherArticle[lp.mother]; const inner = `<span class="icon-chip">${icon('paw')}</span><div><strong>${esc(lp.mother)}, CZ</strong><span>${esc(T.mother)}</span></div>`; return art ? `<a class="parent-link" href="${pagePath(lang, `article-${art}`)}">${inner}${icon('arrow')}</a>` : `<div class="parent-link">${inner}</div>`; })()}</li>
-      <li class="parent parent--m"><div class="parent-link"><span class="icon-chip">${icon('paw')}</span><div><strong>${esc(lp.father)}</strong><span>${esc(T.father)}</span></div></div></li>
+      <li class="parent parent--f${lp.mother === 'Vanessa' ? ' parent--v' : ''}">${(() => { const art = motherArticle[lp.mother]; const inner = `${avatar(lp.mother, `${lp.mother}, CZ`, 'f')}<div><strong>${esc(lp.mother)}, CZ</strong><span>${esc(T.mother)}</span></div>`; return art ? `<a class="parent-link" href="${pagePath(lang, `article-${art}`)}">${inner}${icon('arrow')}</a>` : `<div class="parent-link">${inner}</div>`; })()}</li>
+      <li class="parent parent--m"><div class="parent-link">${avatar(lp.father, lp.father, 'm')}<div><strong>${esc(lp.father)}</strong><span>${esc(T.father)}</span></div></div></li>
     </ul>
     <h2 class="family-sub">${esc(T.kittensTitle)}</h2>
     <ul class="family-grid family-grid--kittens family-grid--n${lp.kittens.length}" role="list">

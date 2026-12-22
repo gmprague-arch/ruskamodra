@@ -1310,3 +1310,6 @@ main:has(.page-hero--litter) .section-head, main:has(.page-hero--litter) .sectio
 @media (min-width: 760px) and (max-width: 999px) {
   .family-grid--n3 > li, .family-grid--n5 > li { flex-direction: column; text-align: center; justify-content: center; }
 }
+/* rodiče mají stejné kolečko; Vanessa v červené jako její karta */
+.family-grid--parents .parent-link { gap: 1rem; }
+.parent--v .kitten-avatar { --c: #F87171; }
