@@ -5,7 +5,7 @@ import { site } from '../../site.config.mjs';
 import { readFileSync } from 'node:fs';
 import { catteries } from '../data/catteries.mjs';
 import { videos, promo, litters, extraPlaylists } from '../data/videos.mjs';
-import { gallery, instagramFallback } from '../data/gallery.mjs';
+import { gallery, instagramFallback, facebookPhotos } from '../data/gallery.mjs';
 import { litterPages } from '../data/litter-pages.mjs';
 import { photosFor } from '../data/kitten-photos.mjs';
 import { pedigrees, pedigreeOf, kittenPhoto, females } from '../data/pedigrees.mjs';
@@ -82,18 +82,11 @@ const promoSection = (lang, t) => {
 </section>`;
 };
 
-const litterCardLink = (lang, l, t, inner) =>
-  `<a class="litter glass" href="${pagePath(lang, `litter-${l.letter}`)}">${inner}</a>`;
-
 const littersSection = (lang, t) => `
 <section class="section" id="vrhy" aria-labelledby="litters-title">
   <div class="container">
     ${sectionHead(t.litters.eyebrow, t.litters.h2, t.litters.lead, { id: 'litters-title' })}
-    <ul class="litters" role="list">
-      ${litters.map((l) => `<li>${litterCardLink(lang, l, t, `
-        <span class="litter-thumb"><img src="${ytThumb(l.thumb)}" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="litter-letter" aria-hidden="true">${l.letter}</span></span>
-        <span class="litter-body"><strong>${esc(t.litters.litter)} ${l.letter} · ${l.year}</strong><span>${esc(t.litters.mother)} ${esc(l.mother)}${l.kittens ? ` · ${esc(t.litters.kittens(l.kittens))}` : ''}</span><span class="litter-count">${icon('paw')}${esc(t.litterPage.open)}</span></span>`)}</li>`).join('')}
-    </ul>
+    <ul class="lcards" role="list">${litterPages.map((lp) => litterCard(lp, lang, t, 'h3')).join('')}</ul>
     <div class="ig-actions">
       ${extraPlaylists.map((p) => ext(`https://www.youtube.com/playlist?list=${p.list}`, `${brand('youtube')}${esc(t.litters[p.key])}`, { cls: 'btn btn--ghost' })).join('')}
       ${ext(site.social.youtube.url + '/videos', `${brand('youtube')}${esc(t.litters.more)}`, { cls: 'btn btn--ghost' })}
@@ -217,6 +210,7 @@ const instagramSection = (t, igData) => {
     ${socialPanel({
       kind: 'facebook', url: site.social.facebook.url, label: 'Facebook Russian Blue Cattery Vamiron, CZ', compact: true,
       eyebrow: esc(t.facebook.eyebrow), h2: t.facebook.h2, lead: t.facebook.lead, stats: t.facebook.stats, cta: t.facebook.cta,
+      body: `<ul class="ig-grid" role="list">${facebookPhotos.map((name, i) => `<li>${ext(site.social.facebook.url, picture(name, { alt: `${t.facebook.photoAlt} (${i + 1})`, sizes: '(max-width: 860px) 31vw, 190px', cover: 1 }))}</li>`).join('')}</ul>`,
     })}
   </div>
 </section>`;
@@ -271,8 +265,8 @@ const aboutTeaser = (lang, t) => `
 <section class="section" aria-labelledby="about-title">
   <div class="container split">
     <div class="cats-duo">
-      <a class="cat-card-link" href="${pagePath(lang, 'article-vanessa-ruska-modra-kocka')}"><figure class="cat-card glass">${picture('vanessa-ruska-modra', { alt: t.images['vanessa-ruska-modra'], sizes: '(max-width: 860px) 45vw, 280px', cover: 0.8 })}<figcaption><strong>${esc(t.aboutTeaser.vanessa.name)}</strong><span>${esc(t.aboutTeaser.vanessa.meta)}</span><span class="cat-card-more">${esc(t.aboutTeaser.profile)}${icon('arrow')}</span></figcaption></figure></a>
-      <a class="cat-card-link" href="${pagePath(lang, 'article-adele-vamiron-ruska-modra-kocka')}"><figure class="cat-card glass">${picture('adele-ruska-modra', { alt: t.images['adele-ruska-modra'], sizes: '(max-width: 860px) 45vw, 280px', cover: 0.8 })}<figcaption><strong>${esc(t.aboutTeaser.adele.name)}</strong><span>${esc(t.aboutTeaser.adele.meta)}</span><span class="cat-card-more">${esc(t.aboutTeaser.profile)}${icon('arrow')}</span></figcaption></figure></a>
+      <a class="cat-card-link" href="${pagePath(lang, 'article-vanessa-ruska-modra-kocka')}"><figure class="cat-card glass">${picture('vanessa-ruska-modra', { alt: t.images['vanessa-ruska-modra'], sizes: '(max-width: 860px) 45vw, 280px', cover: 0.8 })}<figcaption><strong>${esc(t.aboutTeaser.vanessa.name)}</strong><span>${esc(t.aboutTeaser.vanessa.meta)}</span><span class="cat-card-litters">${esc(t.aboutTeaser.vanessa.litters)}</span><span class="cat-card-more">${esc(t.aboutTeaser.profile)}${icon('arrow')}</span></figcaption></figure></a>
+      <a class="cat-card-link" href="${pagePath(lang, 'article-adele-vamiron-ruska-modra-kocka')}"><figure class="cat-card glass">${picture('adele-ruska-modra', { alt: t.images['adele-ruska-modra'], sizes: '(max-width: 860px) 45vw, 280px', cover: 0.8 })}<figcaption><strong>${esc(t.aboutTeaser.adele.name)}</strong><span>${esc(t.aboutTeaser.adele.meta)}</span><span class="cat-card-litters">${esc(t.aboutTeaser.adele.litters)}</span><span class="cat-card-more">${esc(t.aboutTeaser.profile)}${icon('arrow')}</span></figcaption></figure></a>
     </div>
     <div>
       ${sectionHead(t.aboutTeaser.eyebrow, t.aboutTeaser.h2, t.aboutTeaser.text, { id: 'about-title' })}
@@ -536,19 +530,22 @@ const littersHub = (lang, t) => {
   <p class="lead">${esc(t.pages.litters.lead)}</p>
 </div></section>
 <section class="section section--tight"><div class="container">
-  <ul class="litter-hub" role="list">${[...litterPages].reverse().map((lp) => litterRow(lp, lang, T)).join('')}</ul>
+  <ul class="lcards" role="list">${litterPages.map((lp) => litterCard(lp, lang, t)).join('')}</ul>
 </div></section>` + catteriesSection(lang, t);
 };
 
-const litterRow = (lp, lang, T) => {
-    const info = litters.find((x) => x.letter === lp.letter);
-    return `<li><a class="litter-row glass" href="${pagePath(lang, `litter-${lp.letter}`)}">
-      <span class="litter-thumb"><img src="https://i.ytimg.com/vi/${info.thumb}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="litter-letter" aria-hidden="true">${lp.letter}</span></span>
-      <span class="litter-row-body"><strong>${esc(T.h1Fn(lp.letter))} · ${esc(fmtDate(lp.born, lang))}</strong>
-        <span>${esc(T.mother)} <b class="mom">${esc(lp.mother)}</b> · ${esc(T.father)} <b class="dad">${esc(lp.father)}</b></span>
-        <span class="litter-names">${(() => { const kc = kittenColors(lp); return lp.kittens.map((k, j) => `<span class="kn"><span class="${kc[j].cls}" aria-hidden="true"></span>${esc(k.name)}</span>`).join(''); })()}</span>
-        <span class="litter-count">${icon('paw')}${esc(T.kittensNum(lp.kittens.length))} · ${esc(T.videosCount(lp.videos.length + (lp.main ? 1 : 0)))} · ${esc(T.open)}${icon('arrow')}</span></span>
-    </a></li>`;
+// Karta vrhu: rodiče a koťátka v kolečkách (kočky růžové, kocouři modří, bez fotky silueta).
+// Celá karta vede na vrh, kolečka koťátek na jejich vlastní stránky.
+const litterCard = (lp, lang, t, tag = 'h2') => {
+  const T = t.litterPage, info = litters.find((x) => x.letter === lp.letter);
+  const parent = (name, full, role, sex) => `<li class="lcard-parent lcard-parent--${sex}">${avatar(name, '', sex)}<span><strong>${esc(full)}</strong><span>${esc(role)}</span></span></li>`;
+  return `<li class="lcard glass">
+      <div class="lcard-head"><span class="litter-thumb"><img src="https://i.ytimg.com/vi/${info.thumb}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
+        <div><${tag}><a class="lcard-link" href="${pagePath(lang, `litter-${lp.letter}`)}">${esc(T.h1Fn(lp.letter))}</a></${tag}>
+        <p>${esc(fmtDate(lp.born, lang))}<br>${esc(T.kittensNum(lp.kittens.length))} · ${esc(T.videosCount(lp.videos.length + (lp.main ? 1 : 0)))}</p></div></div>
+      <ul class="lcard-parents" role="list">${parent(lp.mother, `${lp.mother}, CZ`, T.mother, 'f')}${parent(lp.father, lp.father, T.father, 'm')}</ul>
+      <ul class="lcard-kids" role="list">${lp.kittens.map((k) => `<li><a href="${pagePath(lang, pedigreeOf(lp.letter, k.name).key)}">${avatar(k.name, '', females.has(k.name) ? 'f' : 'm')}<span>${esc(k.name)}</span></a></li>`).join('')}</ul>
+    </li>`;
 };
 
 // ---------- stránky ----------
@@ -611,7 +608,7 @@ const articlePage = (a0) => (lang, t) => {
   const igCta = pr?.ig ? `<p class="article-ig">${ext(pr.ig.url, `${brand('instagram', 'brand-logo--lg')}<span>${esc(pr.ig.text)}</span>`, { cls: 'btn btn--ghost' })}</p>` : '';
   const litterList = pr?.litters?.length ? `<section class="section section--tight" aria-labelledby="cat-litters"><div class="container">
   ${sectionHead('', B.littersTitle, B.littersLead(pr.name), { id: 'cat-litters' })}
-  <ul class="litter-hub" role="list">${litterPages.filter((lp) => pr.litters.includes(lp.letter)).map((lp) => litterRow(lp, lang, t.litterPage)).join('')}</ul>
+  <ul class="lcards" role="list">${litterPages.filter((lp) => pr.litters.includes(lp.letter)).map((lp) => litterCard(lp, lang, t, 'h3')).join('')}</ul>
 </div></section>` : '';
   const body = `<div class="prose article-body">${a.blocks.map((b) => articleBlock(b, lang, t)).join('\n')}</div>`;
   return `

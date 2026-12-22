@@ -82,10 +82,12 @@ button.pg-crumb:hover { background: var(--pg-field); color: #fff; }
 /* ---------- strom ---------- */
 .pg-scroll { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; padding: 22px 24px 32px; border-radius: 0 0 22px 22px; }
 .pg-stage { position: relative; margin-inline: auto; transition: height .45s var(--pg-ease); }
-.pg-links { position: absolute; inset: 0; overflow: visible; }
-.pg-links path { fill: none; stroke: var(--pg-m); stroke-width: 2; stroke-opacity: .9; filter: drop-shadow(0 0 5px var(--pg-m)); }
-.pg-links .pg-link--f { stroke: var(--pg-f); filter: drop-shadow(0 0 5px var(--pg-f)); }
-.pg-links .is-drawn { animation: pg-fade .5s .18s both; }
+.pg-layer { position: absolute; inset: 0; }
+.pg-links { position: absolute; top: 0; left: 0; overflow: visible; }
+.pg-links path { fill: none; stroke: var(--pg-m); stroke-width: 2; stroke-opacity: .9; }
+.pg-links .pg-glow { stroke-width: 8; stroke-opacity: .16; }
+.pg-links .pg-link--f { stroke: var(--pg-f); }
+.pg-links.is-drawn { animation: pg-fade .5s .18s both; }
 
 .pg-card {
   --c: var(--pg-silver);
@@ -160,7 +162,10 @@ button.pg-crumb:hover { background: var(--pg-field); color: #fff; }
 .is-small .is-last.can-open .pg-main { padding-right: 88px; }
 .is-small .is-last .pg-meta { display: none; }
 .is-small .is-last .pg-name { display: block; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
-.pg-scroll.is-tall { max-height: min(84vh, 960px); overflow: auto; cursor: grab; }
+.pg-scroll.is-tall { max-height: min(84vh, 960px); overflow: auto; padding-block: 0; cursor: grab; }
+.is-tall .pg-layer { position: sticky; inset: 0 auto auto; height: 0; }
+.is-tall .pg-cards { will-change: transform; }
+.pg-card.is-off { content-visibility: hidden; visibility: hidden; }
 .pg-scroll.is-dragged, .pg-scroll.is-dragged * { cursor: grabbing !important; user-select: none; }
 
 /* koťátko / aktuální předek */
@@ -226,7 +231,7 @@ button.pg-crumb:hover { background: var(--pg-field); color: #fff; }
   .pg-card.is-root .pg-name { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pg-stage, .pg-card, .pg-links .is-drawn, .pg-card.is-found { transition: none; animation: none; }
+  .pg-stage, .pg-card, .pg-links.is-drawn, .pg-card.is-found { transition: none; animation: none; }
   .pg-card.is-found { box-shadow: 0 0 0 4px rgba(52, 211, 153, .6); }
 }
 

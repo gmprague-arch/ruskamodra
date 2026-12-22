@@ -255,6 +255,7 @@ export default {
     lead: 'Neuigkeiten aus der Zucht und Fotos von Vanessa und Adele finden Sie auch auf der Seite Russian Blue Cattery Vamiron, CZ.',
     stats: [{ value: '3.100+', label: 'Follower' }],
     cta: 'Auf Facebook folgen',
+    photoAlt: 'Junge Russisch-Blau-Katze aus der Zucht VAMIRON, CZ',
   },
 
   consent: {
@@ -427,8 +428,8 @@ export default {
     text: 'Eine bei der FIFe registrierte Russisch Blau Zucht und Mitglied des Katzenzüchtervereins Prag 4. Seit 2016 haben wir 8 Würfe aufgezogen und jedes Kitten Woche für Woche gefilmt. Heute helfen wir Interessenten, ein Kitten bei Züchtern zu finden, denen wir vertrauen.',
     cta: 'Unsere Geschichte',
     profile: 'Ganzer Steckbrief',
-    vanessa: { name: 'Vanessa', meta: 'geb. 24. 9. 2015 · Gründerin der Zucht' },
-    adele: { name: 'Adele', meta: 'geb. 10. 2. 2017 · Mutter der Würfe C, E, F, G und H' },
+    vanessa: { name: 'Vanessa', meta: 'geb. 24. 9. 2015 · Gründerin der Zucht', litters: 'Mutter der Würfe A, B und D' },
+    adele: { name: 'Adele', meta: 'geb. 10. 2. 2017 · aus Vanessas erstem Wurf', litters: 'Mutter der Würfe C, E, F, G und H' },
   },
 
   guideTeaser: {
@@ -555,7 +556,7 @@ export default {
         img: 'vanessa-ruska-modra',
         article: 'vanessa-ruska-modra-kocka',
         name: 'Vanessa ❤️',
-        facts: ['Geboren 24. 9. 2015', 'Gründerin der Zucht', 'FIFe-Stammbaum, 10+ Generationen', 'Gewicht 2,9 kg'],
+        facts: ['Geboren 24. 9. 2015', 'Gründerin der Zucht', 'Mutter der Würfe A, B, D', 'FIFe-Stammbaum, 10+ Generationen', 'Gewicht 2,9 kg'],
         text: 'Verschmust und verspielt, liebt es, eine Spielmaus zu apportieren. Beobachtet gern die Straße vom Fensterbrett und schläft abends auf der Bettdecke. Eine vorbildliche, fürsorgliche Mutter der Würfe A, B und D.',
       },
       {

@@ -179,7 +179,9 @@
     const stage = el('div', 'pg-stage');
     const links = svgEl('svg', { class: 'pg-links', 'aria-hidden': 'true' });
     const list = el('div', 'pg-cards'); list.setAttribute('role', 'list');
-    stage.append(links, list); scroller.append(stage);
+    // vrstva u vysokého stromu stojí na místě a karty v ní posouvá skript, vše ve stejném snímku, takže se nic neseká
+    const layer = el('div', 'pg-layer'); layer.append(links, list);
+    stage.append(layer); scroller.append(stage);
     // nad stromem: druhý široký posuvník a popisky generací, obojí se hýbe se stromem
     const rail = el('div', 'pg-rail'); rail.tabIndex = -1; rail.setAttribute('aria-hidden', 'true');
     const railIn = el('div'); rail.append(railIn);
@@ -298,6 +300,7 @@
         card.style.width = `${p.g === span ? lastW : cardW}px`; card.style.height = `${p.h}px`;
         card.classList.toggle('is-root', p.g === 0);
         card.classList.toggle('is-last', p.g === span);
+        card.classList.remove('is-off');
         if (!c.unk) {
           const main = card.firstChild;
           const canOpen = p.g > 0 && c.depth > 0;
@@ -320,35 +323,78 @@
 
       state.view = { pos, tall, cardW, gapX, width, height };
       drawHeads(root, span, cardW, gapX, lastW);
-      drawLinks(pos, cardW, gapX, width, height, animate);
+      if (!tall) drawLinks(pos, cardW, gapX, width, height, animate);
       state.pinned = null; highlight(null);
       drawTop(root, span);
       const shown = `${state.root}/${span}`;
-      if (shown !== state.shown) { state.shown = shown; scroller.scrollTop = padTop() + (height - scroller.clientHeight) / 2; } // začínáme uprostřed
-      follow();
+      if (shown !== state.shown) { state.shown = shown; scroller.scrollTop = (height - scroller.clientHeight) / 2; } // začínáme uprostřed
+      measure(); follow();
       syncBars();
     }
 
     /* Vysoký strom: každá karta se drží uprostřed viditelné části své větve, takže při posouvání
        je pořád vidět celá cesta od koťátka až k poslední generaci. */
-    const padTop = () => parseFloat(getComputedStyle(scroller).paddingTop);
-    function follow() {
-      const { pos, tall, cardW, gapX, width, height } = state.view;
+    function follow(from = scroller.scrollTop) {
+      const { pos, tall, cardW, gapX, width, viewH } = state.view;
+      list.style.transform = tall ? `translate3d(0, ${-from}px, 0)` : '';
       if (!tall) return;
-      const from = scroller.scrollTop - padTop(), to = from + scroller.clientHeight;
-      let moved = false;
+      const to = from + viewH;
       for (const [n, p] of pos) {
         const a = Math.max(p.lo, from), b = Math.min(p.hi, to);
         const mid = a < b ? (a + b) / 2 : p.hi <= from ? p.hi : p.lo;
         const y = Math.max(p.lo, Math.min(p.hi - p.h, mid - p.h / 2));
-        if (Math.abs(y - p.y) < 0.5) continue;
-        p.y = y; moved = true;
-        cards.get(n).style.transform = `translate(${p.x}px, ${y}px)`;
+        const card = cards.get(n), off = y > to + 60 || y + p.h < from - 60;
+        if (off !== p.off) { p.off = off; card.classList.toggle('is-off', off); } // co není vidět, se nekreslí
+        if (off || Math.abs(y - p.y) < 0.01) continue;
+        p.y = y;
+        card.style.transform = `translate(${p.x}px, ${y}px)`;
       }
-      if (moved) drawLinks(pos, cardW, gapX, width, height, false, from - 200, to + 200);
+      drawLinks(pos, cardW, gapX, width, viewH, false, from, to);
     }
     let frame = 0;
-    scroller.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; follow(); syncBars(); }); }, { passive: true });
+    scroller.addEventListener('scroll', () => {
+      if (glide.on && Math.abs(scroller.scrollLeft - glide.sx) < 2 && Math.abs(scroller.scrollTop - glide.sy) < 2) return; // náš vlastní krok
+      glide.on = false;                                         // posuvník, prst nebo klávesa mají přednost
+      if (!frame) frame = requestAnimationFrame(() => { frame = 0; follow(); syncBars(); });
+    }, { passive: true });
+
+    /* ---------- jemné posouvání: strom dojíždí k cíli plynule, jako ve větru ---------- */
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const glide = { on: false, x: 0, y: 0, tx: 0, ty: 0, sx: 0, sy: 0, t: 0 };
+    const target = () => (glide.on ? { x: glide.tx, y: glide.ty } : { x: scroller.scrollLeft, y: scroller.scrollTop });
+    function glideTo(x, y) {
+      const g = glide, { maxX, maxY } = state.view;
+      if (!g.on) { g.x = scroller.scrollLeft; g.y = scroller.scrollTop; }
+      g.tx = Math.max(0, Math.min(maxX, x)); g.ty = Math.max(0, Math.min(maxY, y));
+      if (calm.matches) { g.on = false; scroller.scrollLeft = g.tx; scroller.scrollTop = g.ty; follow(); syncBars(); return; }
+      if (!g.on) { g.on = true; g.t = performance.now(); requestAnimationFrame(glideStep); }
+    }
+    function glideStep(now) {
+      const g = glide;
+      if (!g.on) return;
+      const k = 1 - Math.exp(-Math.max(1, Math.min(50, now - g.t)) / 150); g.t = now; // stejně rychlé na 60 i 144 Hz
+      g.x += (g.tx - g.x) * k; g.y += (g.ty - g.y) * k;
+      const done = Math.abs(g.tx - g.x) < 0.3 && Math.abs(g.ty - g.y) < 0.3;
+      if (done) { g.x = g.tx; g.y = g.ty; }
+      scroller.scrollLeft = g.x; scroller.scrollTop = g.y;
+      g.sx = g.x; g.sy = g.y;
+      follow(g.y); syncBars(g.x, g.y);
+      if (done) g.on = false; else requestAnimationFrame(glideStep);
+    }
+    let passing = 0;                                            // kdo jen projíždí stránku kolečkem, toho strom nezachytí
+    window.addEventListener('wheel', (e) => { if (!scroller.contains(e.target)) passing = e.timeStamp; }, { passive: true, capture: true });
+    scroller.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.defaultPrevented) return;
+      if (e.timeStamp - passing < 300) { passing = e.timeStamp; return; }
+      const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? scroller.clientHeight : 1;
+      const side = e.shiftKey && !e.deltaX;
+      const dx = (side ? e.deltaY : e.deltaX) * unit, dy = side ? 0 : e.deltaY * unit;
+      const at = target(), { maxX, maxY } = state.view;
+      const canX = dx && (dx < 0 ? at.x > 1 : at.x < maxX - 1), canY = dy && (dy < 0 ? at.y > 1 : at.y < maxY - 1);
+      if (!canX && !canY) return;                               // na konci stromu se posouvá dál stránka
+      e.preventDefault();
+      glideTo(at.x + dx, at.y + dy);
+    }, { passive: false });
 
     /* ---------- posuvník nahoře, popisky generací a šipky ---------- */
     function drawHeads(root, span, cardW, gapX, lastW) {
@@ -359,24 +405,29 @@
       }));
     }
     let railAt = 0;                                             // poloha, kterou jsme posuvníku nastavili sami
-    function syncBars() {
-      const maxX = scroller.scrollWidth - scroller.clientWidth, maxY = state.view.tall ? scroller.scrollHeight - scroller.clientHeight : 0;
-      const x = scroller.scrollLeft, y = scroller.scrollTop;
-      box.classList.toggle('has-x', maxX > 2); box.classList.toggle('has-heads', maxX > 2 || maxY > 2);
+    function measure() {                                        // rozměry se měří jen po vykreslení, ne při každém posunu
+      const v = state.view;
+      v.maxX = scroller.scrollWidth - scroller.clientWidth;
+      v.maxY = v.tall ? scroller.scrollHeight - scroller.clientHeight : 0;
+      v.viewH = scroller.clientHeight; v.stageX = stage.offsetLeft;
+      box.classList.toggle('has-x', v.maxX > 2); box.classList.toggle('has-heads', v.maxX > 2 || v.maxY > 2);
+      railIn.style.width = `${rail.clientWidth + v.maxX}px`;
+    }
+    function syncBars(x = scroller.scrollLeft, y = scroller.scrollTop) {
+      const { maxX, maxY, stageX } = state.view;
       arrows.left.hidden = x < 3; arrows.right.hidden = x > maxX - 3;
       arrows.up.hidden = y < 3 || maxY < 3; arrows.down.hidden = y > maxY - 3;
-      railIn.style.width = `${rail.clientWidth + maxX}px`;
       rail.scrollLeft = x; railAt = rail.scrollLeft;
-      headsIn.style.transform = `translateX(${stage.offsetLeft - x}px)`;
+      headsIn.style.transform = `translateX(${stageX - x}px)`;
     }
-    rail.addEventListener('scroll', () => { if (Math.abs(rail.scrollLeft - railAt) > 1) { railAt = rail.scrollLeft; scroller.scrollLeft = railAt; } });
-    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    rail.addEventListener('scroll', () => { if (Math.abs(rail.scrollLeft - railAt) > 1) { railAt = rail.scrollLeft; glide.on = false; scroller.scrollLeft = railAt; } });
     // vlevo a vpravo o jednu generaci, nahoru a dolů o kus výšky okna
-    function step(dir, behavior = calm.matches ? 'auto' : 'smooth') {
-      const col = state.view.cardW + state.view.gapX, at = scroller.scrollLeft / col;
-      if (dir === 'left') scroller.scrollTo({ left: (Math.ceil(at - 0.05) - 1) * col, behavior });
-      if (dir === 'right') scroller.scrollTo({ left: (Math.floor(at + 0.05) + 1) * col, behavior });
-      if (dir === 'up' || dir === 'down') scroller.scrollBy({ top: (dir === 'up' ? -1 : 1) * scroller.clientHeight * 0.6, behavior });
+    function step(dir) {
+      const col = state.view.cardW + state.view.gapX, { x, y } = target(), at = x / col, part = scroller.clientHeight * 0.6;
+      if (dir === 'left') glideTo((Math.ceil(at - 0.05) - 1) * col, y);
+      if (dir === 'right') glideTo((Math.floor(at + 0.05) + 1) * col, y);
+      if (dir === 'up') glideTo(x, y - part);
+      if (dir === 'down') glideTo(x, y + part);
     }
     for (const [dir, hold] of Object.entries(arrows)) {         // klepnutí = jeden krok, podržení = posouvá dál
       const b = hold.firstChild;
@@ -390,8 +441,8 @@
     scroller.addEventListener('keydown', (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const { tall } = state.view, dir = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: tall && 'up', ArrowDown: tall && 'down' }[e.key];
-      if (dir && !arrows[dir].hidden) { e.preventDefault(); step(dir, e.repeat ? 'auto' : undefined); }
-      if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); scroller.scrollTo({ left: e.key === 'Home' ? 0 : scroller.scrollWidth, behavior: calm.matches ? 'auto' : 'smooth' }); }
+      if (dir && !arrows[dir].hidden) { e.preventDefault(); step(dir); }
+      if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); glideTo(e.key === 'Home' ? 0 : state.view.maxX, target().y); }
     });
 
     /* ---------- celá obrazovka: strom přes celé okno (funguje i na iPhonu) ---------- */
@@ -414,18 +465,22 @@
     box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.full && !e.defaultPrevented) setFull(false); });
 
     /* Spojnice: z karty vpravo ven, svisle k otci (nahoru) a matce (dolů) */
-    function drawLinks(pos, cardW, gapX, width, height, animate, from = -Infinity, to = Infinity) {
-      links.setAttribute('width', width); links.setAttribute('height', height); links.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    function drawLinks(pos, cardW, gapX, width, height, animate, from = 0, to = height) {
+      if (links.w !== width || links.h !== height) { links.w = width; links.h = height; links.setAttribute('width', width); links.setAttribute('height', height); }
+      links.setAttribute('viewBox', `0 ${from} ${width} ${height}`);
       const d = { m: '', f: '' };                                // k otci modrá, k matce růžová
       for (const [n, p] of pos) {
         if (p.g === 0) continue;
         const child = pos.get(n >> 1);
         const x1 = child.x + cardW, y1 = child.y + child.h / 2, x2 = p.x, y2 = p.y + p.h / 2;
-        if (Math.max(y1, y2) < from || Math.min(y1, y2) > to) continue; // mimo viditelnou část
+        if (Math.max(y1, y2) < from - 20 || Math.min(y1, y2) > to + 20) continue; // mimo viditelnou část
         const mx = x1 + gapX / 2, dir = Math.sign(y2 - y1), r = Math.min(8, Math.abs(y2 - y1) / 2);
         d[n % 2 ? 'f' : 'm'] += `M${x1} ${y1}H${mx - r}Q${mx} ${y1} ${mx} ${y1 + dir * r}V${y2 - dir * r}Q${mx} ${y2} ${mx + r} ${y2}H${x2}`;
       }
-      links.replaceChildren(...['m', 'f'].map((s) => svgEl('path', { d: d[s], class: `pg-link--${s}${animate ? ' is-drawn' : ''}` })));
+      // pod čárou širší průsvitná záře (levnější než filtr, který by se počítal při každém snímku)
+      if (!links.firstChild) links.append(...['m', 'f'].flatMap((x) => [svgEl('path', { class: `pg-glow pg-link--${x}` }), svgEl('path', { class: `pg-link--${x}` })]));
+      ['m', 'm', 'f', 'f'].forEach((x, i) => links.children[i].setAttribute('d', d[x]));
+      if (animate) { links.classList.remove('is-drawn'); void links.getBoundingClientRect(); links.classList.add('is-drawn'); }
     }
 
     /* Drobečková navigace, rozsah generací a stav tlačítek */
@@ -461,7 +516,7 @@
         state.root = n;
         if (push) try { history.pushState(null, '', n === 1 ? location.pathname + location.search : `#predek-${n}`); } catch { /* náhled v omezeném okně */ }
         render({ deeper: genOf(n) >= genOf(old) });
-        scroller.scrollTo({ left: 0, behavior: 'smooth' });
+        glideTo(0, scroller.scrollTop);
       }
       const target = cards.get(mark || n);
       if (target && (n !== old || mark)) {
@@ -472,12 +527,12 @@
     // dorovná stránku, jen když cílová karta není vidět
     function reveal(card) {
       const p = state.view.pos.get(+card.dataset.n);
-      if (state.view.tall) { scroller.scrollTop = p.mid + p.h / 2 + padTop() - scroller.clientHeight / 2; follow(); }
+      if (state.view.tall) { glide.on = false; scroller.scrollTop = p.mid + p.h / 2 - scroller.clientHeight / 2; follow(); }
       const y = p.y + stage.getBoundingClientRect().top;
       const h = window.innerHeight;
       if (y < 100 || y + 90 > h) window.scrollBy({ top: y - h / 2, behavior: 'smooth' });
       const x = parseFloat(card.style.transform.slice(10));
-      if (x + card.offsetWidth > scroller.scrollLeft + scroller.clientWidth) scroller.scrollTo({ left: x - 40, behavior: 'smooth' });
+      if (x + card.offsetWidth > scroller.scrollLeft + scroller.clientWidth) glideTo(x - 40, scroller.scrollTop);
     }
     function flash(card) { card.classList.remove('is-found'); void card.offsetWidth; card.classList.add('is-found'); setTimeout(() => card.classList.remove('is-found'), 4200); }
     const fromHash = () => { const m = location.hash.match(/^#predek-(\d+)$/); return m && known(+m[1]) ? +m[1] : 1; };
@@ -511,7 +566,8 @@
     scroller.addEventListener('pointerdown', (e) => {
       dragged = false;
       if (e.pointerType !== 'mouse' || e.button || e.offsetX > scroller.clientWidth && e.target === scroller) return;
-      drag = { x: e.clientX, y: e.clientY, left: scroller.scrollLeft, top: scroller.scrollTop };
+      glide.on = false;
+      drag = { x: e.clientX, y: e.clientY, left: scroller.scrollLeft, top: scroller.scrollTop, trail: [] };
     });
     window.addEventListener('pointermove', (e) => {
       if (!drag) return;
@@ -519,9 +575,17 @@
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (!dragged && Math.hypot(dx, dy) < 6) return;
       dragged = true; scroller.classList.add('is-dragged');
+      drag.trail = [...drag.trail.filter((p) => e.timeStamp - p.t < 90), { t: e.timeStamp, x: e.clientX, y: e.clientY }];
       scroller.scrollLeft = drag.left - dx; scroller.scrollTop = drag.top - dy;
     });
-    window.addEventListener('pointerup', () => { drag = null; scroller.classList.remove('is-dragged'); });
+    window.addEventListener('pointerup', (e) => {
+      const from = drag && dragged && drag.trail[0];
+      if (from && e.timeStamp - drag.trail.at(-1).t < 60) {     // po puštění strom ještě kousek dopluje
+        const s = 260 / Math.max(16, e.timeStamp - from.t);
+        glideTo(scroller.scrollLeft - (e.clientX - from.x) * s, scroller.scrollTop - (e.clientY - from.y) * s);
+      }
+      drag = null; scroller.classList.remove('is-dragged');
+    });
     scroller.addEventListener('click', (e) => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true); // konec tažení není kliknutí na kočku
     scroller.addEventListener('dragstart', (e) => e.preventDefault());
 

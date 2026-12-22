@@ -312,9 +312,15 @@
   }
 
   /* ---------- Graf vah: najetí (nebo dotyk) ukáže váhu všech koťátek ve stejný den ---------- */
+  // štítek s hodnotou u bodu na čáře
+  const makeTip = (group) => {
+    const mk = (tag, attrs, parent) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.append(e); return e; };
+    const at = mk('svg', { class: 'ch-tip', width: 1, height: 1 }, group);
+    return { at, rect: mk('rect', { height: 26, rx: 13, y: -13 }, at), text: mk('text', { y: 5 }, at) };
+  };
   $$('figure.chart[data-chart]').forEach((fig) => {
     let D; try { D = JSON.parse(fig.dataset.chart); } catch { return; }
-    const lanes = $$('.wlane', fig).map((el, i) => ({ plot: $('.wlane-plot', el), now: $('.ch-now', el), cur: $('.ch-cursor', el), dot: $('.ch-now .ch-dot', el), text: $('.wlane-now', el), pts: D.s[i] }));
+    const lanes = $$('.wlane', fig).map((el, i) => ({ plot: $('.wlane-plot', el), now: $('.ch-now', el), cur: $('.ch-cursor', el), dot: $('.ch-now .ch-dot', el), text: $('.wlane-now', el), pts: D.s[i], tip: makeTip($('.ch-now', el)) }));
     const box = $('.wlanes', fig);
     const hide = () => {
       fig.classList.remove('is-reading');
@@ -329,9 +335,18 @@
         const [bd, bw] = l.pts.reduce((a, b) => (Math.abs(b[0] - d) < Math.abs(a[0] - d) ? b : a));
         const x = `${(bd / D.maxD) * 100}%`;
         l.cur.setAttribute('x1', x); l.cur.setAttribute('x2', x);
-        l.dot.setAttribute('cx', x); l.dot.setAttribute('cy', D.base - (bw / D.maxW) * (D.base - D.top));
+        const y = D.base - (bw / D.maxW) * (D.base - D.top);
+        l.dot.setAttribute('cx', x); l.dot.setAttribute('cy', y);
         l.now.setAttribute('visibility', 'visible');
-        l.text.textContent = fig.dataset.now.replace('{w}', fmtNum(bw)).replace('{d}', bd);
+        const label = fig.dataset.now.replace('{w}', fmtNum(bw)).replace('{d}', bd);
+        l.text.textContent = label;
+        // čára stoupá, volné místo je vlevo nad bodem; u začátku osy se štítek přesune doprava
+        l.tip.text.textContent = label;
+        const w = l.tip.text.getComputedTextLength() + 22, px = (bd / D.maxD) * r.width;
+        const left = px > w + 14 ? -w - 12 : Math.min(12, r.width - px - w);
+        l.tip.at.setAttribute('x', x); l.tip.at.setAttribute('y', y - (px > w + 14 ? 18 : 24));
+        l.tip.rect.setAttribute('x', left); l.tip.rect.setAttribute('width', w);
+        l.tip.text.setAttribute('x', left + 11);
       });
     };
     box.addEventListener('pointerdown', show);

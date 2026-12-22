@@ -16,6 +16,16 @@ export const gallery = [
   'adele-ruska-modra',
 ];
 
+// Fotky v sekci Facebook: koťátka zblízka, jiná než u Instagramu a v galerii
+export const facebookPhotos = [
+  'domov-cathleen-2',
+  'domov-alexander-1',
+  'domov-cliff-3',
+  'domov-cathleen-3',
+  'domov-alexander-4',
+  'domov-cliff-2',
+];
+
 // Záloha pro sekci Instagram, když build-time fetch neproběhne (bez tokenu / API nedostupné)
 export const instagramFallback = [
   'kotatka-na-skrabadle',

@@ -264,6 +264,7 @@ export default {
     lead: 'Novinky ze stanice a fotky Vanessy a Adele najdete i na stránce Russian Blue Cattery Vamiron, CZ.',
     stats: [{ value: '3 100+', label: 'sledujících' }],
     cta: 'Sledovat na Facebooku',
+    photoAlt: 'Mladá ruská modrá kočka ze stanice VAMIRON, CZ',
   },
 
   consent: {
@@ -440,8 +441,8 @@ export default {
     text: 'Chovatelská stanice ruských modrých koček registrovaná u FIFe, člen SO chovatelů koček Praha 4. Od roku 2016 jsme odchovali 8 vrhů a každé kotě natáčeli týden po týdnu. Dnes pomáháme zájemcům najít kotě u chovatelů, kterým věříme.',
     cta: 'Náš příběh',
     profile: 'Celý profil',
-    vanessa: { name: 'Vanessa', meta: 'nar. 24. 9. 2015 · zakladatelka stanice' },
-    adele: { name: 'Adele', meta: 'nar. 10. 2. 2017 · matka vrhů C, E, F, G a H' },
+    vanessa: { name: 'Vanessa', meta: 'nar. 24. 9. 2015 · zakladatelka stanice', litters: 'Matka vrhů A, B a D' },
+    adele: { name: 'Adele', meta: 'nar. 10. 2. 2017 · z prvního vrhu Vanessy', litters: 'Matka vrhů C, E, F, G a H' },
   },
 
   guideTeaser: {
@@ -571,7 +572,7 @@ export default {
         img: 'vanessa-ruska-modra',
         article: 'vanessa-ruska-modra-kocka',
         name: 'Vanessa ❤️',
-        facts: ['Narozena 24. 9. 2015', 'Zakladatelka stanice', 'FIFe rodokmen, 10+ generací', 'Váha 2,9 kg'],
+        facts: ['Narozena 24. 9. 2015', 'Zakladatelka stanice', 'Matka vrhů A, B, D', 'FIFe rodokmen, 10+ generací', 'Váha 2,9 kg'],
         text: 'Mazlivá a hravá, zbožňuje aportování myšky. Ráda pozoruje ulici z parapetu a večer spinká na peřině. Vzorná a starostlivá maminka vrhů A, B a D.',
       },
       {
