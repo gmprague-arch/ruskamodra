@@ -723,6 +723,10 @@ p { text-wrap: pretty; }
 .ch-val { fill: #dfe8f3; font-size: 13px; font-weight: 600; font-family: inherit; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: #111826; stroke-width: 4px; stroke-linejoin: round; }
 .ch-marks { transition: opacity .2s; }
 .chart.is-reading .ch-marks { opacity: .3; }
+.wlane--one { grid-template-columns: minmax(0, 1fr); padding-inline: .2rem; }
+.wlane--one .wlane-name { grid-template-columns: minmax(0, 1fr) auto; }
+.wlane--one .wlane-name strong { font-size: 1.1rem; }
+.chart--one .waxis { padding-inline: .2rem; }
 .waxis { padding: .2rem .4rem 0 calc(170px + 1.2rem); }
 .waxis svg { display: block; overflow: visible; }
 .waxis p { margin: .1rem 0 0; font-size: .85rem; color: var(--muted); text-align: right; }
@@ -731,6 +735,8 @@ p { text-wrap: pretty; }
   .wlane-name { grid-template-columns: auto auto minmax(0, 1fr); }
   .wlane-now { grid-column: 3; text-align: right; }
   .waxis { padding-inline: .2rem; }
+  .wlane--one .wlane-now { grid-column: 2; }
+  .ch-minor { display: none; }
 }
 .wtable { margin-top: 1rem; }
 .wtable summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.2rem; font-weight: 600; }

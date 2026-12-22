@@ -46,7 +46,7 @@ Hledejte v souborech `TODO` – to jsou místa, kde chybí údaje.
 
 ---
 
-## Stránky koťat (fotky a rodokmen)
+## Stránky koťat (fotky, váhové přírůstky a rodokmen)
 
 Každé koťátko má stránku, např. `/vrhy-kotatek/vrh-a/adele-vamiron/`: nahoře základní údaje, pak fotky (když nějaké má) a pod nimi rodokmen. Odkaz na ni je jméno na kartě koťátka na stránce vrhu. Build vypíše běžnou tabulku `<table class="pedigree">` s 10 generacemi
 a `pedigree.js` ji v prohlížeči nahradí interaktivním stromem. Bez JavaScriptu zůstane tabulka.
