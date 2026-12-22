@@ -13,21 +13,21 @@ export default {
   // ---------- SEO pro jednotlivé stránky ----------
   pages: {
     home: {
-      title: 'Ruská modrá koťátka – prodej od ověřených chovatelských stanic | VAMIRON, CZ',
+      title: 'Ruská modrá koťátka – prodej od ověřené chovatelské stanice | VAMIRON, CZ',
       description:
-        'Hledáte ruské modré kotě s PP? Doporučujeme 2 prověřené chovatelské stanice v ČR – zdravotní testy rodičů, rodinná socializace, kompletní veterinární péče. Rady chovatele a videa.',
+        'Hledáte ruské modré kotě s PP? Doporučujeme prověřenou chovatelskou stanici TASHIDELE, CZ – zdravotní testy rodičů, rodinná socializace, kompletní veterinární péče. Rady chovatele a videa.',
       navLabel: 'Domů',
       crumb: 'Domů',
     },
     catteries: {
-      title: 'Chovatelská stanice ruská modrá – 2 ověřené a doporučené stanice | VAMIRON, CZ',
+      title: 'Chovatelská stanice ruská modrá – ověřená a doporučená stanice | VAMIRON, CZ',
       description:
-        'Prověřené chovatelské stanice ruské modré kočky s průkazem původu FIFe. Kde koupit zdravé ruské modré kotě bez rizika – TASHIDELE a Sirimal Cat.',
-      navLabel: 'Doporučené stanice',
-      crumb: 'Doporučené chovatelské stanice',
-      h1: 'Ověřené a doporučené chovatelské stanice ruské modré',
+        'Prověřená chovatelská stanice ruské modré kočky s průkazem původu FIFe. Kde koupit zdravé ruské modré kotě bez rizika – TASHIDELE, CZ.',
+      navLabel: 'Doporučená stanice',
+      crumb: 'Doporučená chovatelská stanice',
+      h1: 'Ověřená a doporučená chovatelská stanice ruské modré',
       lead:
-        'Sami už nechováme – naše kočky Vanessa a Adele si užívají zasloužený důchod. Proto jsme vybrali dvě stanice, kterým bychom bez váhání svěřili vlastní kotě.',
+        'Sami už nechováme – naše kočky Vanessa a Adele si užívají zasloužený důchod. Proto jsme vybrali stanici TASHIDELE, CZ, které bychom bez váhání svěřili vlastní kotě.',
     },
     guide: {
       title: 'Jak koupit ruské modré kotě – průvodce chovatele krok za krokem',
@@ -82,7 +82,7 @@ export default {
       title: 'Stránka nenalezena | VAMIRON, CZ',
       description: 'Tato stránka neexistuje.',
       h1: 'Tahle stránka se zatoulala',
-      lead: 'Jako kotě, které objevuje svět. Zkuste se vrátit na úvod nebo rovnou k doporučeným stanicím.',
+      lead: 'Jako kotě, které objevuje svět. Zkuste se vrátit na úvod nebo rovnou k doporučené stanici.',
       cta: 'Zpět na úvod',
     },
   },
@@ -102,7 +102,7 @@ export default {
     prev: 'Předchozí fotografie',
     next: 'Další fotografie',
     openPhoto: 'Zvětšit fotografii',
-    headerCta: 'Ověřené a doporučené stanice',
+    headerCta: 'Ověřená a doporučená stanice',
     emailLabel: 'Napsat e-mail',
     emailNoJs: 'info [zavináč] ruskamodra [tečka] cz',
     readMore: 'Číst dál',
@@ -115,7 +115,7 @@ export default {
   // ---------- hlavní CTA lišta (sticky) ----------
   ctaBar: {
     text: 'Hledáte ruské modré koťátko?',
-    button: 'Doporučené stanice',
+    button: 'Doporučená stanice',
   },
 
   // ---------- HOME ----------
@@ -123,12 +123,12 @@ export default {
     eyebrow: 'Ruská modrá koťátka s PP · Praha',
     h1: 'Ruská modrá koťátka <span class="grad">zdravá, mazlivá a s průkazem původu</span>',
     lead:
-      'Smaragdová očka, sametový stříbrný kožíšek a povaha k pomazlení. Ukážeme vám, jak koťátka rostou týden po týdnu – a doporučíme 2 ověřené stanice, kde si to svoje zarezervujete.',
+      'Smaragdová očka, sametový stříbrný kožíšek a povaha k pomazlení. Ukážeme vám, jak koťátka rostou týden po týdnu – a doporučíme ověřenou stanici, kde si to svoje zarezervujete.',
     ctaPrimary: 'Kde koupit koťátko',
     ctaSecondary: 'Koťátka týden po týdnu',
     videoTitle: 'Jak rostou ruská modrá koťátka',
     videoSub: '14 týdnů v 5 minutách',
-    quickTitle: 'Rychlý kontakt na doporučené stanice:',
+    quickTitle: 'Rychlý kontakt na doporučenou stanici:',
     imageAlt: 'Čtyři koťátka ruské modré kočky se zelenýma očima vedle sebe',
     trust: [
       { value: '22 300+', label: 'sledujících na Instagramu', brand: 'instagram' },
@@ -165,7 +165,7 @@ export default {
 
   why: {
     eyebrow: 'Proč přes nás',
-    h2: 'Každou doporučenou stanici jsme prověřili podle 4 pravidel',
+    h2: 'Doporučenou stanici jsme prověřili podle 4 pravidel',
     items: [
       { icon: 'pedigree', title: 'Průkaz původu FIFe', text: 'Kotě s PP má známé předky a rodiče s ověřeným zdravím. Bez PP kupujete nejistotu.' },
       { icon: 'health', title: 'Testy rodičů od veterináře', text: 'FIV, FeLV, Chlamydophila, Mycoplasma, Streptococcus canis – potvrzené razítkem a podpisem.' },
@@ -176,15 +176,15 @@ export default {
 
   catteries: {
     map: {
-      h: 'Kde stanice najdete',
-      aria: 'Mapa České republiky s doporučenými chovatelskými stanicemi. Kliknutím na stanici otevřete její web.',
-      caption: 'Jedna stanice je v Královéhradeckém kraji, druhá v Pardubickém. Velká města jsou jen pro orientaci.',
+      h: 'Kde stanici najdete',
+      aria: 'Mapa České republiky s doporučenou chovatelskou stanicí. Kliknutím na stanici otevřete její web.',
+      caption: 'Stanice TASHIDELE, CZ je ve Chlenech v Královéhradeckém kraji. Velká města jsou jen pro orientaci.',
       hint: 'Klikněte na kočičku na mapě a dostanete se rovnou na web stanice.',
       cities: { praha: 'Praha', brno: 'Brno', ostrava: 'Ostrava', plzen: 'Plzeň', liberec: 'Liberec', pardubice: 'Pardubice', kv: 'Karlovy Vary', cb: 'České Budějovice' },
     },
     eyebrow: 'Doporučujeme',
-    h2: 'Ověřené a doporučené chovatelské stanice',
-    lead: 'Dvě stanice, kterým bychom svěřili vlastní kotě. Napište jim přímo – odpoví vám přímo chovatelé, ne prostředník.',
+    h2: 'Ověřená a doporučená chovatelská stanice',
+    lead: 'Stanice, které bychom svěřili vlastní kotě. Napište jí přímo – odpoví vám chovatelka, ne prostředník.',
     region: 'Česká republika',
     cta: { web: 'Kontaktovat stanici', facebook: 'Napsat na Facebooku', instagram: 'Napsat na Instagramu' },
     badges: {
@@ -198,19 +198,15 @@ export default {
         tagline: 'Registrovaná chovatelská stanice ruských modrých koček',
         text: 'Kotě vám ráda ukáže osobně a provede vás vším, co k rezervaci potřebujete. I když zrovna nejsou koťátka k dispozici, můžete si rezervovat z dalšího vrhu.',
       },
-      sirimal: {
-        tagline: 'Chovatelská stanice ruských modrých koček s PP',
-        text: 'Přehledné informace o vrzích a rodičích přímo na webu stanice. Kontakt najdete na stránce Kontakt.',
-      },
     },
     note: '',
-    allLink: 'Všechny informace o stanicích',
+    allLink: 'Všechny informace o stanici',
   },
 
   // kontextová doporučovací lišta (u galerie, videí, v patičce)
   recBar: {
     title: 'Chcete takové koťátko domů?',
-    text: 'Ozvěte se přímo chovatelům z našich doporučených stanic. Rádi vám koťátka ukážou a se vším poradí.',
+    text: 'Ozvěte se přímo naší doporučené stanici. Koťátka vám ráda ukáže a se vším poradí.',
   },
 
   breedTeaser: {
@@ -300,6 +296,21 @@ export default {
     },
   },
 
+  pedigree: {
+    more: 'Rodokmen', morePhotos: 'Fotky a rodokmen',
+    title: 'Rodokmen',
+    lead: 'Deset generací předků. Kliknutím na kočku se posunete k jejím předkům.',
+    titleFn: (name, L, photos) => `${name}, CZ – ruská modrá kočka, ${photos ? 'fotky a ' : ''}rodokmen, vrh ${L} | VAMIRON, CZ`,
+    descFn: (name, sire, dam, photos) => `${name}, CZ, ruská modrá kočka: ${photos ? 'fotogalerie a ' : ''}interaktivní rodokmen na 10 generací. Otec ${sire}, matka ${dam}.`,
+    sexLabel: 'Pohlaví', sex: { m: 'Kocour', f: 'Kočka' },
+    lastWeightLabel: (weeks) => `Váha ${[12, 13, 14].includes(weeks) ? 've' : 'v'} ${weeks} týdnech`,
+    photosTitle: 'Fotky',
+    photosLead: 'Kliknutím si fotku zvětšíte a můžete si ji uložit.',
+    photosAlt: (name, n) => `${name} Vamiron, CZ – ruská modrá kočka, foto ${n}`,
+    siblings: 'Další koťátka z vrhu',
+    titles: 'Zkratky titulů: CH šampion, IC mezinárodní šampion, GIC grand mezinárodní šampion, EC evropský šampion, SC supreme šampion, GC grand šampion, NW národní vítěz, RW regionální vítěz, DM Distinguished Merit (ocenění za odchov).',
+    source: 'Zdroj: PawPeds',
+  },
   litterPage: {
     titleFn: (L, year, names) => `Vrh ${L} (${year}) – ruská modrá koťátka ${names} | VAMIRON, CZ`,
     descFn: (L, date, n, mother, father, names) =>
@@ -312,7 +323,7 @@ export default {
     kittensTitle: 'Jména koťátek',
     born: 'Narozen(a)',
     birthWeight: 'porodní váha',
-    lastWeight: (g, weeks) => `${g} g ve ${weeks} týdnech`,
+    lastWeight: (g, weeks) => `${g} g ${[12, 13, 14].includes(weeks) ? 've' : 'v'} ${weeks} týdnech`,
     parentsTitle: 'Rodiče',
     familyTitle: 'Rodiče a koťátka',
     parentsTitle: 'Rodiče',
@@ -321,22 +332,22 @@ export default {
     father: 'Otec',
     motherLink: 'Více o naší kočce',
     mainVideoTitle: 'Celý vrh v jednom videu',
+    bonusVideoTitle: (L) => `Koťátka vrhu ${L}`,
+    factVideos: 'Videa',
+    factBorn: 'Narození',
+    sexes: (m, f) => [m && `${m} ${m === 1 ? 'kluk' : m < 5 ? 'kluci' : 'kluků'}`, f && `${f} ${f === 1 ? 'holka' : f < 5 ? 'holky' : 'holek'}`].filter(Boolean).join(', '),
     weightsTitle: 'Jak koťátka přibírala',
     weightsLead: 'Koťátka jsme vážili každý den, později jednou za pár dní. Graf ukazuje váhu v gramech podle stáří koťátka.',
-    chartHint: 'Najeďte myší na čáru (nebo na jméno) a uvidíte přesnou váhu koťátka v daný den.',
-    chartTip: (name, w, d) => `${name} – ${w} g · ${d}. den`,
+    chartHint: 'Každé koťátko má vlastní řádek a všechny řádky mají stejné měřítko. Najeďte myší nebo se dotkněte grafu a uvidíte váhu všech koťátek v daný den.',
+    chartNow: (w, d) => `${w} g · ${d}. den`,
     chartLabel: (L) => `Graf přírůstků váhy koťátek vrhu ${L}`,
     axisDays: 'dny od narození',
-    axisGrams: 'g',
     tableToggle: (n) => `Celá tabulka vah (${n} měření)`,
     tableDate: 'Datum',
     videosTitle: 'Videa týden po týdnu',
     videosLead: (n) => `${n} videí od narození až po odchod do nového domova.`,
     videosCount: (n) => `${n} videí`,
     playlist: 'Celý playlist na YouTube',
-    homesTitle: 'Jak se jim daří v novém domově',
-    homesLead: 'Fotky od nových majitelů.',
-    homesAlt: (name, n) => `${name} Vamiron, CZ – ruská modrá kočka v novém domově (${n})`,
     careTitle: 'Jak jsme koťátka vychovávali',
     care: [
       'Koťátka odcházela po 13. týdnu (do zahraničí o 3–4 týdny později), 2× naočkovaná, odčervená, socializovaná, naučená na kočičí záchod i škrabadlo a hlavně vymazlená.',
@@ -348,7 +359,7 @@ export default {
     next: 'Další vrh',
     all: 'Všechny vrhy',
     open: 'Zobrazit vrh',
-    soldNote: 'Všechna koťátka z tohoto vrhu už mají svůj domov. Hledáte ruské modré kotě dnes? Doporučujeme tyto ověřené stanice:',
+    soldNote: 'Všechna koťátka z tohoto vrhu už mají svůj domov. Hledáte ruské modré kotě dnes? Doporučujeme tuto ověřenou stanici:',
   },
 
   // ---------- SPOLUPRÁCE (pro značky a firmy) ----------
@@ -381,7 +392,7 @@ export default {
     items: [
       {
         q: 'Prodáváte ruská modrá koťátka přímo vy?',
-        a: 'Ne. VAMIRON, CZ chovala v letech 2016–2022 a naše kočky Vanessa a Adele jsou už kastrované. Zájemce posíláme ke dvěma ověřeným chovatelským stanicím, které splňují stejná pravidla, podle kterých jsme chovali my.',
+        a: 'Ne. VAMIRON, CZ chovala v letech 2016–2022 a naše kočky Vanessa a Adele jsou už kastrované. Zájemce posíláme k ověřené chovatelské stanici TASHIDELE, CZ, která splňuje stejná pravidla, podle kterých jsme chovali my.',
       },
       {
         q: 'Proč kupovat ruské modré kotě s průkazem původu (PP)?',
@@ -389,7 +400,7 @@ export default {
       },
       {
         q: 'Kolik stojí ruské modré kotě?',
-        a: 'Cenu stanovuje každá chovatelská stanice sama podle vrhu, rodičů a určení kotěte (do chovu / mazlíček). Aktuální ceny vám sdělí přímo doporučené stanice. Podezřele nízká cena je spíš varovný signál než výhoda.',
+        a: 'Cenu stanovuje každá chovatelská stanice sama podle vrhu, rodičů a určení kotěte (do chovu / mazlíček). Aktuální ceny vám sdělí přímo doporučená stanice. Podezřele nízká cena je spíš varovný signál než výhoda.',
       },
       {
         q: 'V kolika týdnech si mohu kotě odvézt domů?',
@@ -425,7 +436,7 @@ export default {
     cta: 'Náš příběh',
     profile: 'Celý profil',
     vanessa: { name: 'Vanessa', meta: 'nar. 24. 9. 2015 · zakladatelka stanice' },
-    adele: { name: 'Adele', meta: 'nar. 10. 2. 2017 · matka vrhů C–H' },
+    adele: { name: 'Adele', meta: 'nar. 10. 2. 2017 · matka vrhů C, E, F, G a H' },
   },
 
   guideTeaser: {
@@ -543,10 +554,10 @@ export default {
         ],
       },
       {
-        h2: 'Proč dnes doporučujeme jiné stanice',
+        h2: 'Proč dnes doporučujeme jinou stanici',
         p: [
           'Vanessa i Adele si poctivě odsloužily svou chovatelskou kariéru a jsou kastrované. Zůstávají samozřejmě součástí naší rodiny – kočky neměníme jako sezónní dekorace.',
-          'Zájemců o kotě ale neubývá. Proto jsme vybrali dvě stanice, které chovají podle stejně přísných pravidel, a posíláme k nim každého, kdo hledá zdravé a dobře socializované kotě.',
+          'Zájemců o kotě ale neubývá. Proto jsme vybrali stanici TASHIDELE, CZ, která chová podle stejně přísných pravidel, a posíláme k ní každého, kdo hledá zdravé a dobře socializované kotě.',
         ],
       },
     ],
@@ -613,8 +624,8 @@ export default {
 
   // ---------- JSON-LD ----------
   schema: {
-    orgDescription: 'Chovatelská stanice ruských modrých koček registrovaná u FIFe (Praha, 2016–2022). Informační portál a doporučení ověřených chovatelských stanic.',
-    itemListName: 'Doporučené chovatelské stanice ruské modré kočky',
+    orgDescription: 'Chovatelská stanice ruských modrých koček registrovaná u FIFe (Praha, 2016–2022). Informační portál a doporučení ověřené chovatelské stanice.',
+    itemListName: 'Doporučená chovatelská stanice ruské modré kočky',
     breed: 'Ruská modrá kočka',
   },
 };

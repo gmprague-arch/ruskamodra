@@ -7,6 +7,7 @@
   "scripts": {
     "images": "node scripts/optimize-images.mjs",
     "tapety": "node scripts/wallpapers.mjs",
+    "fotky": "node scripts/kitten-photos.mjs",
     "instagram": "node scripts/fetch-instagram.mjs",
     "build": "node scripts/build.mjs",
     "all": "npm run images && npm run instagram && npm run build",

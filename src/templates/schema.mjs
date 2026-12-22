@@ -1,7 +1,7 @@
 // =============================================================
 //  JSON-LD (Schema.org) – generuje se jako jeden @graph na stránku
 // =============================================================
-import { site, parentKey } from '../../site.config.mjs';
+import { site, parentKeys } from '../../site.config.mjs';
 import { catteries } from '../data/catteries.mjs';
 import { videos, promo } from '../data/videos.mjs';
 import { absUrl, pagePath, stripTags } from './components.mjs';
@@ -52,8 +52,8 @@ const breadcrumbList = (lang, key, t) => ({
   '@id': `${absUrl(pagePath(lang, key))}#breadcrumb`,
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: t.pages.home.crumb, item: absUrl(pagePath(lang, 'home')) },
-    ...(parentKey(key) ? [{ '@type': 'ListItem', position: 2, name: t.pages[parentKey(key)].crumb, item: absUrl(pagePath(lang, parentKey(key))) }] : []),
-    { '@type': 'ListItem', position: parentKey(key) ? 3 : 2, name: t.pages[key].crumb, item: absUrl(pagePath(lang, key)) },
+    ...parentKeys(key).map((pk, i) => ({ '@type': 'ListItem', position: i + 2, name: t.pages[pk].crumb, item: absUrl(pagePath(lang, pk)) })),
+    { '@type': 'ListItem', position: parentKeys(key).length + 2, name: t.pages[key].crumb, item: absUrl(pagePath(lang, key)) },
   ],
 });
 

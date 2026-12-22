@@ -18,7 +18,7 @@ export const site = {
   // Výchozí jazyk = kořen webu (/). Ostatní jazyky jsou v podsložkách (/en/, /de/ …).
   defaultLang: 'cs',
 
-  // 9 jazyků stejně jako YouTube kanál.
+  // 9 jazyků stejně jako YouTube kanál a navíc maďarština.
   // enabled: true  -> jazyk se generuje, je v hreflang, sitemapě a přepínači.
   // enabled: false -> zatím se negeneruje; v přepínači se ukáže jako „připravujeme“.
   // Pro zapnutí jazyka: vytvořte src/i18n/<kód>.mjs (zkopírujte cs.mjs, přeložte)
@@ -29,6 +29,7 @@ export const site = {
     { code: 'de', hreflang: 'de', ogLocale: 'de_DE', label: 'Deutsch', short: 'DE', enabled: true },
     { code: 'sk', hreflang: 'sk', ogLocale: 'sk_SK', label: 'Slovenčina', short: 'SK', enabled: false },
     { code: 'pl', hreflang: 'pl', ogLocale: 'pl_PL', label: 'Polski', short: 'PL', enabled: false },
+    { code: 'hu', hreflang: 'hu', ogLocale: 'hu_HU', label: 'Magyar', short: 'HU', enabled: false },
     { code: 'ru', hreflang: 'ru', ogLocale: 'ru_RU', label: 'Русский', short: 'RU', enabled: false },
     { code: 'es', hreflang: 'es', ogLocale: 'es_ES', label: 'Español', short: 'ES', enabled: false },
     { code: 'pt', hreflang: 'pt', ogLocale: 'pt_PT', label: 'Português', short: 'PT', enabled: false },
@@ -66,17 +67,18 @@ export const site = {
   themeColor: '#0B0F17',
 };
 
-// Lokalizované URL slugy pro každou stránku ve všech 9 jazycích.
+// Lokalizované URL slugy pro každou stránku ve všech 10 jazycích.
 // Díky tomu přepínač jazyků vždy vede na stejnou podstránku v jiném jazyce
 // a hreflang matice je kompletní. Slugy jsou volené podle reálného hledání.
 export const routes = {
-  home: { cs: '', en: '', de: '', sk: '', pl: '', ru: '', es: '', pt: '', ja: '' },
+  home: { cs: '', en: '', de: '', sk: '', pl: '', hu: '', ru: '', es: '', pt: '', ja: '' },
   catteries: {
     cs: 'doporucene-chovatelske-stanice',
     en: 'recommended-russian-blue-catteries',
     de: 'russisch-blau-zuechter',
     sk: 'odporucane-chovatelske-stanice',
     pl: 'polecane-hodowle-kota-rosyjskiego-niebieskiego',
+    hu: 'ajanlott-orosz-kek-macska-tenyesztok',
     ru: 'pitomniki-russkoy-goluboy',
     es: 'criaderos-azul-ruso-recomendados',
     pt: 'gatis-azul-russo-recomendados',
@@ -88,6 +90,7 @@ export const routes = {
     de: 'russisch-blau-kitten-kaufen-ratgeber',
     sk: 'ako-kupit-macatko-ruskej-modrej',
     pl: 'jak-kupic-kociaka-rosyjskiego-niebieskiego',
+    hu: 'hogyan-vegyunk-orosz-kek-kiscicat',
     ru: 'kak-kupit-kotenka-russkoy-goluboy',
     es: 'como-comprar-gatito-azul-ruso',
     pt: 'como-comprar-gatinho-azul-russo',
@@ -99,6 +102,7 @@ export const routes = {
     de: 'russisch-blau-charakter',
     sk: 'povaha-ruskej-modrej-macky',
     pl: 'kot-rosyjski-niebieski-charakter',
+    hu: 'orosz-kek-macska-jelleme',
     ru: 'harakter-russkoy-goluboy-koshki',
     es: 'azul-ruso-caracter',
     pt: 'azul-russo-temperamento',
@@ -110,6 +114,7 @@ export const routes = {
     de: 'ueber-uns',
     sk: 'o-nas',
     pl: 'o-nas',
+    hu: 'rolunk',
     ru: 'o-nas',
     es: 'sobre-nosotros',
     pt: 'sobre-nos',
@@ -122,6 +127,7 @@ export const routes = {
     de: 'datenschutz',
     sk: 'ochrana-osobnych-udajov',
     pl: 'polityka-prywatnosci',
+    hu: 'adatvedelem',
     ru: 'politika-konfidencialnosti',
     es: 'politica-de-privacidad',
     pt: 'politica-de-privacidade',
@@ -129,8 +135,8 @@ export const routes = {
   },
 };
 
-// Stránky vrhů A–H: rozcestník + jedna stránka pro každý vrh (slugy ve všech 9 jazycích)
-const litterBase = { cs: ['vrhy-kotatek', 'vrh'], en: ['litters', 'litter'], de: ['wuerfe', 'wurf'], sk: ['vrhy-macatiek', 'vrh'], pl: ['mioty', 'miot'], ru: ['pomety', 'pomet'], es: ['camadas', 'camada'], pt: ['ninhadas', 'ninhada'], ja: ['litters', 'litter'] };
+// Stránky vrhů A–H: rozcestník + jedna stránka pro každý vrh (slugy ve všech 10 jazycích)
+const litterBase = { cs: ['vrhy-kotatek', 'vrh'], en: ['litters', 'litter'], de: ['wuerfe', 'wurf'], sk: ['vrhy-macatiek', 'vrh'], pl: ['mioty', 'miot'], hu: ['almok', 'alom'], ru: ['pomety', 'pomet'], es: ['camadas', 'camada'], pt: ['ninhadas', 'ninhada'], ja: ['litters', 'litter'] };
 export const litterLetters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 routes.litters = Object.fromEntries(Object.entries(litterBase).map(([l, [base]]) => [l, base]));
 for (const L of litterLetters) {
@@ -138,14 +144,21 @@ for (const L of litterLetters) {
 }
 export const litterKeys = litterLetters.map((L) => `litter-${L}`);
 
+// Stránky koťat (fotky a rodokmen): podstránka vrhu, např. /vrhy-kotatek/vrh-a/adele-vamiron/
+import { pedigrees } from './src/data/pedigrees.mjs';
+for (const p of pedigrees) routes[p.key] = Object.fromEntries(Object.entries(routes[`litter-${p.letter}`]).map(([l, path]) => [l, `${path}/${p.slug}-vamiron`]));
+export const pedigreeKeys = pedigrees.map((p) => p.key);
+
 // Články (blog) převzaté ze starého webu: rozcestník + jedna stránka na článek
 import { articles } from './src/data/articles.mjs';
-const blogBase = { cs: 'clanky', en: 'articles', de: 'artikel', sk: 'clanky', pl: 'artykuly', ru: 'stati', es: 'articulos', pt: 'artigos', ja: 'articles' };
+const blogBase = { cs: 'clanky', en: 'articles', de: 'artikel', sk: 'clanky', pl: 'artykuly', hu: 'cikkek', ru: 'stati', es: 'articulos', pt: 'artigos', ja: 'articles' };
 routes.blog = { ...blogBase };
 for (const a of articles) routes[`article-${a.slug}`] = Object.fromEntries(Object.entries(blogBase).map(([l, base]) => [l, `${base}/${a.slug}`]));
 export const articleKeys = articles.map((a) => `article-${a.slug}`);
 // nadřazená stránka (drobečková navigace)
-export const parentKey = (key) => (key.startsWith('litter-') ? 'litters' : key.startsWith('article-') || key === 'guide' || key === 'breed' ? 'blog' : null);
+export const parentKey = (key) => (key.startsWith('pedigree-') ? `litter-${pedigrees.find((p) => p.key === key).letter}` : key.startsWith('litter-') ? 'litters' : key.startsWith('article-') || key === 'guide' || key === 'breed' ? 'blog' : null);
+// všechny nadřazené stránky od nejvyšší (bez úvodu)
+export const parentKeys = (key) => { const list = []; for (let k = parentKey(key); k; k = parentKey(k)) list.unshift(k); return list; };
 // stránky, které nejsou v horním menu (jsou mezi články)
 export const navHidden = ['home', 'catteries', 'guide', 'breed', 'privacy'];
 

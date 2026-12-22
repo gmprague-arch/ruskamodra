@@ -1,4 +1,4 @@
-# ruskamodra – nový web (CZ verze, připravený na 9 jazyků)
+# ruskamodra – nový web (CZ verze, připravený na 10 jazyků)
 
 Statický web bez databáze a backendu. Hotový web je ve složce **`dist/`** – tu stačí nahrát na hosting.
 
@@ -34,9 +34,9 @@ Na Windows stačí totéž v PowerShellu ve složce projektu.
 | Co | Soubor |
 |---|---|
 | Doména, jazyky, Instagram/YouTube/Facebook, e-mail, statistiky kanálu | `site.config.mjs` |
-| URL slugy pro všech 9 jazyků | `site.config.mjs` → `routes` |
+| URL slugy pro všech 10 jazyků | `site.config.mjs` → `routes` |
 | Všechny české texty, SEO titulky, popisky, FAQ, alt texty | `src/i18n/cs.mjs` |
-| 3 doporučené stanice (odkazy, lokalita, odznaky) | `src/data/catteries.mjs` |
+| Doporučená stanice (odkazy, lokalita, odznaky) | `src/data/catteries.mjs` |
 | Vybraná YouTube videa | `src/data/videos.mjs` |
 | Fotogalerie | `src/data/gallery.mjs` + fotky do `src/images-src/` |
 | Design (barvy, sklo, odlesky) | `src/assets/css/main.css` |
@@ -46,7 +46,36 @@ Hledejte v souborech `TODO` – to jsou místa, kde chybí údaje.
 
 ---
 
-## Přidání dalšího jazyka (EN, DE, SK, PL, RU, ES, PT, JA)
+## Stránky koťat (fotky a rodokmen)
+
+Každé koťátko má stránku, např. `/vrhy-kotatek/vrh-a/adele-vamiron/`: nahoře základní údaje, pak fotky (když nějaké má) a pod nimi rodokmen. Odkaz na ni je jméno na kartě koťátka na stránce vrhu. Build vypíše běžnou tabulku `<table class="pedigree">` s 10 generacemi
+a `pedigree.js` ji v prohlížeči nahradí interaktivním stromem. Bez JavaScriptu zůstane tabulka.
+
+- **Další vrh:** `node scripts/import-pedigree.mjs "Cindy Vamiron.htm" vrh-c` a pak doplnit vrh do `files` a `females` v `src/data/pedigrees.mjs`.
+- **Vyhledávače:** rodokmeny jsou povolené pro vyhledávače a jsou v sitemapě. Když v `src/data/pedigrees.mjs` nastavíte `pedigreesIndexed = false`, dostanou `noindex` a ze sitemapy zmizí.
+- **Vzhled a chování:** `src/assets/css/pedigree.css` a `src/assets/js/pedigree.js`. Oba soubory fungují i samostatně, stačí do hlavičky stránky s tabulkou vložit:
+
+```html
+<link rel="stylesheet" href="pedigree.css">
+<script src="pedigree.js" defer></script>
+```
+
+- **Ukázka v jednom souboru:** po buildu `node scripts/pedigree-demo.mjs <složka>`.
+
+---
+
+## Fotky koťat
+
+- **Odkud:** původní fotky zůstávají ve složce `VRHY FOTO/<vrh>/<koťátko>/` v počítači a do repozitáře se nedávají.
+- **Výřezy:** `src/data/kitten-photos.mjs`. Formáty jsou 4:5 na výšku, 3:2 na šířku a 1:1 čtverec. `cela` = celá fotka, když by se kočka do formátu nevešla celá. `circles` jsou kolečka koťat i rodičů: velká celá hlava s ušima, kolem ní úzký okraj a dole kousek těla. Vzorem je kolečko Vanessy. Klíč je jméno bez diakritiky malými písmeny s pomlčkami, u otce i s titulem a zemí (např. `ic-benjamin-cz`).
+- **Příkaz:** `npm run fotky -- "C:\cesta\VRHY FOTO"` vytvoří `public/foto/` (nejvýš Full HD, bez EXIF a GPS), náhledy a kolečka. Pak `npm run build`.
+- Koťátko bez fotek v tomto seznamu ukáže starší fotky `domov-<jméno>-1` až `5` (Cathleen, Cliff). Když nemá žádné, je na stránce jen rodokmen.
+
+## Každá úprava platí pro všechny jazyky
+
+Obsah, fotky, rodokmeny i odkazy měňte vždy zároveň v češtině, angličtině a němčině (`src/i18n/{cs,en,de}.mjs` a texty v `src/data/`). Také náhled před zveřejněním musí obsahovat všechny tři jazyky, aby v něm fungoval přepínač.
+
+## Přidání dalšího jazyka (EN, DE, SK, PL, HU, RU, ES, PT, JA)
 
 1. Zkopírujte `src/i18n/cs.mjs` jako např. `src/i18n/en.mjs`.
 2. Přeložte **a lokalizujte** texty – klíčová slova podle toho, jak lidé v dané zemi hledají

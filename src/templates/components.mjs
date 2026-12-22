@@ -1,7 +1,7 @@
 // =============================================================
 //  Sdílené komponenty a pomocné funkce pro šablony
 // =============================================================
-import { site, routes, pageOrder, litterLetters, parentKey, navHidden } from '../../site.config.mjs';
+import { site, routes, pageOrder, litterLetters, parentKey, parentKeys, navHidden } from '../../site.config.mjs';
 import { CZ_OUTLINE, MAP_W, MAP_H, MAP_CITIES, project } from '../data/cz-map.mjs';
 import { litterPages } from '../data/litter-pages.mjs';
 import { catteries } from '../data/catteries.mjs';
@@ -63,6 +63,7 @@ const P = {
   mail: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   chevron: '<path d="m6 9 6 6 6-6"/>',
+  camera: '<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7l1.500-3h5L16 7"/><circle cx="12" cy="13.500" r="3.500"/>',
   download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
   external: '<path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
@@ -77,6 +78,7 @@ const P = {
   alert: '<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/>',
   play: '<path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/>',
   pedigree: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>',
+  tree: '<rect x="2.5" y="9" width="6" height="6" rx="1.5"/><rect x="15.5" y="3" width="6" height="6" rx="1.5"/><rect x="15.5" y="15" width="6" height="6" rx="1.5"/><path d="M8.5 12H12M15.5 6H12v12h3.5"/>',
   health: '<path d="M12 21s-8-4.6-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.4-8 11-8 11Z"/><path d="M9 12h2l1-2 1.5 4 1-2H17"/>',
   social: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
   vet: '<path d="m14 4 6 6M17 7l-9.5 9.5-3 .5.5-3L14.5 4.5"/><path d="m11 8 5 5M4 20l3-3"/>',
@@ -147,7 +149,7 @@ export const czMap = (t, list) => {
     return `<a class="map-pin" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(`${c.name} – ${c.region || ''}`)}">` +
       `<circle class="map-pulse" cx="${x}" cy="${y}" r="5"/><circle class="map-dot" cx="${x}" cy="${y}" r="5"/>${cat}` +
       `<text class="map-name" x="${left ? x - 26 : x + 26}" y="${y - 21}"${end}>${esc(c.name)}</text>` +
-      `<text class="map-town" x="${left ? x - 11 : x + 11}" y="${y + 9}"${end}>${esc(c.region || '')}</text></a>`;
+      `<text class="map-town" ${c.geo.town === 'below' ? `x="${x}" y="${y + 21}" text-anchor="middle"` : `x="${left ? x - 11 : x + 11}" y="${y + 9}"${end}`}>${esc(c.region || '')}</text></a>`;
   }).join('');
   return `<figure class="cz-map glass"><svg viewBox="0 0 ${MAP_W} ${MAP_H}" role="group" aria-label="${esc(m.aria)}">` +
     `<path class="map-land" d="${CZ_OUTLINE}"/>${cities}${pins}</svg>` +
@@ -211,14 +213,13 @@ export const catteryCard = (c, t, headingTag = 'h3') => {
 // ---------- drobečky ----------
 export const breadcrumbs = (lang, key, t) => {
   if (key === 'home') return '';
-  const pk = parentKey(key);
-  const parent = pk ? `<li><a href="${pagePath(lang, pk)}">${esc(t.pages[pk].crumb)}</a></li>` : '';
+  const parent = parentKeys(key).map((pk) => `<li><a href="${pagePath(lang, pk)}">${esc(t.pages[pk].crumb)}</a></li>`).join('');
   return `<nav class="crumbs" aria-label="${esc(t.ui.breadcrumbs)}"><ol role="list"><li><a href="${pagePath(lang, 'home')}">${esc(t.pages.home.crumb)}</a></li>${parent}<li aria-current="page">${esc(t.pages[key].crumb)}</li></ol></nav>`;
 };
 
 // ---------- rozbalovací menu „Vrhy koťátek“ (jako přepínač jazyků – <details>) ----------
 const littersDrop = (lang, key, t) => {
-  const inLitters = key === 'litters' || key.startsWith('litter-');
+  const inLitters = key === 'litters' || parentKeys(key).includes('litters');
   const items = [...litterLetters].reverse().map((L) => {
     const lp = litterPages.find((x) => x.letter === L);
     const k = `litter-${L}`;

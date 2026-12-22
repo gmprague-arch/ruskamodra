@@ -10,21 +10,21 @@ export default {
 
   pages: {
     home: {
-      title: 'Russian Blue Kittens – Recommended Pedigree Catteries | VAMIRON, CZ',
+      title: 'Russian Blue Kittens – Recommended Pedigree Cattery | VAMIRON, CZ',
       description:
-        'Looking for a pedigree Russian Blue kitten? We recommend 2 verified catteries in the Czech Republic – health-tested parents, raised in a family, full veterinary care. Breeder tips and videos.',
+        'Looking for a pedigree Russian Blue kitten? We recommend the verified cattery TASHIDELE, CZ in the Czech Republic – health-tested parents, raised in a family, full veterinary care. Breeder tips and videos.',
       navLabel: 'Home',
       crumb: 'Home',
     },
     catteries: {
-      title: 'Russian Blue Catteries – 2 Verified and Recommended Breeders | VAMIRON, CZ',
+      title: 'Russian Blue Cattery – Verified and Recommended Breeder | VAMIRON, CZ',
       description:
-        'Verified Russian Blue catteries with FIFe pedigree. Where to buy a healthy Russian Blue kitten safely – TASHIDELE and Sirimal Cat.',
-      navLabel: 'Recommended catteries',
-      crumb: 'Recommended catteries',
-      h1: 'Verified and recommended Russian Blue catteries',
+        'A verified Russian Blue cattery with FIFe pedigree. Where to buy a healthy Russian Blue kitten safely – TASHIDELE, CZ.',
+      navLabel: 'Recommended cattery',
+      crumb: 'Recommended cattery',
+      h1: 'A verified and recommended Russian Blue cattery',
       lead:
-        'We no longer breed ourselves – our cats Vanessa and Adele are enjoying a well-earned retirement. So we chose two catteries we would trust with a kitten of our own without hesitation.',
+        'We no longer breed ourselves – our cats Vanessa and Adele are enjoying a well-earned retirement. So we chose TASHIDELE, CZ, a cattery we would trust with a kitten of our own without hesitation.',
     },
     guide: {
       title: 'How to Buy a Russian Blue Kitten – a Breeder’s Step-by-Step Guide',
@@ -79,7 +79,7 @@ export default {
       title: 'Page not found | VAMIRON, CZ',
       description: 'This page does not exist.',
       h1: 'This page has wandered off',
-      lead: 'Like a kitten exploring the world. Try going back to the home page or straight to the recommended catteries.',
+      lead: 'Like a kitten exploring the world. Try going back to the home page or straight to the recommended cattery.',
       cta: 'Back to home',
     },
   },
@@ -98,7 +98,7 @@ export default {
     prev: 'Previous photo',
     next: 'Next photo',
     openPhoto: 'Enlarge photo',
-    headerCta: 'Verified recommended catteries',
+    headerCta: 'Verified recommended cattery',
     emailLabel: 'Send an e-mail',
     emailNoJs: 'info [at] ruskamodra [dot] cz',
     readMore: 'Read more',
@@ -110,19 +110,19 @@ export default {
 
   ctaBar: {
     text: 'Looking for a Russian Blue kitten?',
-    button: 'Recommended catteries',
+    button: 'Recommended cattery',
   },
 
   hero: {
     eyebrow: 'Pedigree Russian Blue kittens · Prague',
     h1: 'Russian Blue kittens <span class="grad">healthy, cuddly and with a pedigree</span>',
     lead:
-      'Emerald eyes, a velvety silver coat and a cuddly personality. We show you how kittens grow week by week – and recommend 2 verified catteries where you can reserve yours.',
+      'Emerald eyes, a velvety silver coat and a cuddly personality. We show you how kittens grow week by week – and recommend a verified cattery where you can reserve yours.',
     ctaPrimary: 'Where to buy a kitten',
     ctaSecondary: 'Kittens week by week',
     videoTitle: 'How Russian Blue kittens grow',
     videoSub: '14 weeks in 5 minutes',
-    quickTitle: 'Contact the recommended catteries:',
+    quickTitle: 'Contact the recommended cattery:',
     imageAlt: 'Four Russian Blue kittens with green eyes side by side',
     trust: [
       { value: '22,300+', label: 'followers on Instagram', brand: 'instagram' },
@@ -157,7 +157,7 @@ export default {
 
   why: {
     eyebrow: 'Why through us',
-    h2: 'We checked every recommended cattery against 4 rules',
+    h2: 'We checked the recommended cattery against 4 rules',
     items: [
       { icon: 'pedigree', title: 'FIFe pedigree', text: 'A pedigree kitten has known ancestors and parents with verified health. Without a pedigree you are buying uncertainty.' },
       { icon: 'health', title: 'Parents tested by a vet', text: 'FIV, FeLV, Chlamydophila, Mycoplasma, Streptococcus canis – confirmed with a vet’s stamp and signature.' },
@@ -169,14 +169,14 @@ export default {
   catteries: {
     map: {
       h: 'Where to find them',
-      aria: 'Map of the Czech Republic with the recommended catteries. Click a cattery to open its website.',
-      caption: 'One cattery is in the Hradec Králové Region, the other in the Pardubice Region. The big cities are shown for orientation only.',
-      hint: 'Click a cat on the map to go straight to the cattery’s website.',
+      aria: 'Map of the Czech Republic with the recommended cattery. Click the cattery to open its website.',
+      caption: 'TASHIDELE, CZ is in Chleny in the Hradec Králové Region. The big cities are shown for orientation only.',
+      hint: 'Click the cat on the map to go straight to the cattery’s website.',
       cities: { praha: 'Prague', brno: 'Brno', ostrava: 'Ostrava', plzen: 'Pilsen', liberec: 'Liberec', pardubice: 'Pardubice', kv: 'Karlovy Vary', cb: 'České Budějovice' },
     },
     eyebrow: 'We recommend',
-    h2: 'Verified and recommended catteries',
-    lead: 'Two catteries we would trust with a kitten of our own. Write to them directly – the breeders themselves will answer, not a middleman.',
+    h2: 'A verified and recommended cattery',
+    lead: 'A cattery we would trust with a kitten of our own. Write to it directly – the breeder will answer, not a middleman.',
     region: 'Czech Republic',
     cta: { web: 'Contact the cattery', facebook: 'Message on Facebook', instagram: 'Message on Instagram' },
     badges: {
@@ -190,18 +190,14 @@ export default {
         tagline: 'Registered Russian Blue cattery',
         text: 'The breeder will happily show you the kittens in person and guide you through everything you need for a reservation. Even when no kittens are available, you can reserve one from the next litter.',
       },
-      sirimal: {
-        tagline: 'Pedigree Russian Blue cattery',
-        text: 'Clear information about litters and parents directly on the cattery’s website. You will find the contact details on its Contact page.',
-      },
     },
     note: '',
-    allLink: 'All about the catteries',
+    allLink: 'All about the cattery',
   },
 
   recBar: {
     title: 'Would you like a kitten like this?',
-    text: 'Contact the breeders of our recommended catteries directly. They will gladly show you the kittens and help with everything.',
+    text: 'Contact our recommended cattery directly. The breeder will gladly show you the kittens and help with everything.',
   },
 
   breedTeaser: {
@@ -290,6 +286,21 @@ export default {
     },
   },
 
+  pedigree: {
+    more: 'Pedigree', morePhotos: 'Photos and pedigree',
+    title: 'Pedigree',
+    lead: 'Ten generations of ancestors. Click any cat to move on to its ancestors.',
+    titleFn: (name, L, photos) => `${name}, CZ – Russian Blue cat, ${photos ? 'photos and ' : ''}pedigree, litter ${L} | VAMIRON, CZ`,
+    descFn: (name, sire, dam, photos) => `${name}, CZ, a Russian Blue cat: ${photos ? 'photo gallery and ' : ''}interactive 10-generation pedigree. Sire ${sire}, dam ${dam}.`,
+    sexLabel: 'Sex', sex: { m: 'Male', f: 'Female' },
+    lastWeightLabel: (weeks) => `Weight at ${weeks} weeks`,
+    photosTitle: 'Photos',
+    photosLead: 'Click a photo to enlarge it and save it.',
+    photosAlt: (name, n) => `${name} Vamiron, CZ – Russian Blue cat, photo ${n}`,
+    siblings: 'More kittens from this litter',
+    titles: 'Title abbreviations: CH Champion, IC International Champion, GIC Grand International Champion, EC European Champion, SC Supreme Champion, GC Grand Champion, NW National Winner, RW Regional Winner, DM Distinguished Merit.',
+    source: 'Source: PawPeds',
+  },
   litterPage: {
     titleFn: (L, year, names) => `Litter ${L} (${year}) – Russian Blue kittens ${names} | VAMIRON, CZ`,
     descFn: (L, date, n, mother, father, names) =>
@@ -309,22 +320,22 @@ export default {
     father: 'Father',
     motherLink: 'More about our cat',
     mainVideoTitle: 'The whole litter in one video',
+    bonusVideoTitle: (L) => `Kittens of litter ${L}`,
+    factVideos: 'Videos',
+    factBorn: 'Born',
+    sexes: (m, f) => [m && `${m} ${m === 1 ? 'boy' : 'boys'}`, f && `${f} ${f === 1 ? 'girl' : 'girls'}`].filter(Boolean).join(', '),
     weightsTitle: 'How the kittens gained weight',
     weightsLead: 'We weighed the kittens every day, later every few days. The chart shows the weight in grams by the kitten’s age.',
-    chartHint: 'Hover over a line (or a name) to see the kitten’s exact weight on that day.',
-    chartTip: (name, w, d) => `${name} – ${w} g · day ${d}`,
+    chartHint: 'Each kitten has its own row, all drawn to the same scale. Hover over or tap the chart to see every kitten’s weight on that day.',
+    chartNow: (w, d) => `${w} g · day ${d}`,
     chartLabel: (L) => `Weight gain chart of litter ${L}`,
     axisDays: 'days since birth',
-    axisGrams: 'g',
     tableToggle: (n) => `Full weight table (${n} measurements)`,
     tableDate: 'Date',
     videosTitle: 'Week-by-week videos',
     videosLead: (n) => `${n} videos from birth until the kittens left for their new homes.`,
     videosCount: (n) => `${n} videos`,
     playlist: 'Full playlist on YouTube',
-    homesTitle: 'How they are doing in their new homes',
-    homesLead: 'Photos from the new owners.',
-    homesAlt: (name, n) => `${name} Vamiron, CZ – Russian Blue cat in the new home (${n})`,
     careTitle: 'How we raised the kittens',
     care: [
       'The kittens left after their 13th week (3–4 weeks later when going abroad) – vaccinated twice, dewormed, socialised, litter- and scratching-post-trained and, above all, thoroughly cuddled.',
@@ -336,7 +347,7 @@ export default {
     next: 'Next litter',
     all: 'All litters',
     open: 'View litter',
-    soldNote: 'All kittens from this litter already have their homes. Looking for a Russian Blue kitten today? We recommend these verified catteries:',
+    soldNote: 'All kittens from this litter already have their homes. Looking for a Russian Blue kitten today? We recommend this verified cattery:',
   },
 
   coop: {
@@ -368,7 +379,7 @@ export default {
     items: [
       {
         q: 'Do you sell Russian Blue kittens yourselves?',
-        a: 'No. VAMIRON, CZ bred cats from 2016 to 2022 and our cats Vanessa and Adele are now neutered. We refer anyone interested to two verified catteries that follow the same rules we bred by.',
+        a: 'No. VAMIRON, CZ bred cats from 2016 to 2022 and our cats Vanessa and Adele are now neutered. We refer anyone interested to the verified cattery TASHIDELE, CZ, which follows the same rules we bred by.',
       },
       {
         q: 'Why buy a Russian Blue kitten with a pedigree?',
@@ -376,7 +387,7 @@ export default {
       },
       {
         q: 'How much does a Russian Blue kitten cost?',
-        a: 'Each cattery sets its own price depending on the litter, the parents and the kitten’s purpose (breeding or pet). The recommended catteries will tell you their current prices. A suspiciously low price is a warning sign rather than an advantage.',
+        a: 'Each cattery sets its own price depending on the litter, the parents and the kitten’s purpose (breeding or pet). The recommended cattery will tell you its current prices. A suspiciously low price is a warning sign rather than an advantage.',
       },
       {
         q: 'At what age can I take the kitten home?',
@@ -412,7 +423,7 @@ export default {
     cta: 'Our story',
     profile: 'Full profile',
     vanessa: { name: 'Vanessa', meta: 'born 24 Sep 2015 · founder of the cattery' },
-    adele: { name: 'Adele', meta: 'born 10 Feb 2017 · mother of litters C–H' },
+    adele: { name: 'Adele', meta: 'born 10 Feb 2017 · mother of litters C, E, F, G and H' },
   },
 
   guideTeaser: {
@@ -527,10 +538,10 @@ export default {
         ],
       },
       {
-        h2: 'Why we recommend other catteries today',
+        h2: 'Why we recommend another cattery today',
         p: [
           'Vanessa and Adele have honestly completed their breeding careers and are neutered. Of course they remain part of our family – we do not swap cats like seasonal decorations.',
-          'But people keep asking for kittens. So we chose two catteries that breed by equally strict rules, and we send everyone looking for a healthy, well-socialised kitten to them.',
+          'But people keep asking for kittens. So we chose TASHIDELE, CZ, a cattery that breeds by equally strict rules, and we send everyone looking for a healthy, well-socialised kitten there.',
         ],
       },
     ],
@@ -594,8 +605,8 @@ export default {
   },
 
   schema: {
-    orgDescription: 'A FIFe-registered Russian Blue cattery (Prague, 2016–2022). Information portal and recommendations of verified catteries.',
-    itemListName: 'Recommended Russian Blue catteries',
+    orgDescription: 'A FIFe-registered Russian Blue cattery (Prague, 2016–2022). Information portal and recommendation of a verified cattery.',
+    itemListName: 'Recommended Russian Blue cattery',
     breed: 'Russian Blue',
   },
 };

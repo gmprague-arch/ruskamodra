@@ -11,12 +11,13 @@ import { readFile, writeFile, mkdir, rm, cp, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
-import { site, routes, pageOrder, litterKeys, articleKeys } from '../site.config.mjs';
+import { site, routes, pageOrder, litterKeys, articleKeys, pedigreeKeys } from '../site.config.mjs';
 import { articles, localArticle } from '../src/data/articles.mjs';
 import { litterPages } from '../src/data/litter-pages.mjs';
+import { pedigrees, pedigreesIndexed } from '../src/data/pedigrees.mjs';
 import { privacy } from '../src/i18n/privacy.mjs';
 import { esc, enabledLangs, pagePath, absUrl, header, footer } from '../src/templates/components.mjs';
-import { pages } from '../src/templates/pages.mjs';
+import { pages, photosOfKitten } from '../src/templates/pages.mjs';
 import { redirects } from '../src/data/redirects.mjs';
 import { schemaFor } from '../src/templates/schema.mjs';
 
@@ -58,13 +59,21 @@ for (const l of enabledLangs) {
   }
 }
 for (const l of enabledLangs) {
+  const t = i18n[l.code], P = t.pedigree;
+  for (const p of pedigrees) {
+    const name = `${p.fullName}, CZ`, photos = photosOfKitten(p.letter, p.name).length > 0;
+    const [sire, dam] = [0, 1].map((i) => { const [name, titles] = p.data.cats[p.data.tree[i]]; return [...titles, name].join(' '); });
+    t.pages[p.key] = { title: P.titleFn(p.fullName, p.letter, photos), description: P.descFn(p.fullName, sire, dam, photos), navLabel: name, crumb: name, h1: name, lead: P.lead };
+  }
+}
+for (const l of enabledLangs) {
   const t = i18n[l.code];
   for (const a0 of articles) {
     const a = localArticle(a0, l.code);
     t.pages[`article-${a.slug}`] = { title: `${a.title} | VAMIRON, CZ`, description: a.description, navLabel: a.title, crumb: a.title, h1: a.title, lead: a.perex };
   }
 }
-const allPages = [...pageOrder, ...litterKeys.map((key) => ({ key, priority: '0.6', changefreq: 'yearly' })), ...articleKeys.map((key) => ({ key, priority: '0.5', changefreq: 'yearly' }))];
+const allPages = [...pageOrder, ...litterKeys.map((key) => ({ key, priority: '0.6', changefreq: 'yearly' })), ...pedigreeKeys.map((key) => ({ key, priority: '0.4', changefreq: 'yearly', noindex: !pedigreesIndexed })), ...articleKeys.map((key) => ({ key, priority: '0.5', changefreq: 'yearly' }))];
 
 // ---------- assety s hashem ----------
 const hash = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 10);
@@ -77,6 +86,13 @@ const jsFile = `/assets/main.${hash(js)}.js`;
 await mkdir(join(DIST, 'assets'), { recursive: true });
 await writeFile(join(DIST, cssFile), css);
 await writeFile(join(DIST, jsFile), js);
+// rodokmen má vlastní CSS a JS, načítá se jen na stránkách rodokmenů
+const pedCss = minifyCss(await readFile('src/assets/css/pedigree.css', 'utf8'));
+const pedJs = await readFile('src/assets/js/pedigree.js', 'utf8');
+const pedCssFile = `/assets/pedigree.${hash(pedCss)}.css`;
+const pedJsFile = `/assets/pedigree.${hash(pedJs)}.js`;
+await writeFile(join(DIST, pedCssFile), pedCss);
+await writeFile(join(DIST, pedJsFile), pedJs);
 
 // ---------- Instagram data (z build-time fetch skriptu) ----------
 let instagram = { posts: [] };
@@ -125,6 +141,7 @@ ${ogLocaleAlt}
 <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${cssFile}">
 <script src="${jsFile}" defer></script>
+${key.startsWith('pedigree-') ? `<link rel="stylesheet" href="${pedCssFile}">\n<script src="${pedJsFile}" defer></script>` : ''}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -157,11 +174,11 @@ ${footer(lang, t)}
 let count = 0;
 for (const l of enabledLangs) {
   const t = i18n[l.code];
-  for (const { key } of allPages) {
+  for (const { key, noindex } of allPages) {
     const path = pagePath(l.code, key);
     const out = join(DIST, path, 'index.html');
     await mkdir(dirname(out), { recursive: true });
-    await writeFile(out, render(l.code, key, t, { instagram }));
+    await writeFile(out, render(l.code, key, t, { instagram }, { noindex }));
     count++;
   }
 }
@@ -172,7 +189,7 @@ await writeFile(join(DIST, '404.html'), render(site.defaultLang, 'notFound', i18
 const today = new Date().toISOString().slice(0, 10);
 const urls = [];
 for (const l of enabledLangs) {
-  for (const p of allPages) {
+  for (const p of allPages.filter((x) => !x.noindex)) {
     const links = enabledLangs
       .map((x) => `    <xhtml:link rel="alternate" hreflang="${x.hreflang}" href="${absUrl(pagePath(x.code, p.key))}"/>`)
       .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${absUrl(pagePath(site.defaultLang, p.key))}"/>`)
@@ -319,7 +336,7 @@ for (const f of await walkFiles(PREVIEW)) {
     const depth = f.split(/[\\/]/).length - 2;
     const prefix = depth > 0 ? '../'.repeat(depth) : './';
     let h = await readFile(f, 'utf8');
-    h = h.replace(/(href|src|data-full)="(\/[^"]*)"/g, (m, attr, url) => `${attr}="${toRel(url, prefix)}"`);
+    h = h.replace(/(href|src|data-full|data-photo)="(\/[^"]*)"/g, (m, attr, url) => `${attr}="${toRel(url, prefix)}"`);
     h = h.replace(/<link rel="preload"[^>]*as="font"[^>]*>\n?/g, '');
     h = h.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n?/, ''); // file:// náhled: CSP 'self' by blokoval místní soubory
     h = h.replace(/srcset="([^"]+)"/g, (m, set) => `srcset="${set.split(', ').map((s) => toRel(s.split(' ')[0], prefix) + ' ' + s.split(' ')[1]).join(', ')}"`);
