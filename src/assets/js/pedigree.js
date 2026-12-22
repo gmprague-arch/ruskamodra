@@ -61,7 +61,7 @@
     CH: 'Champion', IC: 'International Champion', GIC: 'Grand International Champion', EC: 'European Champion', SC: 'Supreme Champion', WC: 'World Champion',
     IP: 'International Premior', GIP: 'Grand International Premior', EP: 'European Premior', GC: 'Grand Champion', DGC: 'Double Grand Champion', TGC: 'Triple Grand Champion',
     QGC: 'Quadruple Grand Champion', SGC: 'Supreme Grand Champion', GP: 'Grand Premier', PR: 'Premier', Pr: 'Premier', NW: 'National Winner', RW: 'Regional Winner',
-    BW: 'Breed Winner', DM: 'Distinguished Merit', OD: 'Outstanding Dam',
+    BW: 'Breed Winner', DM: 'Distinguished Merit', OD: 'Outstanding Dam', DSM: 'Distinguished Show Merit', GEC: 'Grand European Champion',
   };
 
   /* ---------- Drobní pomocníci ---------- */
@@ -178,7 +178,7 @@
       card.dataset.n = n;
       if (c.unk) { card.append(el('span', 'pg-unk', '—')); card.setAttribute('aria-label', T.unknown); return card; }
       const main = button('pg-main');
-      const name = el('span', 'pg-name');
+      const name = el('span', c.name.length + c.titles.join('  ').length > 40 ? 'pg-name pg-name--long' : 'pg-name');
       badges(c, name); name.append(c.name);
       const text = el('span', 'pg-text');
       text.append(name);

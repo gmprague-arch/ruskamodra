@@ -10,21 +10,21 @@ export default {
 
   pages: {
     home: {
-      title: 'Russisch Blau Kitten – empfohlene Züchter mit Stammbaum | VAMIRON, CZ',
+      title: 'Russisch Blau Kitten – empfohlene Zucht mit Stammbaum | VAMIRON, CZ',
       description:
-        'Sie suchen ein Russisch Blau Kitten mit Stammbaum? Wir empfehlen 2 geprüfte Züchter in Tschechien – gesundheitsgetestete Eltern, Aufzucht in der Familie, volle tierärztliche Versorgung. Tipps und Videos.',
+        'Sie suchen ein Russisch Blau Kitten mit Stammbaum? Wir empfehlen die geprüfte Zucht TASHIDELE, CZ in Tschechien – gesundheitsgetestete Eltern, Aufzucht in der Familie, volle tierärztliche Versorgung. Tipps und Videos.',
       navLabel: 'Start',
       crumb: 'Start',
     },
     catteries: {
-      title: 'Russisch Blau Züchter – 2 geprüfte und empfohlene Zuchten | VAMIRON, CZ',
+      title: 'Russisch Blau Züchter – geprüfte und empfohlene Zucht | VAMIRON, CZ',
       description:
-        'Geprüfte Russisch Blau Zuchten mit FIFe-Stammbaum. Wo Sie ein gesundes Russisch Blau Kitten sicher kaufen – TASHIDELE und Sirimal Cat.',
-      navLabel: 'Empfohlene Züchter',
-      crumb: 'Empfohlene Züchter',
-      h1: 'Geprüfte und empfohlene Russisch Blau Züchter',
+        'Geprüfte Russisch Blau Zucht mit FIFe-Stammbaum. Wo Sie ein gesundes Russisch Blau Kitten sicher kaufen – TASHIDELE, CZ.',
+      navLabel: 'Empfohlene Zucht',
+      crumb: 'Empfohlene Zucht',
+      h1: 'Geprüfte und empfohlene Russisch Blau Zucht',
       lead:
-        'Wir züchten selbst nicht mehr – unsere Katzen Vanessa und Adele genießen ihren wohlverdienten Ruhestand. Deshalb haben wir zwei Zuchten ausgewählt, denen wir ohne Zögern ein eigenes Kitten anvertrauen würden.',
+        'Wir züchten selbst nicht mehr – unsere Katzen Vanessa und Adele genießen ihren wohlverdienten Ruhestand. Deshalb haben wir die Zucht TASHIDELE, CZ ausgewählt, der wir ohne Zögern ein eigenes Kitten anvertrauen würden.',
     },
     guide: {
       title: 'Russisch Blau Kitten kaufen – Ratgeber vom Züchter, Schritt für Schritt',
@@ -79,7 +79,7 @@ export default {
       title: 'Seite nicht gefunden | VAMIRON, CZ',
       description: 'Diese Seite existiert nicht.',
       h1: 'Diese Seite hat sich verlaufen',
-      lead: 'Wie ein Kitten, das die Welt entdeckt. Gehen Sie zurück zur Startseite oder direkt zu den empfohlenen Züchtern.',
+      lead: 'Wie ein Kitten, das die Welt entdeckt. Gehen Sie zurück zur Startseite oder direkt zur empfohlenen Zucht.',
       cta: 'Zur Startseite',
     },
   },
@@ -98,7 +98,7 @@ export default {
     prev: 'Vorheriges Foto',
     next: 'Nächstes Foto',
     openPhoto: 'Foto vergrößern',
-    headerCta: 'Geprüfte empfohlene Züchter',
+    headerCta: 'Geprüfte empfohlene Zucht',
     emailLabel: 'E-Mail schreiben',
     emailNoJs: 'info [at] ruskamodra [punkt] cz',
     readMore: 'Weiterlesen',
@@ -110,19 +110,19 @@ export default {
 
   ctaBar: {
     text: 'Sie suchen ein Russisch Blau Kitten?',
-    button: 'Empfohlene Züchter',
+    button: 'Empfohlene Zucht',
   },
 
   hero: {
     eyebrow: 'Russisch Blau Kitten mit Stammbaum · Prag',
     h1: 'Russisch Blau Kitten <span class="grad">gesund, verschmust und mit Stammbaum</span>',
     lead:
-      'Smaragdgrüne Augen, samtiges Silberfell und ein Wesen zum Kuscheln. Wir zeigen Ihnen, wie Kitten Woche für Woche wachsen – und empfehlen 2 geprüfte Züchter, bei denen Sie Ihres reservieren können.',
+      'Smaragdgrüne Augen, samtiges Silberfell und ein Wesen zum Kuscheln. Wir zeigen Ihnen, wie Kitten Woche für Woche wachsen – und empfehlen eine geprüfte Zucht, bei der Sie Ihres reservieren können.',
     ctaPrimary: 'Wo Sie ein Kitten kaufen',
     ctaSecondary: 'Kitten Woche für Woche',
     videoTitle: 'So wachsen Russisch Blau Kitten',
     videoSub: '14 Wochen in 5 Minuten',
-    quickTitle: 'Direkter Kontakt zu den empfohlenen Züchtern:',
+    quickTitle: 'Direkter Kontakt zur empfohlenen Zucht:',
     imageAlt: 'Vier Russisch Blau Kitten mit grünen Augen nebeneinander',
     trust: [
       { value: '22.300+', label: 'Follower auf Instagram', brand: 'instagram' },
@@ -157,7 +157,7 @@ export default {
 
   why: {
     eyebrow: 'Warum über uns',
-    h2: 'Jeden empfohlenen Züchter haben wir nach 4 Regeln geprüft',
+    h2: 'Die empfohlene Zucht haben wir nach 4 Regeln geprüft',
     items: [
       { icon: 'pedigree', title: 'FIFe-Stammbaum', text: 'Ein Kitten mit Stammbaum hat bekannte Vorfahren und Eltern mit geprüfter Gesundheit. Ohne Stammbaum kaufen Sie Unsicherheit.' },
       { icon: 'health', title: 'Tierärztlich getestete Eltern', text: 'FIV, FeLV, Chlamydophila, Mycoplasma, Streptococcus canis – mit Stempel und Unterschrift des Tierarztes bestätigt.' },
@@ -169,14 +169,14 @@ export default {
   catteries: {
     map: {
       h: 'Wo Sie sie finden',
-      aria: 'Karte von Tschechien mit den empfohlenen Zuchtstätten. Ein Klick auf eine Zuchtstätte öffnet ihre Website.',
-      caption: 'Eine Zuchtstätte liegt in der Region Königgrätz, die andere in der Region Pardubice. Die Großstädte dienen nur zur Orientierung.',
-      hint: 'Klicken Sie auf eine Katze auf der Karte, um direkt zur Website der Zuchtstätte zu gelangen.',
+      aria: 'Karte von Tschechien mit der empfohlenen Zuchtstätte. Ein Klick auf die Zuchtstätte öffnet ihre Website.',
+      caption: 'TASHIDELE, CZ liegt in Chleny in der Region Königgrätz. Die Großstädte dienen nur zur Orientierung.',
+      hint: 'Klicken Sie auf die Katze auf der Karte, um direkt zur Website der Zuchtstätte zu gelangen.',
       cities: { praha: 'Prag', brno: 'Brno', ostrava: 'Ostrava', plzen: 'Pilsen', liberec: 'Liberec', pardubice: 'Pardubice', kv: 'Karlsbad', cb: 'Budweis' },
     },
     eyebrow: 'Wir empfehlen',
-    h2: 'Geprüfte und empfohlene Züchter',
-    lead: 'Zwei Zuchten, denen wir ein eigenes Kitten anvertrauen würden. Schreiben Sie ihnen direkt – es antworten die Züchter selbst, kein Vermittler.',
+    h2: 'Geprüfte und empfohlene Zucht',
+    lead: 'Eine Zucht, der wir ein eigenes Kitten anvertrauen würden. Schreiben Sie ihr direkt – es antwortet die Züchterin selbst, kein Vermittler.',
     region: 'Tschechien',
     cta: { web: 'Züchter kontaktieren', facebook: 'Auf Facebook schreiben', instagram: 'Auf Instagram schreiben' },
     badges: {
@@ -190,18 +190,14 @@ export default {
         tagline: 'Registrierte Russisch Blau Zucht',
         text: 'Die Züchterin zeigt Ihnen die Kitten gern persönlich und begleitet Sie durch alles, was Sie für eine Reservierung brauchen. Auch wenn gerade keine Kitten verfügbar sind, können Sie aus dem nächsten Wurf reservieren.',
       },
-      sirimal: {
-        tagline: 'Russisch Blau Zucht mit Stammbaum',
-        text: 'Übersichtliche Informationen zu Würfen und Eltern direkt auf der Website der Zucht. Die Kontaktdaten finden Sie auf der Kontaktseite.',
-      },
     },
     note: '',
-    allLink: 'Alles über die Züchter',
+    allLink: 'Alles über die Zucht',
   },
 
   recBar: {
     title: 'Möchten Sie so ein Kitten?',
-    text: 'Wenden Sie sich direkt an die Züchter unserer empfohlenen Zuchten. Sie zeigen Ihnen die Kitten gern und helfen bei allem.',
+    text: 'Wenden Sie sich direkt an unsere empfohlene Zucht. Die Züchterin zeigt Ihnen die Kitten gern und hilft bei allem.',
   },
 
   breedTeaser: {
@@ -351,7 +347,7 @@ export default {
     next: 'Nächster Wurf',
     all: 'Alle Würfe',
     open: 'Wurf ansehen',
-    soldNote: 'Alle Kitten dieses Wurfs haben bereits ihr Zuhause. Sie suchen heute ein Russisch Blau Kitten? Wir empfehlen diese geprüften Züchter:',
+    soldNote: 'Alle Kitten dieses Wurfs haben bereits ihr Zuhause. Sie suchen heute ein Russisch Blau Kitten? Wir empfehlen diese geprüfte Zucht:',
   },
 
   coop: {
@@ -383,7 +379,7 @@ export default {
     items: [
       {
         q: 'Verkaufen Sie selbst Russisch Blau Kitten?',
-        a: 'Nein. VAMIRON, CZ hat von 2016 bis 2022 gezüchtet und unsere Katzen Vanessa und Adele sind inzwischen kastriert. Interessenten verweisen wir an zwei geprüfte Zuchten, die nach denselben Regeln züchten wie wir.',
+        a: 'Nein. VAMIRON, CZ hat von 2016 bis 2022 gezüchtet und unsere Katzen Vanessa und Adele sind inzwischen kastriert. Interessenten verweisen wir an die geprüfte Zucht TASHIDELE, CZ, die nach denselben Regeln züchtet wie wir.',
       },
       {
         q: 'Warum ein Russisch Blau Kitten mit Stammbaum kaufen?',
@@ -391,7 +387,7 @@ export default {
       },
       {
         q: 'Was kostet ein Russisch Blau Kitten?',
-        a: 'Jede Zucht legt den Preis selbst fest – je nach Wurf, Eltern und Bestimmung des Kittens (Zucht oder Liebhaber). Die aktuellen Preise nennen Ihnen die empfohlenen Züchter direkt. Ein verdächtig niedriger Preis ist eher ein Warnzeichen als ein Vorteil.',
+        a: 'Jede Zucht legt den Preis selbst fest – je nach Wurf, Eltern und Bestimmung des Kittens (Zucht oder Liebhaber). Die aktuellen Preise nennt Ihnen die empfohlene Zucht direkt. Ein verdächtig niedriger Preis ist eher ein Warnzeichen als ein Vorteil.',
       },
       {
         q: 'Ab welchem Alter darf das Kitten zu mir?',
@@ -427,7 +423,7 @@ export default {
     cta: 'Unsere Geschichte',
     profile: 'Ganzer Steckbrief',
     vanessa: { name: 'Vanessa', meta: 'geb. 24. 9. 2015 · Gründerin der Zucht' },
-    adele: { name: 'Adele', meta: 'geb. 10. 2. 2017 · Mutter der Würfe C–H' },
+    adele: { name: 'Adele', meta: 'geb. 10. 2. 2017 · Mutter der Würfe C, E, F, G und H' },
   },
 
   guideTeaser: {
@@ -542,10 +538,10 @@ export default {
         ],
       },
       {
-        h2: 'Warum wir heute andere Züchter empfehlen',
+        h2: 'Warum wir heute eine andere Zucht empfehlen',
         p: [
           'Vanessa und Adele haben ihre Zuchtkarriere ehrlich hinter sich und sind kastriert. Selbstverständlich bleiben sie Teil unserer Familie – Katzen tauschen wir nicht aus wie saisonale Dekoration.',
-          'Die Nachfrage nach Kitten lässt aber nicht nach. Deshalb haben wir zwei Zuchten ausgewählt, die nach ebenso strengen Regeln züchten, und schicken jeden zu ihnen, der ein gesundes und gut sozialisiertes Kitten sucht.',
+          'Die Nachfrage nach Kitten lässt aber nicht nach. Deshalb haben wir die Zucht TASHIDELE, CZ ausgewählt, die nach ebenso strengen Regeln züchtet, und schicken jeden zu ihr, der ein gesundes und gut sozialisiertes Kitten sucht.',
         ],
       },
     ],
@@ -609,8 +605,8 @@ export default {
   },
 
   schema: {
-    orgDescription: 'Bei der FIFe registrierte Russisch Blau Zucht (Prag, 2016–2022). Informationsportal und Empfehlungen geprüfter Züchter.',
-    itemListName: 'Empfohlene Russisch Blau Züchter',
+    orgDescription: 'Bei der FIFe registrierte Russisch Blau Zucht (Prag, 2016–2022). Informationsportal und Empfehlung einer geprüften Zucht.',
+    itemListName: 'Empfohlene Russisch Blau Zucht',
     breed: 'Russisch Blau',
   },
 };

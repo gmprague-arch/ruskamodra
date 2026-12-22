@@ -7,7 +7,7 @@ import { catteries } from '../data/catteries.mjs';
 import { videos, promo, litters, extraPlaylists } from '../data/videos.mjs';
 import { gallery, instagramFallback } from '../data/gallery.mjs';
 import { litterPages } from '../data/litter-pages.mjs';
-import { pedigrees, pedigreeOf, kittenPhoto } from '../data/pedigrees.mjs';
+import { pedigrees, pedigreeOf, kittenPhoto, females } from '../data/pedigrees.mjs';
 import { articles, localArticle } from '../data/articles.mjs';
 import { trText, trStory } from '../i18n/data-tr.mjs';
 import {
@@ -114,7 +114,7 @@ const catteriesSection = (lang, t, { withLink = true, headingTag = 'h3' } = {}) 
 <section class="section" id="stanice" aria-labelledby="stanice-title">
   <div class="container">
     ${sectionHead(t.catteries.eyebrow, t.catteries.h2, t.catteries.lead, { id: 'stanice-title' })}
-    <div class="grid grid-2 catteries catteries--two">${catteries.map((c) => catteryCard(c, t, headingTag)).join('')}</div>
+    <div class="catteries ${catteries.length > 1 ? 'grid grid-2 catteries--two' : 'catteries--one'}">${catteries.map((c) => catteryCard(c, t, headingTag)).join('')}</div>
     ${t.catteries.note ? `<p class="disclaimer">${icon('info')}<span>${esc(t.catteries.note)}</span></p>` : ''}
     ${withLink ? `<p class="more-link"><a class="link" href="${pagePath(lang, 'catteries')}">${esc(t.catteries.allLink)}</a></p>` : ''}
   </div>
@@ -294,10 +294,9 @@ const fmtDate = (iso, lang) => new Intl.DateTimeFormat(lang, { day: 'numeric', m
 const daysBetween = (a, b) => Math.round((new Date(`${b}T12:00:00`) - new Date(`${a}T12:00:00`)) / 864e5);
 // barvy koťátek podle pohlaví: kluci zeleno-modré, holky růžovo-oranžové
 const KCOL = { m: ['#34D399', '#60A5FA', '#818CF8', '#8FA8C8'], f: ['#F08FB0', '#FB923C', '#F87171', '#E879F9', '#F4B860'] };
-const FEMALE = new Set(['Adele', 'Bella Mia', 'Cathleen', 'Cindy', 'Dorothy', 'Debbie', 'Elizabeth', 'Ema', 'Fabiana', 'Freya', 'Fiona', 'Florence', 'Gelja', 'Gina', 'Grace']);
 // barvy matek: Adele růžová, Vanessa červená; otcové modří
 const MOM = { Adele: 'mom-a', Vanessa: 'mom-v' };
-const kittenColors = (lp) => { const n = { m: 0, f: 0 }; return lp.kittens.map((k) => { const s = FEMALE.has(k.name) ? 'f' : 'm'; const i = n[s]++; return { sex: s, cls: `dot dot-${s}${i}`, hex: KCOL[s][i % KCOL[s].length] }; }); };
+const kittenColors = (lp) => { const n = { m: 0, f: 0 }; return lp.kittens.map((k) => { const s = females.has(k.name) ? 'f' : 'm'; const i = n[s]++; return { sex: s, cls: `dot dot-${s}${i}`, hex: KCOL[s][i % KCOL[s].length] }; }); };
 
 const weightChart = (lp, t) => {
   const W = 1000, H = 380, P = { l: 56, r: 18, t: 30, b: 44 };
@@ -583,7 +582,7 @@ export const pages = {
     <p class="map-hint">${icon('pin')}<span>${esc(t.catteries.map.hint)}</span></p>
   </div>${czMap(t, catteries)}</div></section>` +
     `<section class="section section--tight" id="stanice" aria-label="${esc(t.catteries.h2)}"><div class="container">
-      <div class="grid grid-2 catteries catteries--two">${catteries.map((c) => catteryCard(c, t, 'h2')).join('')}</div>
+      <div class="catteries ${catteries.length > 1 ? 'grid grid-2 catteries--two' : 'catteries--one'}">${catteries.map((c) => catteryCard(c, t, 'h2')).join('')}</div>
       ${t.catteries.note ? `<p class="disclaimer">${icon('info')}<span>${esc(t.catteries.note)}</span></p>` : ''}
     </div></section>` +
     why(t) +

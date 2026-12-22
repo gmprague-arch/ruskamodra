@@ -10,7 +10,7 @@ export default {
     perex: 'What to check when buying a Russian Blue kitten, why a pedigree matters and how to spot a bad breeder. Including a summary of the Czech State Veterinary Administration’s advice.',
     blocks: [
       { p: 'Although our cats are now neutered, we have great news for you. If you are ready to open your heart to a new family member, get in touch with trusted fellow breeders who will gladly tell you more about these wonderful kittens – full of love and playfulness and ready to find their home.' },
-      { p: 'For more information about available kittens, please contact the {{page:catteries|recommended registered catteries}}. Even if no kitten is available right now, you can reserve one – the wait is definitely worth it.' },
+      { p: 'For more information about available kittens, please contact the {{page:catteries|recommended registered cattery}}. Even if no kitten is available right now, you can reserve one – the wait is definitely worth it.' },
       { h2: 'Our advice from breeding practice' },
       { note: 'We strongly advise against buying a kitten (e.g. at a discount), even with a pedigree, that is advertised online with an eye problem (watery eyes, occasional discharge). The breeder will tell you it will go away with eye drops… and it won’t. At best you will spend more than CZK 40,000 (about €1,600) on treatment; at worst the kitten will die within 2 years.' },
       { ul: [
@@ -136,7 +136,7 @@ export default {
     tag: 'Our cattery',
     title: 'How we bred: kitten care, vaccination, nutrition and reservations',
     description: 'How the VAMIRON, CZ cattery worked in 2016–2022: veterinary care, vaccination, microchipping, EU pet passport, grain-free nutrition, visits and kitten reservations.',
-    perex: 'This is how we did things in 2016–2022. Today we choose the catteries we recommend by the same rules.',
+    perex: 'This is how we did things in 2016–2022. Today we choose the cattery we recommend by the same rules.',
     blocks: [
       { p: `The VAMIRON, CZ cattery was founded in 2016 with our first breeding queen, {{article:vanessa-ruska-modra-kocka|Vanessa}}. As our second breeding queen we kept {{article:adele-vamiron-ruska-modra-kocka|Adele}} from our cattery’s first litter. VAMIRON, CZ is registered with the international cat breeders’ federation ${ext('http://fifeweb.org', 'FIFe')}. We are members of the ${ext('https://www.schk.cz/praha4/nasi-clenove.html', 'Prague 4 cat breeders’ club')}.` },
       { p: 'The VAMIRON, CZ cattery puts great emphasis on {{article:obdobi-socializace-u-kotat|socialisation}} and on preparing each kitten for its new home.' },
@@ -150,7 +150,7 @@ export default {
       { p: 'After the first vaccination, at around 9 weeks, we arrange a personal visit to our cattery so that you, as future owners, can see where our cats grow up, meet the mother cat and see how the kitten behaves among its siblings. The visit also includes a “mutual interview”, in which we try to learn something about the future owners. Where our kittens will grow up matters to us. We never hand over kittens at petrol stations, shopping centres and the like. The kittens are used to the normal bustle of a household and grow up in an environment with high standards of cleanliness and hygiene.' },
       { h2: 'Reservations' },
       { p: `We kept a non-binding waiting list. A kitten was firmly reserved once you paid a deposit, and a firmly reserved kitten was no longer offered to others. People on the list had priority in choosing from the kittens born (we followed our waiting list). Buyers had the right to choose the kitten’s pedigree name according to the rules of the ${ext('https://www.schk.cz/plemenna-kniha-cenik.html', 'stud book')}. We remain available for breeding advice and consultation for the cat’s whole life. The reservation fee was non-refundable (if a buyer withdrew, it covered food and the costs of the cancelled reservation and resale).` },
-      { note: 'We no longer have kittens. For a kitten, please contact the {{page:catteries|recommended catteries}}.' },
+      { note: 'We no longer have kittens. For a kitten, please contact the {{page:catteries|recommended cattery}}.' },
       { h2: 'Nutrition' },
       { p: 'Our cattery feeds high-quality dry food, always GRAIN FREE. Russian Blues are prone to digestive problems on an unsuitable diet. We try to give our cats a varied diet:' },
       { ul: [

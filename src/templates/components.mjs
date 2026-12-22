@@ -148,7 +148,7 @@ export const czMap = (t, list) => {
     return `<a class="map-pin" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(`${c.name} – ${c.region || ''}`)}">` +
       `<circle class="map-pulse" cx="${x}" cy="${y}" r="5"/><circle class="map-dot" cx="${x}" cy="${y}" r="5"/>${cat}` +
       `<text class="map-name" x="${left ? x - 26 : x + 26}" y="${y - 21}"${end}>${esc(c.name)}</text>` +
-      `<text class="map-town" x="${left ? x - 11 : x + 11}" y="${y + 9}"${end}>${esc(c.region || '')}</text></a>`;
+      `<text class="map-town" ${c.geo.town === 'below' ? `x="${x}" y="${y + 21}" text-anchor="middle"` : `x="${left ? x - 11 : x + 11}" y="${y + 9}"${end}`}>${esc(c.region || '')}</text></a>`;
   }).join('');
   return `<figure class="cz-map glass"><svg viewBox="0 0 ${MAP_W} ${MAP_H}" role="group" aria-label="${esc(m.aria)}">` +
     `<path class="map-land" d="${CZ_OUTLINE}"/>${cities}${pins}</svg>` +

@@ -10,11 +10,16 @@ import { litterPages } from './litter-pages.mjs';
 // Až je budete chtít ukázat ve vyhledávačích, změňte na true.
 export const pedigreesIndexed = false;
 
-const files = { A: 'vrh-a' };                       // vrh → soubor s předky
-const females = { A: ['Adele'] };                   // ostatní koťata vrhu jsou kocouři
+// vrh → soubor s předky; vrhy se stejnými rodiči mají stejný soubor
+//   A, B, D: Czar Pyotr × Vanessa · C, E: Benjamin × Adele · F, G: Cid × Adele · H: Warek × Adele
+const files = { A: 'vrh-a', B: 'vrh-a', C: 'vrh-c', D: 'vrh-a', E: 'vrh-c', F: 'vrh-g', G: 'vrh-g', H: 'vrh-h' };
+// kočičky; ostatní koťata jsou kocouři
+export const females = new Set(['Adele', 'Bella Mia', 'Cathleen', 'Cindy', 'Dorothy', 'Debbie', 'Elizabeth', 'Ema', 'Fabiana', 'Freya', 'Fiona', 'Florence', 'Gelja', 'Gina', 'Grace']);
 
 // Kulaté portréty v kartách: public/img/rodokmen-<koťátko>.jpg a fotky rodičů (číslo předka → soubor)
-const parentPhotos = { A: { 3: '/img/rodokmen-vanessa.jpg' } };
+// 3 = matka, 7 = babička z matčiny strany. Koťátko bez fotky má siluetu kočky.
+const VANESSA = '/img/rodokmen-vanessa.jpg', ADELE = '/img/rodokmen-adele.jpg';
+const photosOf = (mother) => (mother === 'Vanessa' ? { 3: VANESSA } : { 3: ADELE, 7: VANESSA });
 
 export const kittenSlug = (name) => name.toLowerCase().replace(/[^a-z]+/g, '-');
 
@@ -30,8 +35,8 @@ export const pedigrees = Object.entries(files).flatMap(([letter, file]) => {
   const lp = litterPages.find((x) => x.letter === letter);
   return lp.kittens.map((k) => ({
     key: `pedigree-${kittenSlug(k.name)}`, slug: kittenSlug(k.name), letter, born: lp.born,
-    name: k.name, fullName: `${k.name} Vamiron`, sex: females[letter].includes(k.name) ? 'f' : 'm', data,
-    photo: `/img/rodokmen-${kittenSlug(k.name)}.jpg`, photos: parentPhotos[letter] ?? {},
+    name: k.name, fullName: `${k.name} Vamiron`, sex: females.has(k.name) ? 'f' : 'm', data,
+    photo: kittenPhoto(k.name) ?? `/img/rodokmen-silueta-${females.has(k.name) ? 'f' : 'm'}.svg`, photos: photosOf(lp.mother),
   }));
 });
 export const pedigreeOf = (letter, name) => pedigrees.find((p) => p.letter === letter && p.name === name);

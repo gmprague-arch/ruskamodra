@@ -10,7 +10,7 @@ export default {
     perex: 'Was Sie beim Kauf eines Russisch-Blau-Kittens prüfen sollten, warum der Stammbaum wichtig ist und wie Sie eine schlechte Zucht erkennen. Mit einer Zusammenfassung der Empfehlungen der tschechischen Veterinärverwaltung.',
     blocks: [
       { p: 'Unsere Katzen sind zwar inzwischen kastriert, aber wir haben eine gute Nachricht für Sie. Wenn Sie bereit sind, Ihr Herz einem neuen Familienmitglied zu öffnen, wenden Sie sich an bewährte Kolleginnen und Kollegen, die Ihnen gern mehr über diese wunderbaren Kitten erzählen – voller Liebe und Verspieltheit und bereit, ihr Zuhause zu finden.' },
-      { p: 'Für Informationen über verfügbare Kitten wenden Sie sich bitte an die {{page:catteries|empfohlenen registrierten Zuchten}}. Auch wenn gerade kein Kitten frei ist, können Sie eines reservieren – das Warten lohnt sich bestimmt.' },
+      { p: 'Für Informationen über verfügbare Kitten wenden Sie sich bitte an die {{page:catteries|empfohlene registrierte Zucht}}. Auch wenn gerade kein Kitten frei ist, können Sie eines reservieren – das Warten lohnt sich bestimmt.' },
       { h2: 'Unsere Ratschläge aus der Zuchtpraxis' },
       { note: 'Wir raten dringend davon ab, ein Kitten (z. B. mit Rabatt), auch mit Stammbaum, zu kaufen, das in Online-Anzeigen mit einem Augenproblem (tränende Augen, gelegentlicher Ausfluss) angeboten wird. Der Züchter wird Ihnen versichern, dass es mit Augentropfen verschwindet … und das tut es nicht. Im besseren Fall zahlen Sie mehr als 40 000 CZK (ca. 1.600 €) für die Behandlung, im schlimmeren stirbt das Kitten innerhalb von 2 Jahren.' },
       { ul: [
@@ -136,7 +136,7 @@ export default {
     tag: 'Unsere Zucht',
     title: 'Wie wir gezüchtet haben: Kittenpflege, Impfung, Ernährung und Reservierung',
     description: 'So funktionierte die Zucht VAMIRON, CZ 2016–2022: tierärztliche Betreuung, Impfung, Chip, EU-Heimtierausweis, getreidefreie Ernährung, Besuche und Reservierung der Kitten.',
-    perex: 'So haben wir es 2016–2022 gemacht. Nach denselben Regeln wählen wir heute die Zuchten aus, die wir empfehlen.',
+    perex: 'So haben wir es 2016–2022 gemacht. Nach denselben Regeln wählen wir heute die Zucht aus, die wir empfehlen.',
     blocks: [
       { p: `Die Zucht VAMIRON, CZ wurde 2016 mit unserer ersten Zuchtkatze {{article:vanessa-ruska-modra-kocka|Vanessa}} gegründet. Als zweite Zuchtkatze behielten wir {{article:adele-vamiron-ruska-modra-kocka|Adele}} aus dem ersten Wurf unserer Zucht. VAMIRON, CZ ist beim internationalen Katzenzüchterverband ${ext('http://fifeweb.org', 'FIFe')} registriert. Wir sind Mitglied im ${ext('https://www.schk.cz/praha4/nasi-clenove.html', 'Katzenzüchterverein Prag 4')}.` },
       { p: 'Die Zucht VAMIRON, CZ legt großen Wert auf die {{article:obdobi-socializace-u-kotat|Sozialisierung}} und die Vorbereitung jedes Kittens auf sein neues Zuhause.' },
@@ -150,7 +150,7 @@ export default {
       { p: 'Nach der ersten Impfung, etwa in der 9. Woche, vereinbaren wir einen persönlichen Besuch, damit Sie als künftige Besitzer sehen, wo unsere Katzen aufwachsen, die Katzenmutter kennenlernen und erleben, wie sich das Kitten unter den Geschwistern verhält. Dazu gehört ein „gegenseitiges Gespräch“, in dem wir die künftigen Besitzer kennenlernen möchten. Es ist uns wichtig, wo die Kitten aufwachsen. Wir übergeben Kitten niemals an Tankstellen, in Einkaufszentren und Ähnlichem. Die Kitten sind an den normalen Trubel eines Haushalts gewöhnt und wachsen in einer Umgebung mit hohen Ansprüchen an Sauberkeit und Hygiene auf.' },
       { h2: 'Reservierung' },
       { p: `Wir führten eine unverbindliche Interessentenliste. Ein Kitten war verbindlich reserviert, sobald Sie eine Anzahlung geleistet hatten, und wurde dann nicht mehr anderen angeboten. Interessenten hatten Vorrang bei der Auswahl der geborenen Kitten (nach unserer Liste). Käufer durften den Stammbaumnamen des Kittens nach den Regeln des ${ext('https://www.schk.cz/plemenna-kniha-cenik.html', 'Zuchtbuchs')} wählen. Für Zuchtfragen und Beratung stehen wir das ganze Katzenleben lang zur Verfügung. Die Reservierungsgebühr war nicht erstattungsfähig (bei Rücktritt deckte sie Futter und die Kosten der stornierten Reservierung und des Weiterverkaufs).` },
-      { note: 'Heute haben wir keine Kitten mehr. Für ein Kitten wenden Sie sich bitte an die {{page:catteries|empfohlenen Zuchten}}.' },
+      { note: 'Heute haben wir keine Kitten mehr. Für ein Kitten wenden Sie sich bitte an die {{page:catteries|empfohlene Zucht}}.' },
       { h2: 'Ernährung' },
       { p: 'Unsere Zucht füttert hochwertiges Trockenfutter, immer GETREIDEFREI. Russisch Blau neigt bei ungeeigneter Ernährung zu Verdauungsproblemen. Wir bieten unseren Katzen abwechslungsreiche Kost:' },
       { ul: [

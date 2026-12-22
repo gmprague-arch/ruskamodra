@@ -16,7 +16,7 @@ export const articles = [
     perex: 'Co hlídat při koupi ruského modrého kotěte, proč na průkazu původu záleží a jak poznat nevhodný chov. Včetně shrnutí doporučení Státní veterinární správy.',
     blocks: [
       { p: 'Ačkoliv jsou naše kočky již vykastrované, máme pro vás skvělou zprávu. Pokud jste připraveni otevřít svá srdce novému členovi rodiny, neváhejte se spojit s prověřenými kolegyněmi, které budou nadšeně sdílet více informací o těchto úžasných koťátkách, která jsou plná lásky a hravosti a jsou připravena najít svůj domov.' },
-      { p: 'Pro získání dalších informací o dostupných koťatech kontaktujte prosím {{page:catteries|doporučené registrované chovatelské stanice}}. I když zrovna koťátko není k dispozici, můžete si jej zarezervovat – čekání se určitě vyplatí.' },
+      { p: 'Pro získání dalších informací o dostupných koťatech kontaktujte prosím {{page:catteries|doporučenou registrovanou chovatelskou stanici}}. I když zrovna koťátko není k dispozici, můžete si jej zarezervovat – čekání se určitě vyplatí.' },
       { h2: 'Naše rady z chovatelské praxe' },
       { note: 'Důrazně nedoporučujeme koupi (např. se slevou) kotěte, byť s průkazem původu, které je nabízeno na inzertních serverech s vadou očí (tekoucí tekutina z očí, občasný výtok). Chovatel vám bude tvrdit, že to vymizí, vykape se to očními kapkami… a nevymizí. V lepším případě dáte za léčbu více než 40 000 Kč, v tom horším vám kotě do 2 let zemře.' },
       { ul: [
@@ -164,7 +164,7 @@ export const articles = [
     img: 'kotatka-v-kosiku',
     title: 'Jak jsme chovali: péče o koťátka, očkování, výživa a rezervace',
     description: 'Jak fungovala chovatelská stanice VAMIRON, CZ v letech 2016–2022: veterinární péče, očkování, čipování, europas, výživa grain free, návštěvy a rezervace koťátek.',
-    perex: 'Takto jsme to u nás dělali v letech 2016–2022. Podle stejných pravidel dnes vybíráme stanice, které doporučujeme.',
+    perex: 'Takto jsme to u nás dělali v letech 2016–2022. Podle stejných pravidel dnes vybíráme stanici, kterou doporučujeme.',
     blocks: [
       { p: `Chovatelská stanice VAMIRON, CZ byla založena v roce 2016 s naší první chovnou kočičkou {{article:vanessa-ruska-modra-kocka|Vanessou}}. Jako druhou chovnou kočičku jsme si nechali {{article:adele-vamiron-ruska-modra-kocka|Adélku}} z prvního vrhu naší chovatelské stanice. Chovatelská stanice VAMIRON, CZ je registrována u mezinárodní organizace chovatelů koček ${ext('http://fifeweb.org', 'FIFe')}. Jsme členy ${ext('https://www.schk.cz/praha4/nasi-clenove.html', 'ZO chovatelů koček Praha 4')}.` },
       { p: 'Chovatelská stanice VAMIRON, CZ klade vysoký nárok na {{article:obdobi-socializace-u-kotat|socializaci}} a připravenost kotěte do nového domova.' },
@@ -178,7 +178,7 @@ export const articles = [
       { p: 'Po prvním očkování, cca v 9. týdnu, se domluvíme na osobní návštěvě naší chovatelské stanice, abyste jako budoucí majitelé získali představu, kde naše kočičky vyrůstají, viděli kočičí mámu a jak se kotě chová mezi sourozenci. Součástí návštěvy je i „vzájemný pohovor“, kde se snažíme něco dozvědět o budoucích majitelích. Je pro nás důležité, kde budou koťátka vyrůstat. V žádném případě nepředáváme koťátka na benzínových stanicích, v nákupních centrech a podobně. Koťátka jsou zvyklá na běžný ruch domácnosti a vyrůstají v prostředí, kde je kladen vysoký nárok na čistotu a hygienu.' },
       { h2: 'Rezervace' },
       { p: `Vedli jsme nezávazný rezervační seznam zájemců. Kotě bylo rezervováno závazně ve chvíli, kdy jste složili zálohu, a závazně rezervované kotě již nebylo nabízeno dalším zájemcům. Zájemci měli přednostní právo výběru z narozených koťat (řídili jsme se naším seznamem zájemců). Kupující měli právo vybrat jméno kotěte zapsané v rodokmenu dle podmínek ${ext('https://www.schk.cz/plemenna-kniha-cenik.html', 'plemenné knihy')}. Po celou dobu života kočky jsme k dispozici pro chovatelské rady a konzultace. Složený rezervační poplatek byl nevratný (v případě odstoupení zájemce byl použit na krmení a náklady spojené se zrušenou rezervací a dalším prodejem).` },
-      { note: 'Dnes už koťátka nemáme. Pro kotě se prosím obraťte na {{page:catteries|doporučené chovatelské stanice}}.' },
+      { note: 'Dnes už koťátka nemáme. Pro kotě se prosím obraťte na {{page:catteries|doporučenou chovatelskou stanici}}.' },
       { h2: 'Výživa' },
       { p: 'Naše chovatelská stanice krmí kvalitními granulemi, a to vždy ve verzi GRAIN FREE (bez obilovin). Ruská modrá je náchylná na problémy s trávením při nevhodné stravě. Snažíme se dopřát našim kočičkám pestrou stravu:' },
       { ul: [

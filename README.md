@@ -36,7 +36,7 @@ Na Windows stačí totéž v PowerShellu ve složce projektu.
 | Doména, jazyky, Instagram/YouTube/Facebook, e-mail, statistiky kanálu | `site.config.mjs` |
 | URL slugy pro všech 9 jazyků | `site.config.mjs` → `routes` |
 | Všechny české texty, SEO titulky, popisky, FAQ, alt texty | `src/i18n/cs.mjs` |
-| 3 doporučené stanice (odkazy, lokalita, odznaky) | `src/data/catteries.mjs` |
+| Doporučená stanice (odkazy, lokalita, odznaky) | `src/data/catteries.mjs` |
 | Vybraná YouTube videa | `src/data/videos.mjs` |
 | Fotogalerie | `src/data/gallery.mjs` + fotky do `src/images-src/` |
 | Design (barvy, sklo, odlesky) | `src/assets/css/main.css` |

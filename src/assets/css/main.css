@@ -1313,3 +1313,17 @@ main:has(.page-hero--litter) .section-head, main:has(.page-hero--litter) .sectio
 /* rodiče mají stejné kolečko; Vanessa v červené jako její karta */
 .family-grid--parents .parent-link { gap: 1rem; }
 .parent--v .kitten-avatar { --c: #F87171; }
+
+/* ---------- jediná doporučená stanice: karta přes celou šířku ---------- */
+.catteries--one .cattery-rank { display: none; }
+.catteries--one .cattery { padding: clamp(1.5rem, 3.4vw, 2.75rem); border-color: rgba(52, 211, 153, 0.38); box-shadow: 0 0 46px -14px rgba(16, 185, 129, 0.55); }
+.catteries--one .cattery-head { padding-right: 0; }
+.catteries--one .cattery .mono { width: 76px; height: 76px; }
+.catteries--one .cattery-head h2, .catteries--one .cattery-head h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.catteries--one .cattery p { font-size: 1.05rem; }
+@media (min-width: 860px) {
+  .catteries--one .cattery { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 3rem; align-items: center; }
+  .catteries--one .cattery > * { grid-column: 1; }
+  .catteries--one .cattery > .badges { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+  .catteries--one .cattery > .btn { grid-column: 2; grid-row: 3; margin-top: 0; }
+}
