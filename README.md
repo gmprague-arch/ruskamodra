@@ -1,4 +1,4 @@
-# ruskamodra – nový web (CZ verze, připravený na 9 jazyků)
+# ruskamodra – nový web (CZ verze, připravený na 10 jazyků)
 
 Statický web bez databáze a backendu. Hotový web je ve složce **`dist/`** – tu stačí nahrát na hosting.
 
@@ -34,7 +34,7 @@ Na Windows stačí totéž v PowerShellu ve složce projektu.
 | Co | Soubor |
 |---|---|
 | Doména, jazyky, Instagram/YouTube/Facebook, e-mail, statistiky kanálu | `site.config.mjs` |
-| URL slugy pro všech 9 jazyků | `site.config.mjs` → `routes` |
+| URL slugy pro všech 10 jazyků | `site.config.mjs` → `routes` |
 | Všechny české texty, SEO titulky, popisky, FAQ, alt texty | `src/i18n/cs.mjs` |
 | Doporučená stanice (odkazy, lokalita, odznaky) | `src/data/catteries.mjs` |
 | Vybraná YouTube videa | `src/data/videos.mjs` |
@@ -75,7 +75,7 @@ a `pedigree.js` ji v prohlížeči nahradí interaktivním stromem. Bez JavaScri
 
 Obsah, fotky, rodokmeny i odkazy měňte vždy zároveň v češtině, angličtině a němčině (`src/i18n/{cs,en,de}.mjs` a texty v `src/data/`). Také náhled před zveřejněním musí obsahovat všechny tři jazyky, aby v něm fungoval přepínač.
 
-## Přidání dalšího jazyka (EN, DE, SK, PL, RU, ES, PT, JA)
+## Přidání dalšího jazyka (EN, DE, SK, PL, HU, RU, ES, PT, JA)
 
 1. Zkopírujte `src/i18n/cs.mjs` jako např. `src/i18n/en.mjs`.
 2. Přeložte **a lokalizujte** texty – klíčová slova podle toho, jak lidé v dané zemi hledají
