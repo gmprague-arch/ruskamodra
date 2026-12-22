@@ -322,6 +322,7 @@ export default {
     mainVideoTitle: 'Der ganze Wurf in einem Video',
     bonusVideoTitle: (L) => `Die Kitten des Wurfs ${L}`,
     factVideos: 'Videos',
+    parentBorn: (d) => `geboren am ${d}`,
     factBorn: 'Geburt',
     sexes: (m, f) => [m && `${m} ${m === 1 ? 'Junge' : 'Jungen'}`, f && `${f} Mädchen`].filter(Boolean).join(', '),
     weightsTitle: 'Wie die Kitten zugenommen haben',

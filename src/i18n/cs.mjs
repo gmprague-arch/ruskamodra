@@ -334,6 +334,7 @@ export default {
     mainVideoTitle: 'Celý vrh v jednom videu',
     bonusVideoTitle: (L) => `Koťátka vrhu ${L}`,
     factVideos: 'Videa',
+    parentBorn: (d, sex) => `${sex === 'f' ? 'narozena' : 'narozen'} ${d}`,
     factBorn: 'Narození',
     sexes: (m, f) => [m && `${m} ${m === 1 ? 'kluk' : m < 5 ? 'kluci' : 'kluků'}`, f && `${f} ${f === 1 ? 'holka' : f < 5 ? 'holky' : 'holek'}`].filter(Boolean).join(', '),
     weightsTitle: 'Jak koťátka přibírala',

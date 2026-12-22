@@ -291,7 +291,8 @@ const pageHero = (lang, key, t) => `
 </section>`;
 
 // ---------- stránky vrhů ----------
-const fmtDate = (iso, lang) => new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date(`${iso}T12:00:00`));
+// angličtina má měsíc slovem (10 Feb 2017), číslem by si ho Američané a Evropané spletli se dnem
+const fmtDate = (iso, lang) => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: lang === 'en' ? 'short' : 'numeric', year: 'numeric' }).format(new Date(`${iso}T12:00:00`));
 const daysBetween = (a, b) => Math.round((new Date(`${b}T12:00:00`) - new Date(`${a}T12:00:00`)) / 864e5);
 // barvy koťátek podle pohlaví: kluci zeleno-modré, holky růžovo-oranžové
 const KCOL = { m: ['#34D399', '#60A5FA', '#818CF8', '#8FA8C8'], f: ['#F08FB0', '#FB923C', '#F87171', '#E879F9', '#F4B860'] };
@@ -358,10 +359,16 @@ const kittenAvatar = (k, c) => avatar(k.name, `${k.name} Vamiron, CZ`, c.sex, `<
 
 const motherArticle = { Vanessa: 'vanessa-ruska-modra-kocka', Adele: 'adele-vamiron-ruska-modra-kocka' };
 
+// Data narození rodičů: z rodokmenů, Warek podle Mirka
+const parentBorn = {
+  Vanessa: '2015-09-24', Adele: '2017-02-10',
+  'CH Czar Pyotr von Rhiannon, DE': '2011-07-10', 'IC Benjamin, CZ': '2011-07-15', 'Cid, CZ': '2015-12-14', 'Warek, CZ': '2019-10-29',
+};
+
 // Karty rodičů na stránce vrhu i koťátka: matka růžová, otec modrý, stejný vzhled jako v rodokmenu
 const parentCards = (lp, lang, T) => {
   const art = motherArticle[lp.mother];
-  const card = (name, full, role, sex) => `${avatar(name, full, sex)}<div><strong>${esc(full)}</strong><span>${esc(role)}</span></div>`;
+  const card = (name, full, role, sex) => `${avatar(name, full, sex)}<div><strong>${esc(full)}</strong><span>${esc(role)}</span>${parentBorn[name] ? `<span class="parent-born">${esc(T.parentBorn(fmtDate(parentBorn[name], lang), sex))}</span>` : ''}</div>`;
   const mom = card(lp.mother, `${lp.mother}, CZ`, T.mother, 'f');
   return `<ul class="family-grid family-grid--parents" role="list">
       <li class="parent parent--f">${art ? `<a class="parent-link" href="${pagePath(lang, `article-${art}`)}">${mom}${icon('arrow')}</a>` : `<div class="parent-link">${mom}</div>`}</li>

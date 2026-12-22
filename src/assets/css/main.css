@@ -1358,7 +1358,8 @@ main:has(.page-hero--litter) .section-head, main:has(.page-hero--litter) .sectio
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 0 24px -2px color-mix(in srgb, var(--c) 60%, transparent); }
 .family-grid--parents .parent--f { --c: #F08FB0; }
 .family-grid--parents .parent-link { gap: 1rem; }
-.family-grid--parents .parent span:not([class]) { color: #c3cfdf; }
+.family-grid--parents .parent span:not([class]), .family-grid--parents .parent-born { color: #c3cfdf !important; }
+.parent-born { display: block; margin-top: .1rem; font-variant-numeric: tabular-nums; }
 
 /* ---------- jediná doporučená stanice: karta přes celou šířku ---------- */
 .catteries--one .cattery-rank { display: none; }

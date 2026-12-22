@@ -64,6 +64,9 @@
     BW: 'Breed Winner', DM: 'Distinguished Merit', OD: 'Outstanding Dam', DSM: 'Distinguished Show Merit', GEC: 'Grand European Champion',
   };
 
+  // stejná silueta kočky jako u koleček koťátek na webu
+  const SILHOUETTE = 'M17 9c5 2.500 8.500 6 10.500 9.200a22 22 0 0 1 9 0C38.500 15 42 11.500 47 9c1.800 6 2 11.500 1 16.500 1.300 2.500 2 5 2 7.500 0 5.500-3.200 9.800-7.500 12.300C50 49 55 56 56 66H8c1-10 6-17 13.500-20.700C17.200 42.800 14 38.500 14 33c0-2.500.700-5 2-7.500-1-5-.800-10.500 1-16.500Z';
+
   /* ---------- Drobní pomocníci ---------- */
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const button = (cls, text) => { const b = el('button', cls, text); b.type = 'button'; return b; };
@@ -132,19 +135,34 @@
     const box = el('section', 'pg'); box.setAttribute('aria-label', T.region);
     const top = el('div', 'pg-top');
     const crumbs = el('nav', 'pg-crumbs'); crumbs.setAttribute('aria-label', T.path);
-    const range = el('p', 'pg-range'); range.setAttribute('role', 'status');
+    const range = el('p', 'pg-sr'); range.setAttribute('role', 'status'); // jen pro čtečky, na očích je počet v kolečkách
     top.append(crumbs, range);
 
     const bar = el('div', 'pg-bar');
     const quick = el('div', 'pg-group');
     const bHome = button('pg-btn pg-btn--main', T.home);
-    const bSire = button('pg-btn pg-btn--m', T.sire);
-    const bDam = button('pg-btn pg-btn--f', T.dam);
+    // linie otce a matky: v kolečku je jejich fotka, bez fotky silueta
+    const lineBtn = (n, sex, text) => {
+      const b = button(`pg-btn pg-btn--line pg-btn--${sex}`), pic = el('span', 'pg-face'), c = nodes.get(n);
+      if (c && c.photo) { const img = el('img'); img.src = c.photo; img.alt = ''; img.width = img.height = 240; pic.append(img); }
+      else { const svg = svgEl('svg', { viewBox: '0 0 64 64', 'aria-hidden': 'true' }); svg.append(svgEl('path', { d: SILHOUETTE })); pic.append(svg); }
+      b.append(pic, text);
+      if (c && !c.unk) b.title = label(c);
+      return b;
+    };
+    const bSire = lineBtn(2, 'm', T.sire);
+    const bDam = lineBtn(3, 'f', T.dam);
     quick.append(bHome, bSire, bDam);
     const sw = el('div', 'pg-switch'); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', T.gens);
     const swLabel = el('span', 'pg-switch-label', T.gens);
-    const swBtns = [0, 1].map(() => button('pg-seg'));
-    sw.append(swLabel, ...swBtns);
+    const swBtns = Array.from({ length: Math.max(0, maxGen - 1) }, (_, i) => { // kolečka 2, 3 (jen telefon) a 4 až 10
+      const g = i + 2, b = button(g < 4 ? 'pg-seg pg-seg--few' : 'pg-seg', g);
+      b.setAttribute('aria-label', `${T.gens}: ${g}`);
+      b.addEventListener('click', () => { const up = g > state.gens; state.gens = g; render({ deeper: up }); });
+      return b;
+    });
+    const swList = el('div', 'pg-segs'); swList.append(...swBtns);
+    sw.append(swLabel, swList);
     const find = el('div', 'pg-find');
     const input = el('input', 'pg-input');
     Object.assign(input, { type: 'search', placeholder: T.placeholder, autocomplete: 'off', spellcheck: false });
@@ -193,7 +211,6 @@
 
     /* ---------- rozměry podle šířky okna ---------- */
     const mode = () => (scroller.clientWidth >= 860 ? 'wide' : 'narrow');
-    const options = () => (mode() === 'wide' ? [4, 5] : [2, 3]);
     function pickGens() {                                       // výchozí počet generací: počítač 4, tablet 3, telefon 2
       const m = mode();
       if (state.wide === m) return;
@@ -207,15 +224,21 @@
       const root = nodes.get(state.root);
       const span = Math.max(1, Math.min(state.gens, maxGen - root.gen, root.depth || 1)); // kolik sloupců předků se opravdu vejde do dat
       const narrow = state.wide === 'narrow';
-      const gapX = narrow ? 26 : span >= 5 ? 26 : 34, gapY = 14;                  // rozestup karet v posledním sloupci, aby měla záře místo
-      const leafH = narrow ? 62 : 56, rootH = narrow ? 92 : 108;
+      const small = span > 5;                                                     // 6 a více generací: poslední sloupec jen s jmény na jeden řádek
+      const gapX = narrow ? 26 : span >= 5 ? 26 : 34, gapY = small ? 8 : 14;      // rozestup karet v posledním sloupci, aby měla záře místo
+      const leafH = small ? 30 : narrow ? 62 : 56, rootH = narrow ? 92 : 108;
       const cardH = (g) => (g === 0 ? rootH : g === span ? leafH : g === 1 ? 74 : 64); // blíž ke koťátku větší karty
       const avail = scroller.clientWidth - 2 * parseFloat(getComputedStyle(scroller).paddingLeft);
-      const cardW = Math.max(narrow ? 172 : 164, Math.min(262, Math.floor((avail - gapX * span) / (span + 1))));
+      const cardW = Math.max(small ? 196 : narrow ? 172 : 164, Math.min(262, Math.floor((avail - gapX * span) / (span + 1))));
       const height = Math.max(2 ** span * (leafH + gapY) - gapY, rootH);
-      const width = (span + 1) * cardW + span * gapX;
+      const tall = height > 1150;                                                 // vysoký strom se posouvá uvnitř rámu, ovládání zůstává na očích
+      if (tall) animate = false;
+      const lastW = small ? Math.max(cardW, 300) : cardW;                         // jméno na jednom řádku potřebuje širší kartu
+      const width = span * (cardW + gapX) + lastW;
 
       stage.classList.toggle('no-anim', !animate);
+      stage.classList.toggle('is-small', small);
+      scroller.classList.toggle('is-tall', tall);
       stage.style.width = `${width}px`; stage.style.height = `${height}px`;
 
       // které karty jsou ve výřezu a kde
@@ -226,7 +249,8 @@
           const n = state.root * count + i;
           if (!nodes.has(n) || (g > 0 && !known(n >> 1))) continue; // nad neznámým předkem už nic nekreslíme
           const h = cardH(g);
-          pos.set(n, { x: g * (cardW + gapX), y: ((i + 0.5) * height) / count - h / 2, h, g });
+          const y = ((i + 0.5) * height) / count - h / 2;
+          pos.set(n, { x: g * (cardW + gapX), y, mid: y, lo: (i * height) / count, hi: ((i + 1) * height) / count, h, g });
         }
       }
 
@@ -247,7 +271,7 @@
         if (!card) { card = makeCard(n); cards.set(n, card); fresh.push([card, p]); }
         list.append(card);                                      // pořadí v HTML = pořadí generací (čtečky, klávesa Tab)
         const c = nodes.get(n);
-        card.style.width = `${cardW}px`; card.style.height = `${p.h}px`;
+        card.style.width = `${p.g === span ? lastW : cardW}px`; card.style.height = `${p.h}px`;
         card.classList.toggle('is-root', p.g === 0);
         card.classList.toggle('is-last', p.g === span);
         if (!c.unk) {
@@ -270,19 +294,45 @@
       if (fresh.length) void stage.offsetWidth;                  // vynutí výchozí polohu, aby se přechod přehrál
       for (const [card, p] of fresh) { card.classList.remove('is-new'); card.style.transform = `translate(${p.x}px, ${p.y}px)`; }
 
+      state.view = { pos, tall, cardW, gapX, width, height };
       drawLinks(pos, cardW, gapX, width, height, animate);
       state.pinned = null; highlight(null);
       drawTop(root, span);
+      const shown = `${state.root}/${span}`;
+      if (shown !== state.shown) { state.shown = shown; scroller.scrollTop = padTop() + (height - scroller.clientHeight) / 2; } // začínáme uprostřed
+      follow();
     }
 
+    /* Vysoký strom: každá karta se drží uprostřed viditelné části své větve, takže při posouvání
+       je pořád vidět celá cesta od koťátka až k poslední generaci. */
+    const padTop = () => parseFloat(getComputedStyle(scroller).paddingTop);
+    function follow() {
+      const { pos, tall, cardW, gapX, width, height } = state.view;
+      if (!tall) return;
+      const from = scroller.scrollTop - padTop(), to = from + scroller.clientHeight;
+      let moved = false;
+      for (const [n, p] of pos) {
+        const a = Math.max(p.lo, from), b = Math.min(p.hi, to);
+        const mid = a < b ? (a + b) / 2 : p.hi <= from ? p.hi : p.lo;
+        const y = Math.max(p.lo, Math.min(p.hi - p.h, mid - p.h / 2));
+        if (Math.abs(y - p.y) < 0.5) continue;
+        p.y = y; moved = true;
+        cards.get(n).style.transform = `translate(${p.x}px, ${y}px)`;
+      }
+      if (moved) drawLinks(pos, cardW, gapX, width, height, false, from - 200, to + 200);
+    }
+    let frame = 0;
+    scroller.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; follow(); }); }, { passive: true });
+
     /* Spojnice: z karty vpravo ven, svisle k otci (nahoru) a matce (dolů) */
-    function drawLinks(pos, cardW, gapX, width, height, animate) {
+    function drawLinks(pos, cardW, gapX, width, height, animate, from = -Infinity, to = Infinity) {
       links.setAttribute('width', width); links.setAttribute('height', height); links.setAttribute('viewBox', `0 0 ${width} ${height}`);
       const d = { m: '', f: '' };                                // k otci modrá, k matce růžová
       for (const [n, p] of pos) {
         if (p.g === 0) continue;
         const child = pos.get(n >> 1);
         const x1 = child.x + cardW, y1 = child.y + child.h / 2, x2 = p.x, y2 = p.y + p.h / 2;
+        if (Math.max(y1, y2) < from || Math.min(y1, y2) > to) continue; // mimo viditelnou část
         const mx = x1 + gapX / 2, dir = Math.sign(y2 - y1), r = Math.min(8, Math.abs(y2 - y1) / 2);
         d[n % 2 ? 'f' : 'm'] += `M${x1} ${y1}H${mx - r}Q${mx} ${y1} ${mx} ${y1 + dir * r}V${y2 - dir * r}Q${mx} ${y2} ${mx + r} ${y2}H${x2}`;
       }
@@ -310,7 +360,8 @@
       const side = pathOf(root.n)[1];
       bSire.setAttribute('aria-pressed', String(side === 2)); bDam.setAttribute('aria-pressed', String(side === 3));
       bSire.disabled = !known(2); bDam.disabled = !known(3);
-      options().forEach((g, i) => { swBtns[i].textContent = g; swBtns[i].setAttribute('aria-pressed', String(state.gens === g)); swBtns[i].setAttribute('aria-label', `${T.gens}: ${g}`); });
+      const most = Math.min(maxGen - root.gen, root.depth || 1);  // u staršího předka zbývá generací méně
+      swBtns.forEach((b, k) => { const g = k + 2; b.disabled = g > most && g !== state.gens; b.setAttribute('aria-pressed', String(state.gens === g)); });
     }
 
     /* ---------- pohyb stromem ---------- */
@@ -331,7 +382,9 @@
     }
     // dorovná stránku, jen když cílová karta není vidět
     function reveal(card) {
-      const y = parseFloat(card.style.transform.split(',')[1]) + stage.getBoundingClientRect().top;
+      const p = state.view.pos.get(+card.dataset.n);
+      if (state.view.tall) { scroller.scrollTop = p.mid + p.h / 2 + padTop() - scroller.clientHeight / 2; follow(); }
+      const y = p.y + stage.getBoundingClientRect().top;
       const h = window.innerHeight;
       if (y < 100 || y + 90 > h) window.scrollBy({ top: y - h / 2, behavior: 'smooth' });
       const x = parseFloat(card.style.transform.slice(10));
@@ -363,6 +416,25 @@
         for (const [n, k] of cards) { const d = k.querySelector('.pg-dup'); if (d) d.setAttribute('aria-pressed', String(!!state.pinned && nodes.get(n).key === state.pinned)); }
       } else if (card.classList.contains('can-open')) go(c.n);
     });
+
+    /* ---------- posouvání velkého stromu tažením myší ---------- */
+    let drag = null, dragged = false;
+    scroller.addEventListener('pointerdown', (e) => {
+      dragged = false;
+      if (e.pointerType !== 'mouse' || e.button || e.offsetX > scroller.clientWidth && e.target === scroller) return;
+      drag = { x: e.clientX, y: e.clientY, left: scroller.scrollLeft, top: scroller.scrollTop };
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      if (!(e.buttons & 1)) { drag = null; scroller.classList.remove('is-dragged'); return; }
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!dragged && Math.hypot(dx, dy) < 6) return;
+      dragged = true; scroller.classList.add('is-dragged');
+      scroller.scrollLeft = drag.left - dx; scroller.scrollTop = drag.top - dy;
+    });
+    window.addEventListener('pointerup', () => { drag = null; scroller.classList.remove('is-dragged'); });
+    scroller.addEventListener('click', (e) => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true); // konec tažení není kliknutí na kočku
+    scroller.addEventListener('dragstart', (e) => e.preventDefault());
 
     /* ---------- hledání ve všech generacích ---------- */
     const byCat = new Map();                                    // jedna kočka → všechna místa, kde v rodokmenu je
@@ -417,7 +489,6 @@
     bHome.addEventListener('click', () => go(1));
     bSire.addEventListener('click', () => go(2));
     bDam.addEventListener('click', () => go(3));
-    swBtns.forEach((b, i) => b.addEventListener('click', () => { const g = options()[i]; const up = g > state.gens; state.gens = g; render({ deeper: up }); }));
     // jiné kotvy na stránce (např. #fotky) stromem nehýbou
     window.addEventListener('popstate', () => { if (!location.hash || location.hash.startsWith('#predek-')) go(fromHash(), { push: false }); });
 

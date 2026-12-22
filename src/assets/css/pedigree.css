@@ -40,7 +40,7 @@
 button.pg-crumb { color: var(--pg-silver); text-decoration: underline; text-decoration-color: rgba(200, 216, 234, .35); text-underline-offset: 4px; }
 button.pg-crumb:hover { background: var(--pg-field); color: #fff; }
 .pg-crumb[aria-current] { font-weight: 700; }
-.pg-range { flex: none; margin: 0; color: var(--pg-muted); font-variant-numeric: tabular-nums; }
+.pg-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- ovládací lišta ---------- */
 .pg-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 14px 22px; }
@@ -48,15 +48,22 @@ button.pg-crumb:hover { background: var(--pg-field); color: #fff; }
 .pg-btn, .pg-seg { min-height: 40px; border: 1px solid var(--pg-line-2); border-radius: 999px; background: var(--pg-field); font-weight: 600; transition: background .2s, border-color .2s; }
 .pg-btn { padding: 0 16px; }
 .pg-btn:hover, .pg-seg:hover { background: rgba(200, 216, 234, .16); border-color: rgba(200, 216, 234, .5); }
-.pg-btn--m::before, .pg-btn--f::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: var(--pg-m); }
-.pg-btn--f::before { background: var(--pg-f); }
+.pg-btn--m { --c: var(--pg-m); }
+.pg-btn--f { --c: var(--pg-f); }
+.pg-btn--line { display: inline-flex; align-items: center; text-align: left; gap: 12px; padding: 5px 20px 5px 6px; }
+.pg-face { flex: none; width: 52px; height: 52px; overflow: hidden; border: 2px solid var(--c); border-radius: 50%; background: #1b2536; box-shadow: 0 0 16px -1px color-mix(in srgb, var(--c) 75%, transparent); }
+.pg-face img, .pg-face svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pg-face svg { padding-top: 5px; fill: color-mix(in srgb, var(--c) 45%, #8a9bb3); }
 .pg-btn--m[aria-pressed='true'] { background: rgba(96, 165, 250, .22); border-color: var(--pg-m); }
 .pg-btn--f[aria-pressed='true'] { background: rgba(240, 143, 176, .2); border-color: var(--pg-f); }
 .pg-btn--main:not(:disabled), .pg-seg[aria-pressed='true'] { border-color: transparent; background: linear-gradient(180deg, #eef3f9, #cfdbe9 50%, #aabdd4); color: #0b0f17; }
 .pg-btn:disabled { background: transparent; border-color: var(--pg-line); color: #8c9bb0; cursor: default; }
 .pg-switch { display: flex; align-items: center; gap: 6px; }
 .pg-switch-label { margin-right: 4px; color: var(--pg-muted); }
-.pg-seg { width: 40px; font-weight: 700; }
+.pg-segs { display: flex; gap: 6px; }
+.pg-seg { width: 40px; padding: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pg-seg--few { display: none; }                                      /* 2 a 3 generace jen na telefonu */
+.pg-seg:disabled { background: transparent; border-color: var(--pg-line); color: #8c9bb0; cursor: default; }
 
 /* ---------- hledání ---------- */
 .pg-find { position: relative; flex: 1 1 260px; max-width: 420px; margin-left: auto; }
@@ -103,6 +110,15 @@ button.pg-crumb:hover { background: var(--pg-field); color: #fff; }
 .pg-photo { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--c); }
 .pg-card.can-open:hover { border-color: #fff; box-shadow: 0 0 30px 0 var(--c); }
 
+/* 6 a více generací: poslední sloupec jen se jmény na jeden řádek */
+.is-small .is-last { border-width: 1px; border-radius: 9px; box-shadow: 0 0 10px -3px color-mix(in srgb, var(--c) 70%, transparent); }
+.is-small .is-last .pg-main { padding: 0 46px 0 10px; }
+.is-small .is-last.can-open .pg-main { padding-right: 88px; }
+.is-small .is-last .pg-meta { display: none; }
+.is-small .is-last .pg-name { display: block; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
+.pg-scroll.is-tall { max-height: min(84vh, 960px); overflow: auto; cursor: grab; }
+.pg-scroll.is-dragged, .pg-scroll.is-dragged * { cursor: grabbing !important; user-select: none; }
+
 /* koťátko / aktuální předek */
 .pg-card.is-root { border: 2px solid var(--c); border-radius: 20px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 46px -6px var(--c); }
 .pg-card.is-root .pg-name { font-family: var(--font-display, Fraunces, Georgia, serif); font-size: 18px; font-weight: 600; line-height: 1.15; -webkit-line-clamp: 3; }
@@ -139,17 +155,21 @@ button.pg-crumb:hover { background: var(--pg-field); color: #fff; }
   .pg-crumbs { width: 100%; }
   .pg-crumbs ol { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .pg-crumb { padding-block: 9px; }
-  .pg-range { padding-left: 8px; }
   .pg-bar { padding: 12px 14px; }
   .pg-find { flex-basis: 100%; max-width: none; margin: 0; }
   .pg-input { height: 44px; font-size: 16px; }                      /* 16 px: iPhone při psaní nepřibližuje */
   .pg-btn, .pg-seg { min-height: 44px; }
-  .pg-seg { width: 44px; }
+  .pg-switch { flex-wrap: wrap; width: 100%; }
+  .pg-switch-label { width: 100%; }
+  .pg-segs { width: 100%; gap: 5px; }
+  .pg-seg, .pg-seg--few { display: block; flex: 1 1 0; width: auto; min-width: 0; max-width: 44px; min-height: 0; aspect-ratio: 1; }
   .pg-btn { flex: 1 1 40%; padding: 0 12px; }
+  .pg-btn--line { gap: 9px; padding: 5px 10px 5px 6px; }
   .pg-btn--main { flex-basis: 100%; }
   .pg-group { width: 100%; }
   .pg-at { min-height: 38px; }
   .pg-scroll { padding: 12px 14px 20px; }
+  .pg-scroll.is-tall { max-height: 72vh; }
   .pg-results { width: 100%; }
   .pg-main { gap: 9px; padding-inline: 10px; }
   .pg-photo { width: 40px; height: 40px; }

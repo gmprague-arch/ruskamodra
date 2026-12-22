@@ -322,6 +322,7 @@ export default {
     mainVideoTitle: 'The whole litter in one video',
     bonusVideoTitle: (L) => `Kittens of litter ${L}`,
     factVideos: 'Videos',
+    parentBorn: (d) => `born ${d}`,
     factBorn: 'Born',
     sexes: (m, f) => [m && `${m} ${m === 1 ? 'boy' : 'boys'}`, f && `${f} ${f === 1 ? 'girl' : 'girls'}`].filter(Boolean).join(', '),
     weightsTitle: 'How the kittens gained weight',
