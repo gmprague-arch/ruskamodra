@@ -602,6 +602,9 @@ p { text-wrap: pretty; }
   transform: translateY(150%); transition: transform .4s var(--ease);
 }
 .sticky-cta span { font-size: .9rem; font-weight: 600; }
+.sticky-cta .btn { flex: none; }
+/* dlouhé popisky tlačítek (němčina) se na úzkém mobilu zalomí */
+@media (max-width: 420px) { main .btn { white-space: normal; text-align: center; } }
 .sticky-cta.is-visible { transform: none; }
 @media (max-width: 760px) { .sticky-cta { display: flex; } body { padding-bottom: 5rem; } }
 
