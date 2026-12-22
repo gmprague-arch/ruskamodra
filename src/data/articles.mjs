@@ -250,9 +250,9 @@ export const articles = [
     blocks: [
       { p: 'Alexander, Amos, Cliff, Cathleen a mnozí další jsou šťastně usazeni v milujících rodinách po celé České republice. Fotky od nových majitelů najdete u jednotlivých {{page:litters|vrhů}}.' },
       { h2: 'Alexander Vamiron, CZ' },
-      { p: `Vrh A · 2017 · syn Vanessy · otec CH Pyotr, DE · ${ext('https://www.instagram.com/explore/tags/alexandervamiron/', 'Fotky na Instagramu #alexandervamiron')}` },
+      { p: `Vrh A · 2017 · syn Vanessy · otec CH Czar Pyotr von Rhiannon, DE · ${ext('https://www.instagram.com/explore/tags/alexandervamiron/', 'Fotky na Instagramu #alexandervamiron')}` },
       { h2: 'Amos Vamiron, CZ' },
-      { p: `Vrh A · 2017 · syn Vanessy · otec CH Pyotr, DE · ${ext('https://www.instagram.com/explore/tags/amosvamiron/', 'Fotky na Instagramu #amosvamiron')}` },
+      { p: `Vrh A · 2017 · syn Vanessy · otec CH Czar Pyotr von Rhiannon, DE · ${ext('https://www.instagram.com/explore/tags/amosvamiron/', 'Fotky na Instagramu #amosvamiron')}` },
       { h2: 'Cliff Vamiron, CZ' },
       { p: `Vrh C · 2018 · syn Adele · otec IC Benjamin, CZ · ${ext('https://www.instagram.com/explore/tags/cliffvamiron/', 'Fotky na Instagramu #cliffvamiron')}` },
       { h2: 'Cathleen Vamiron, CZ' },

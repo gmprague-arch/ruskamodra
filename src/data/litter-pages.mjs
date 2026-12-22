@@ -5,7 +5,7 @@ export const litterPages = [
   "letter": "A",
   "born": "2017-02-10",
   "mother": "Vanessa",
-  "father": "CH Pyotr, DE",
+  "father": "CH Czar Pyotr von Rhiannon, DE",
   "story": [
    "Původní termín porodu jsme napočítali 8.2.2017, ale příroda si to přesunula až na čtvrtek 9.2.2017. Bylo 23:00, kdy Vanesska začínala mít mírné stahy a byla neklidná a bylo jasné, že den „D“ je tady. Kolem 23:30 se přesunula do ložnice a uvelebila se do postele mezi nás na deku. Do 30 min praskla plodová voda a Vanessa začala přemýšlet, kde bude rodit.",
    "Z papírové porodnice (velká papírová krabice) se dle našeho očekávání přemístila ke skříni (často skříň otvírala a líbilo se jí tam, tak jsme připravili i tuto možnost porodního místa) a než se před skříní 100% rozhodla, že tam, začala rodit na podlaze. K našemu překvapení vůbec nemňoukala a než se řeklo raz-dva, bylo první kotě na světě 0:05 (10.2.2017).",
@@ -917,7 +917,7 @@ export const litterPages = [
   "letter": "B",
   "born": "2018-01-03",
   "mother": "Vanessa",
-  "father": "CH Pyotr, DE",
+  "father": "CH Czar Pyotr von Rhiannon, DE",
   "story": [
    "Ruská modrá koťátka s PP jsou na světě. Je pro nás velkým potěšením, že dne 3.1.2018 Vanesska přivedla na svět čtyři zdravá koťátka vrhu \"B\". Porod proběhl bez komplikací a v plné režii Vanessky. Koťátka i Vanesska byla prohlédnuta veterinárním lékařem, ten potvrdil 3 kocourky a 1 kočičku. Pro první vrh „A“ si Vanesska vybrala skříň, kterou si už předem vybrala (měla připravenou porodní papírovou krabici).",
    "Všechna koťátka z tohoto vrhu už mají své majitele."
@@ -2226,7 +2226,7 @@ export const litterPages = [
   "letter": "D",
   "born": "2019-02-10",
   "mother": "Vanessa",
-  "father": "CH Pyotr, DE",
+  "father": "CH Czar Pyotr von Rhiannon, DE",
   "story": [
    "Přesně před dvěma lety 10.2.2017 vyvedla na svět Vanesska svůj první vrh, konkrétně: Alexandra, Amose a Adelku. 10.2.2019 se Vanessce narodila opět tři koťátka vrhu D. Vanesska a koťátka jsou v pořádku. Jsou to dvě holčičky a jeden kluk (to nám potvrdila i paní veterinářka)."
   ],

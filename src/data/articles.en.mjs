@@ -216,9 +216,9 @@ export default {
     blocks: [
       { p: 'Alexander, Amos, Cliff, Cathleen and many others are happily settled with loving families across the Czech Republic. Photos from the new owners can be found on the individual {{page:litters|litter pages}}.' },
       { h2: 'Alexander Vamiron, CZ' },
-      { p: `Litter A · 2017 · Vanessa’s son · sire CH Pyotr, DE · ${ext('https://www.instagram.com/explore/tags/alexandervamiron/', 'Photos on Instagram #alexandervamiron')}` },
+      { p: `Litter A · 2017 · Vanessa’s son · sire CH Czar Pyotr von Rhiannon, DE · ${ext('https://www.instagram.com/explore/tags/alexandervamiron/', 'Photos on Instagram #alexandervamiron')}` },
       { h2: 'Amos Vamiron, CZ' },
-      { p: `Litter A · 2017 · Vanessa’s son · sire CH Pyotr, DE · ${ext('https://www.instagram.com/explore/tags/amosvamiron/', 'Photos on Instagram #amosvamiron')}` },
+      { p: `Litter A · 2017 · Vanessa’s son · sire CH Czar Pyotr von Rhiannon, DE · ${ext('https://www.instagram.com/explore/tags/amosvamiron/', 'Photos on Instagram #amosvamiron')}` },
       { h2: 'Cliff Vamiron, CZ' },
       { p: `Litter C · 2018 · Adele’s son · sire IC Benjamin, CZ · ${ext('https://www.instagram.com/explore/tags/cliffvamiron/', 'Photos on Instagram #cliffvamiron')}` },
       { h2: 'Cathleen Vamiron, CZ' },

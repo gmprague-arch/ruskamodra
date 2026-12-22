@@ -17,8 +17,8 @@ export const females = new Set(['Adele', 'Bella Mia', 'Cathleen', 'Cindy', 'Doro
 
 // Kulaté portréty v kartách: public/img/rodokmen-<koťátko>.jpg a fotky rodičů (číslo předka → soubor)
 // 3 = matka, 7 = babička z matčiny strany. Koťátko bez fotky má siluetu kočky.
-const VANESSA = '/img/rodokmen-vanessa.jpg', ADELE = '/img/rodokmen-adele.jpg';
-const photosOf = (mother) => (mother === 'Vanessa' ? { 3: VANESSA } : { 3: ADELE, 7: VANESSA });
+const VANESSA = '/img/rodokmen-vanessa.jpg', ADELE = '/img/rodokmen-adele.jpg', PYOTR = '/img/rodokmen-ch-czar-pyotr-von-rhiannon-de.jpg';
+const photosOf = (mother) => (mother === 'Vanessa' ? { 2: PYOTR, 3: VANESSA } : { 3: ADELE, 6: PYOTR, 7: VANESSA });
 
 export const kittenSlug = (name) => name.toLowerCase().replace(/[^a-z]+/g, '-');
 

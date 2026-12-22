@@ -5,12 +5,10 @@ import { existsSync, readFileSync } from 'node:fs';
 // podle EXIF), výška výřezu se dopočítá z formátu. Výřez je volený tak, aby kočce nic nechybělo.
 // Formáty: '4x5' na výšku, '3x2' na šířku, '1x1' čtverec. 'cela' = celá fotka beze změny,
 // když by se kočka do žádného z formátů nevešla celá.
-// avatar = kolečko na kartě koťátka a v rodokmenu: [soubor, x, y, šířka], vždy čtverec.
 export const kittenPhotos = {
   A: {
     Adele: {
       dir: 'Adele',
-      avatar: ['20250712_114342.jpg', 0, 0.2, 1],
       photos: [
         ['20230609_093852.jpg', '1x1', 0.14, 0, 0.75],
         ['20230702_165658.jpg', '1x1', 0, 0, 1],
@@ -33,7 +31,6 @@ export const kittenPhotos = {
     },
     Alexander: {
       dir: 'ALEXANDER',
-      avatar: ['20181005_200918.jpg', 0.17, 0, 0.642],
       photos: [
         ['18837023_115114159075974_1786610425764209327_o.jpg', '3x2', 0.1, 0, 0.84375],
         ['19264696_125088371411886_5009091955667499111_o.jpg', '4x5', 0, 0.08, 1],
@@ -57,7 +54,6 @@ export const kittenPhotos = {
     },
     Amos: {
       dir: 'AMOS',
-      avatar: ['IMG_20170513_181246_01.jpg', 0.2513, 0.0384, 0.5291],
       photos: [
         ['IMG_20170513_163152.jpg', '1x1', 0.12, 0.1, 0.8],
         ['IMG_20170513_181246_01.jpg', '1x1', 0.2, 0.035, 0.72],
@@ -73,6 +69,20 @@ export const kittenPhotos = {
       ],
     },
   },
+};
+
+// Kolečka na kartách a v rodokmenu: celá hlava i s ušima a kousek těla.
+// Soubor public/img/rodokmen-<klíč>.jpg vznikne z [soubor, střed x, střed y, poloměr], v pixelech fotky.
+// Cesta 'src/…' je v repozitáři, ostatní ve složce VRHY FOTO. Když kruh přesáhne horní okraj (Vanessa),
+// dokreslí se nahoře pozadí z krajní řady pixelů; hodí se jen pro jednobarevné pozadí.
+export const circles = {
+  adele: ['A/Adele/20250712_114342.jpg', 1110, 1850, 1040],
+  alexander: ['A/ALEXANDER/20181005_200918.jpg', 1850, 800, 590],
+  amos: ['A/AMOS/IMG_20170513_181246_01.jpg', 1450, 650, 505],
+  cathleen: ['src/images-src/domov-cathleen-3.jpg', 355, 250, 245],
+  cliff: ['src/images-src/domov-cliff-3.jpg', 372, 370, 370],
+  vanessa: ['src/images-src/ruska-modra-portret.jpg', 830, 310, 385],
+  'ch-czar-pyotr-von-rhiannon-de': ['CH Pyotr.jpg', 1090, 270, 270],
 };
 
 // Hotové fotky koťátka pro jeho stránku (seznam vytváří scripts/kitten-photos.mjs)

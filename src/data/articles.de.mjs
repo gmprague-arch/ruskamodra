@@ -216,9 +216,9 @@ export default {
     blocks: [
       { p: 'Alexander, Amos, Cliff, Cathleen und viele andere leben glücklich in liebevollen Familien in ganz Tschechien. Fotos der neuen Besitzer finden Sie auf den Seiten der einzelnen {{page:litters|Würfe}}.' },
       { h2: 'Alexander Vamiron, CZ' },
-      { p: `Wurf A · 2017 · Sohn von Vanessa · Vater CH Pyotr, DE · ${ext('https://www.instagram.com/explore/tags/alexandervamiron/', 'Fotos auf Instagram #alexandervamiron')}` },
+      { p: `Wurf A · 2017 · Sohn von Vanessa · Vater CH Czar Pyotr von Rhiannon, DE · ${ext('https://www.instagram.com/explore/tags/alexandervamiron/', 'Fotos auf Instagram #alexandervamiron')}` },
       { h2: 'Amos Vamiron, CZ' },
-      { p: `Wurf A · 2017 · Sohn von Vanessa · Vater CH Pyotr, DE · ${ext('https://www.instagram.com/explore/tags/amosvamiron/', 'Fotos auf Instagram #amosvamiron')}` },
+      { p: `Wurf A · 2017 · Sohn von Vanessa · Vater CH Czar Pyotr von Rhiannon, DE · ${ext('https://www.instagram.com/explore/tags/amosvamiron/', 'Fotos auf Instagram #amosvamiron')}` },
       { h2: 'Cliff Vamiron, CZ' },
       { p: `Wurf C · 2018 · Sohn von Adele · Vater IC Benjamin, CZ · ${ext('https://www.instagram.com/explore/tags/cliffvamiron/', 'Fotos auf Instagram #cliffvamiron')}` },
       { h2: 'Cathleen Vamiron, CZ' },

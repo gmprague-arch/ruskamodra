@@ -3,7 +3,7 @@
 //  Vstup:  složka <kam ukážete>/<vrh>/<koťátko>/ s původními fotkami (nemění se) + výřezy v src/data/kitten-photos.mjs
 //  Výstup: public/foto/vrh-<x>/<koťátko>-vamiron-<NN>.jpg          – velká fotka, nejvýš Full HD (1920 px delší strana)
 //          public/foto/vrh-<x>/nahled/<koťátko>-vamiron-<NN>-<výška>.webp – malé náhledy do galerie
-//          public/img/rodokmen-<koťátko>.jpg                       – kolečko 480×480
+//          public/img/rodokmen-<kočka>.jpg                         – kolečko 480×480 (koťata i rodiče)
 //          data/kitten-photos.json                                 – seznam pro build
 //  Fotky se nikdy nezvětšují a EXIF (datum, GPS) se odstraňuje.
 // =============================================================
@@ -11,7 +11,7 @@ import sharp from 'sharp';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { kittenPhotos } from '../src/data/kitten-photos.mjs';
+import { kittenPhotos, circles } from '../src/data/kitten-photos.mjs';
 
 const SRC = process.argv[2];
 if (!SRC) { console.error('Použití: npm run fotky -- "<složka VRHY FOTO>"'); process.exit(1); }
@@ -38,7 +38,7 @@ for (const [letter, kittens] of Object.entries(kittenPhotos)) {
   await rm(out, { recursive: true, force: true });
   await mkdir(join(out, 'nahled'), { recursive: true });
   manifest[letter] = {};
-  for (const [name, { dir, avatar, photos }] of Object.entries(kittens)) {
+  for (const [name, { dir, photos }] of Object.entries(kittens)) {
     const slug = slugOf(name);
     manifest[letter][name] = await Promise.all(photos.map(async ([file, format, x, y, w], i) => {
       const src = join(SRC, letter, dir, file);
@@ -53,12 +53,17 @@ for (const [letter, kittens] of Object.entries(kittenPhotos)) {
       }));
       return { file: `${base}.jpg`, w: big.width, h: big.height, format, thumbs };
     }));
-    if (avatar) {
-      const [file, x, y, w] = avatar;
-      const src = join(SRC, letter, dir, file);
-      await sharp(src).autoOrient().extract(await region(src, 1, x, y, w)).resize(AVATAR, AVATAR).jpeg({ quality: 82, mozjpeg: true }).toFile(`public/img/rodokmen-${slug}.jpg`);
-    }
     console.log(`✔ vrh ${letter} · ${name}: ${photos.length} fotek`);
   }
 }
+for (const [key, [file, cx, cy, r]] of Object.entries(circles)) {
+  const src = file.startsWith('src/') ? file : join(SRC, file);
+  if (!existsSync(src)) { console.log(`– kolečko ${key}: fotka není k dispozici, beze změny`); continue; }
+  const top = Math.max(0, r - cy), m = (await sharp(src).metadata()).autoOrient;
+  if (cx < r || cx + r > m.width || cy + r > m.height) throw new Error(`kolečko ${key}: kruh přesahuje okraj fotky`);
+  const extended = await sharp(src).autoOrient().extend({ top, extendWith: 'copy' }).toBuffer();
+  await sharp(extended).extract({ left: cx - r, top: cy - r + top, width: 2 * r, height: 2 * r })
+    .resize(AVATAR, AVATAR).jpeg({ quality: 82, mozjpeg: true }).toFile(`public/img/rodokmen-${key}.jpg`);
+}
+console.log(`✔ koleček: ${Object.keys(circles).length}`);
 await writeFile(MANIFEST, `${JSON.stringify(manifest, null, 1)}\n`);
