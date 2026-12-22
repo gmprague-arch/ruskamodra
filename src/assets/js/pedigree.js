@@ -34,6 +34,7 @@
       gen: (g) => `${g}. generace`, kitten: 'Koťátko', sireLine: 'otcova linie', damLine: 'matčina linie', s: 'otec', d: 'matka',
       unknown: 'Neznámý předek', deeper: (n) => (n === 1 ? 'Je známá ještě 1 další generace' : n < 5 ? `Jsou známy ještě ${n} další generace` : `Je známo ještě ${n} dalších generací`),
       open: 'zobrazit předky', end: 'předci nejsou známi', same: (n) => `V zobrazené části je ${n}×. Zvýraznit všechny výskyty.`, others: (n) => `a ještě ${n}×`,
+      left: 'O generaci zpět', right: 'O generaci dál', up: 'Posunout nahoru', down: 'Posunout dolů', full: 'Celá obrazovka', close: 'Zavřít celou obrazovku',
     },
     en: {
       region: 'Interactive pedigree', path: 'Path through the pedigree', range: (a, b, m) => (a === b ? `Showing generation ${a} of ${m}` : `Showing generations ${a}–${b} of ${m}`),
@@ -43,6 +44,7 @@
       gen: (g) => `Generation ${g}`, kitten: 'Kitten', sireLine: 'sire’s line', damLine: 'dam’s line', s: 'sire', d: 'dam',
       unknown: 'Unknown ancestor', deeper: (n) => `${n} more ${n === 1 ? 'generation' : 'generations'} on record`,
       open: 'show ancestors', end: 'ancestors unknown', same: (n) => `Appears ${n}× in this view. Highlight every occurrence.`, others: (n) => `and ${n} more`,
+      left: 'One generation back', right: 'One generation further', up: 'Scroll up', down: 'Scroll down', full: 'Full screen', close: 'Close full screen',
     },
     de: {
       region: 'Interaktiver Stammbaum', path: 'Pfad durch den Stammbaum', range: (a, b, m) => (a === b ? `Generation ${a} von ${m}` : `Generationen ${a}–${b} von ${m}`),
@@ -52,6 +54,7 @@
       gen: (g) => `${g}. Generation`, kitten: 'Kitten', sireLine: 'Linie des Vaters', damLine: 'Linie der Mutter', s: 'Vater', d: 'Mutter',
       unknown: 'Unbekannter Ahne', deeper: (n) => (n === 1 ? 'Noch 1 weitere Generation bekannt' : `Noch ${n} weitere Generationen bekannt`),
       open: 'Ahnen anzeigen', end: 'Ahnen unbekannt', same: (n) => `Kommt in dieser Ansicht ${n}× vor. Alle hervorheben.`, others: (n) => `und noch ${n}×`,
+      left: 'Eine Generation zurück', right: 'Eine Generation weiter', up: 'Nach oben', down: 'Nach unten', full: 'Vollbild', close: 'Vollbild schließen',
     },
   };
   const T = TEXTS[(document.documentElement.lang || 'cs').slice(0, 2)] || TEXTS.cs;
@@ -177,7 +180,28 @@
     const links = svgEl('svg', { class: 'pg-links', 'aria-hidden': 'true' });
     const list = el('div', 'pg-cards'); list.setAttribute('role', 'list');
     stage.append(links, list); scroller.append(stage);
-    box.append(top, bar, scroller);
+    // nad stromem: druhý široký posuvník a popisky generací, obojí se hýbe se stromem
+    const rail = el('div', 'pg-rail'); rail.tabIndex = -1; rail.setAttribute('aria-hidden', 'true');
+    const railIn = el('div'); rail.append(railIn);
+    const heads = el('div', 'pg-heads'); heads.setAttribute('aria-hidden', 'true');
+    const headsIn = el('div', 'pg-heads-in'); heads.append(headsIn);
+    // šipky přes okraje stromu; ukážou se, jen když je tím směrem co posouvat
+    const view = el('div', 'pg-view');
+    const arrow = (dir) => {
+      const hold = el('div', `pg-arrow pg-arrow--${dir}`), b = button('pg-arrow-btn');
+      const svg = svgEl('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }); svg.append(svgEl('path', { d: 'M9 5l7 7-7 7' }));
+      b.append(svg); b.title = T[dir]; b.setAttribute('aria-label', T[dir]);
+      hold.append(b); hold.hidden = true;
+      return hold;
+    };
+    const arrows = { left: arrow('left'), right: arrow('right'), up: arrow('up'), down: arrow('down') };
+    view.append(scroller, ...Object.values(arrows));
+    const bFull = button('pg-btn pg-btn--full');
+    const bFullText = el('span', '', T.full);
+    const fullIcon = svgEl('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }); fullIcon.append(svgEl('path', { d: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5' }));
+    bFull.append(fullIcon, bFullText);
+    top.append(bFull);
+    box.append(top, bar, rail, heads, view);
 
     /* ---------- karta kočky ---------- */
     function badges(c, into) {
@@ -231,7 +255,7 @@
       const avail = scroller.clientWidth - 2 * parseFloat(getComputedStyle(scroller).paddingLeft);
       const cardW = Math.max(small ? 196 : narrow ? 172 : 164, Math.min(262, Math.floor((avail - gapX * span) / (span + 1))));
       const height = Math.max(2 ** span * (leafH + gapY) - gapY, rootH);
-      const tall = height > 1150;                                                 // vysoký strom se posouvá uvnitř rámu, ovládání zůstává na očích
+      const tall = height > (state.full ? view.clientHeight - 54 : 1150);                                                 // vysoký strom se posouvá uvnitř rámu, ovládání zůstává na očích
       if (tall) animate = false;
       const lastW = small ? Math.max(cardW, 300) : cardW;                         // jméno na jednom řádku potřebuje širší kartu
       const width = span * (cardW + gapX) + lastW;
@@ -295,12 +319,14 @@
       for (const [card, p] of fresh) { card.classList.remove('is-new'); card.style.transform = `translate(${p.x}px, ${p.y}px)`; }
 
       state.view = { pos, tall, cardW, gapX, width, height };
+      drawHeads(root, span, cardW, gapX, lastW);
       drawLinks(pos, cardW, gapX, width, height, animate);
       state.pinned = null; highlight(null);
       drawTop(root, span);
       const shown = `${state.root}/${span}`;
       if (shown !== state.shown) { state.shown = shown; scroller.scrollTop = padTop() + (height - scroller.clientHeight) / 2; } // začínáme uprostřed
       follow();
+      syncBars();
     }
 
     /* Vysoký strom: každá karta se drží uprostřed viditelné části své větve, takže při posouvání
@@ -322,7 +348,70 @@
       if (moved) drawLinks(pos, cardW, gapX, width, height, false, from - 200, to + 200);
     }
     let frame = 0;
-    scroller.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; follow(); }); }, { passive: true });
+    scroller.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; follow(); syncBars(); }); }, { passive: true });
+
+    /* ---------- posuvník nahoře, popisky generací a šipky ---------- */
+    function drawHeads(root, span, cardW, gapX, lastW) {
+      headsIn.replaceChildren(...Array.from({ length: span + 1 }, (_, g) => {
+        const h = el('span', 'pg-head', root.gen + g ? T.gen(root.gen + g) : T.kitten);
+        h.style.left = `${g * (cardW + gapX)}px`; h.style.width = `${g === span ? lastW : cardW}px`;
+        return h;
+      }));
+    }
+    let railAt = 0;                                             // poloha, kterou jsme posuvníku nastavili sami
+    function syncBars() {
+      const maxX = scroller.scrollWidth - scroller.clientWidth, maxY = state.view.tall ? scroller.scrollHeight - scroller.clientHeight : 0;
+      const x = scroller.scrollLeft, y = scroller.scrollTop;
+      box.classList.toggle('has-x', maxX > 2); box.classList.toggle('has-heads', maxX > 2 || maxY > 2);
+      arrows.left.hidden = x < 3; arrows.right.hidden = x > maxX - 3;
+      arrows.up.hidden = y < 3 || maxY < 3; arrows.down.hidden = y > maxY - 3;
+      railIn.style.width = `${rail.clientWidth + maxX}px`;
+      rail.scrollLeft = x; railAt = rail.scrollLeft;
+      headsIn.style.transform = `translateX(${stage.offsetLeft - x}px)`;
+    }
+    rail.addEventListener('scroll', () => { if (Math.abs(rail.scrollLeft - railAt) > 1) { railAt = rail.scrollLeft; scroller.scrollLeft = railAt; } });
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    // vlevo a vpravo o jednu generaci, nahoru a dolů o kus výšky okna
+    function step(dir, behavior = calm.matches ? 'auto' : 'smooth') {
+      const col = state.view.cardW + state.view.gapX, at = scroller.scrollLeft / col;
+      if (dir === 'left') scroller.scrollTo({ left: (Math.ceil(at - 0.05) - 1) * col, behavior });
+      if (dir === 'right') scroller.scrollTo({ left: (Math.floor(at + 0.05) + 1) * col, behavior });
+      if (dir === 'up' || dir === 'down') scroller.scrollBy({ top: (dir === 'up' ? -1 : 1) * scroller.clientHeight * 0.6, behavior });
+    }
+    for (const [dir, hold] of Object.entries(arrows)) {         // klepnutí = jeden krok, podržení = posouvá dál
+      const b = hold.firstChild;
+      let timer = 0, held = false;
+      const stop = () => { clearInterval(timer); timer = 0; };
+      b.addEventListener('pointerdown', (e) => { if (e.button) return; held = false; stop(); timer = setInterval(() => { held = true; if (hold.hidden) stop(); else step(dir); }, 420); });
+      for (const type of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(type, stop);
+      b.addEventListener('contextmenu', (e) => e.preventDefault()); // dlouhý stisk na mobilu
+      b.addEventListener('click', () => { if (!held) step(dir); held = false; });
+    }
+    scroller.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const { tall } = state.view, dir = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: tall && 'up', ArrowDown: tall && 'down' }[e.key];
+      if (dir && !arrows[dir].hidden) { e.preventDefault(); step(dir, e.repeat ? 'auto' : undefined); }
+      if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); scroller.scrollTo({ left: e.key === 'Home' ? 0 : scroller.scrollWidth, behavior: calm.matches ? 'auto' : 'smooth' }); }
+    });
+
+    /* ---------- celá obrazovka: strom přes celé okno (funguje i na iPhonu) ---------- */
+    function setFull(on) {
+      if (!!state.full === on || !box.showPopover) return;
+      state.full = on;
+      if (on) { box.popover = 'manual'; box.showPopover(); } else { box.hidePopover(); box.removeAttribute('popover'); }
+      box.classList.toggle('is-full', on);
+      document.documentElement.classList.toggle('pg-lock', on);
+      for (let e = box; e.parentElement && e !== document.body; e = e.parentElement) for (const o of e.parentElement.children) if (o !== e && !/^(SCRIPT|STYLE)$/.test(o.tagName)) o.inert = on; // Tab zůstane ve stromu
+      bFullText.textContent = on ? T.close : T.full;
+      fullIcon.firstChild.setAttribute('d', on ? 'M6 6l12 12M18 6L6 18' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5');
+      state.shown = null;
+      render({ animate: false });
+      bFull.focus({ preventScroll: true });
+      if (!on) box.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+    bFull.hidden = !box.showPopover;
+    bFull.addEventListener('click', () => setFull(!state.full));
+    box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.full && !e.defaultPrevented) setFull(false); });
 
     /* Spojnice: z karty vpravo ven, svisle k otci (nahoru) a matce (dolů) */
     function drawLinks(pos, cardW, gapX, width, height, animate, from = -Infinity, to = Infinity) {
@@ -479,7 +568,7 @@
     input.addEventListener('input', search);
     input.addEventListener('focus', () => { if (input.value && results.hidden) search(); });
     find.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { results.hidden = true; input.focus(); results.hidden = true; }
+      if (e.key === 'Escape' && !results.hidden) { e.preventDefault(); results.hidden = true; input.focus(); results.hidden = true; }
       if (e.key === 'Enter' && e.target === input) { const first = results.querySelector('.pg-at'); if (first) { e.preventDefault(); first.click(); } }
     });
     document.addEventListener('pointerdown', (e) => { if (!find.contains(e.target)) results.hidden = true; });
@@ -498,8 +587,12 @@
     state.root = fromHash();
     render({ animate: false });
     if (state.root > 1 && !window.scrollY) box.scrollIntoView(); // odkaz přímo na předka: strom je až pod fotkami
-    let last = scroller.clientWidth;
-    new ResizeObserver(() => { if (scroller.clientWidth !== last) { last = scroller.clientWidth; render({ animate: false }); } }).observe(scroller);
+    let lastW = scroller.clientWidth, lastH = scroller.clientHeight;
+    new ResizeObserver(() => {
+      const w = scroller.clientWidth, h = scroller.clientHeight, resized = w !== lastW || (state.full && h !== lastH);
+      lastW = w; lastH = h;
+      if (resized) render({ animate: false });
+    }).observe(scroller);
   }
 
   const start = () => document.querySelectorAll('table.pedigree').forEach(mount);

@@ -80,7 +80,7 @@ button.pg-crumb:hover { background: var(--pg-field); color: #fff; }
 .pg-at:hover { background: rgba(200, 216, 234, .2); border-color: var(--pg-silver); }
 
 /* ---------- strom ---------- */
-.pg-scroll { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; padding: 22px 24px 32px; scrollbar-color: #5b6c84 transparent; border-radius: 0 0 22px 22px; }
+.pg-scroll { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; padding: 22px 24px 32px; border-radius: 0 0 22px 22px; }
 .pg-stage { position: relative; margin-inline: auto; transition: height .45s var(--pg-ease); }
 .pg-links { position: absolute; inset: 0; overflow: visible; }
 .pg-links path { fill: none; stroke: var(--pg-m); stroke-width: 2; stroke-opacity: .9; filter: drop-shadow(0 0 5px var(--pg-m)); }
@@ -109,6 +109,50 @@ button.pg-crumb:hover { background: var(--pg-field); color: #fff; }
 .pg-badge { display: inline-block; padding: 1px 6px; border-radius: 6px; background: linear-gradient(180deg, #e6eef7, #b7c8dc); color: #142031; font-family: var(--font, Inter, system-ui, sans-serif); font-size: 10px; font-weight: 750; line-height: 13px; letter-spacing: .02em; vertical-align: 1px; white-space: nowrap; }
 .pg-photo { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--c); }
 .pg-card.can-open:hover { border-color: #fff; box-shadow: 0 0 30px 0 var(--c); }
+
+/* ---------- posouvání velkého stromu: šipky, široké posuvníky, popisky generací ---------- */
+.pg { scroll-margin-top: 90px; }
+.pg-view { position: relative; }
+.pg-arrow { position: absolute; z-index: 5; pointer-events: none; }
+.pg-arrow--left, .pg-arrow--right { top: 0; bottom: 0; padding-block: 24px; }
+.pg-arrow--left { left: 10px; }
+.pg-arrow--right { right: 24px; }
+.pg-arrow--left .pg-arrow-btn, .pg-arrow--right .pg-arrow-btn { position: sticky; top: 50vh; }
+.pg-arrow--up, .pg-arrow--down { left: 50%; translate: -50% 0; }
+.pg-arrow--up { top: 10px; }
+.pg-arrow--down { bottom: 26px; }
+.pg-arrow-btn { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 1px solid rgba(255, 255, 255, .5); border-radius: 50%; background: linear-gradient(180deg, #eef3f9, #cfdbe9 50%, #aabdd4); color: #0b0f17; box-shadow: 0 6px 22px rgba(0, 0, 0, .55); pointer-events: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: scale .2s var(--pg-ease), filter .2s; }
+.pg-arrow-btn:hover { scale: 1.08; filter: brightness(1.08); }
+.pg-arrow-btn svg, .pg-btn--full svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pg-arrow--left svg { rotate: 180deg; }
+.pg-arrow--up svg { rotate: -90deg; }
+.pg-arrow--down svg { rotate: 90deg; }
+.pg-btn--full { display: inline-flex; flex: none; align-items: center; gap: 8px; }
+.pg-btn--full svg { width: 18px; height: 18px; stroke-width: 2.2; }
+
+.pg-rail { display: none; overflow-x: scroll; overflow-y: hidden; margin: 0 22px; }
+.pg-rail > div { height: 1px; }
+.has-x .pg-rail { display: block; }
+.pg-heads { display: none; overflow: hidden; margin-top: 8px; border-block: 1px solid var(--pg-line); background: rgba(8, 12, 19, .3); }
+.has-heads .pg-heads { display: block; }
+.pg-heads-in { position: relative; height: 32px; }
+.pg-head { position: absolute; top: 0; overflow: hidden; color: var(--pg-silver); font-size: 12.5px; font-weight: 650; line-height: 32px; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.pg-rail, .pg-scroll { scrollbar-color: #8fa3bf rgba(8, 12, 19, .45); }
+@supports selector(::-webkit-scrollbar) {                              /* Chrome, Edge, Safari: širší posuvník */
+  .pg-rail, .pg-scroll { scrollbar-color: auto; }
+  .pg-rail::-webkit-scrollbar, .pg-scroll::-webkit-scrollbar { width: 18px; height: 18px; }
+  .pg-rail::-webkit-scrollbar-track, .pg-scroll::-webkit-scrollbar-track { border-radius: 999px; background: rgba(8, 12, 19, .45); }
+  .pg-rail::-webkit-scrollbar-thumb, .pg-scroll::-webkit-scrollbar-thumb { min-width: 60px; min-height: 60px; border: 3px solid transparent; border-radius: 999px; background: linear-gradient(#a9bbd2, #a9bbd2) padding-box; }
+  .pg-rail::-webkit-scrollbar-thumb:hover, .pg-scroll::-webkit-scrollbar-thumb:hover { background: linear-gradient(#e6eef7, #e6eef7) padding-box; }
+  .pg-scroll::-webkit-scrollbar-corner { background: transparent; }
+}
+@media (hover: none) { .has-x .pg-rail { display: none; } }             /* na dotyk stačí prst a šipky */
+
+/* celá obrazovka */
+.pg.is-full { position: fixed; inset: 0; display: flex; flex-direction: column; width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; }
+.pg.is-full .pg-view { flex: 1; min-height: 0; }
+.pg.is-full .pg-scroll { height: 100%; max-height: none; border-radius: 0; }
+.pg-lock { overflow: hidden; }
 
 /* 6 a více generací: poslední sloupec jen se jmény na jeden řádek */
 .is-small .is-last { border-width: 1px; border-radius: 9px; box-shadow: 0 0 10px -3px color-mix(in srgb, var(--c) 70%, transparent); }
@@ -151,8 +195,8 @@ button.pg-crumb:hover { background: var(--pg-field); color: #fff; }
 
 /* ---------- telefon a tablet ---------- */
 @media (max-width: 900px) {
-  .pg-top { flex-direction: column; align-items: flex-start; padding: 12px 14px 10px; }
-  .pg-crumbs { width: 100%; }
+  .pg-top { padding: 12px 14px 10px; }
+  .pg-crumbs { flex: 1; }
   .pg-crumbs ol { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .pg-crumb { padding-block: 9px; }
   .pg-bar { padding: 12px 14px; }
@@ -170,6 +214,11 @@ button.pg-crumb:hover { background: var(--pg-field); color: #fff; }
   .pg-at { min-height: 38px; }
   .pg-scroll { padding: 12px 14px 20px; }
   .pg-scroll.is-tall { max-height: 72vh; }
+  .pg-btn.pg-btn--full { flex: none; }
+  .pg-arrow-btn { width: 46px; height: 46px; }
+  .pg-arrow--left { left: 6px; }
+  .pg-arrow--right { right: 6px; }
+  .pg-arrow--down { bottom: 10px; }
   .pg-results { width: 100%; }
   .pg-main { gap: 9px; padding-inline: 10px; }
   .pg-photo { width: 40px; height: 40px; }
