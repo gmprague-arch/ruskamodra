@@ -7,6 +7,7 @@ import { catteries } from '../data/catteries.mjs';
 import { videos, promo, litters, extraPlaylists } from '../data/videos.mjs';
 import { gallery, instagramFallback } from '../data/gallery.mjs';
 import { litterPages } from '../data/litter-pages.mjs';
+import { photosFor } from '../data/kitten-photos.mjs';
 import { pedigrees, pedigreeOf, kittenPhoto, females } from '../data/pedigrees.mjs';
 import { articles, localArticle } from '../data/articles.mjs';
 import { trText, trStory } from '../i18n/data-tr.mjs';
@@ -334,6 +335,16 @@ const avatar = (name, alt, sex, extra = '') => {
 };
 const kittenAvatar = (k, c) => avatar(k.name, `${k.name} Vamiron, CZ`, c.sex, `<span class="${c.cls}" aria-hidden="true"></span>`);
 
+// galerie koťátka: fotky v řádku mají stejnou výšku (poměr stran drží třída foto--…), klik otevře velkou verzi
+const kittenGallery = (L, name, photos, t) => {
+  const base = `/foto/vrh-${L.toLowerCase()}/`;
+  return `<h3 class="homes-name" id="foto-${name.toLowerCase().replace(/[^a-z]+/g, '-')}">${esc(name)} Vamiron, CZ <span class="foto-count">${esc(t.litterPage.photosCount(photos.length))}</span></h3><ul class="foto-grid" role="list">${photos.map((p, i) => {
+    const alt = t.litterPage.photosAlt(name, i + 1);
+    const [s, b] = p.thumbs;
+    return `<li class="foto--${p.shape}"><button type="button" data-lightbox data-full="${base}${p.file}" data-w="${p.w}" data-h="${p.h}" data-alt="${esc(alt)}" data-download="${p.file}" aria-label="${esc(t.ui.openPhoto)}: ${esc(alt)}"><img src="${base}${b.file}" srcset="${base}${s.file} ${s.w}w, ${base}${b.file} ${b.w}w" sizes="(max-width: 760px) ${Math.round(150 * p.w / p.h)}px, ${Math.round(280 * p.w / p.h)}px" alt="${esc(alt)}" width="${b.w}" height="${b.h}" loading="lazy" decoding="async"></button></li>`;
+  }).join('')}</ul>`;
+};
+
 const litterPage = (L) => (lang, t) => {
   const i = litterPages.findIndex((x) => x.letter === L);
   const lp = litterPages[i];
@@ -341,7 +352,8 @@ const litterPage = (L) => (lang, t) => {
   const T = t.litterPage;
   const prev = litterPages[i - 1], next = litterPages[i + 1];
   const motherArticle = { Vanessa: 'vanessa-ruska-modra-kocka', Adele: 'adele-vamiron-ruska-modra-kocka' };
-  const homes = Object.entries(lp.homes || {});
+  const albums = lp.kittens.map((k) => [k.name, photosFor(L, k.name)]).filter(([, p]) => p.length);
+  const homes = albums.length ? [] : Object.entries(lp.homes || {});
   const kc = kittenColors(lp);
   return `
 <section class="page-hero page-hero--litter">
@@ -384,6 +396,10 @@ const litterPage = (L) => (lang, t) => {
   ${weightTable(lp, t, lang)}
 </div></section>
 <div class="container litter-rec">${recBar(t)}</div>
+${albums.length ? `<section class="section section--tight" aria-labelledby="f-title"><div class="container">
+  ${sectionHead('', T.photosTitle(L), T.photosLead, { id: 'f-title' })}
+  ${albums.map(([name, photos]) => kittenGallery(L, name, photos, t)).join('\n')}
+</div></section>${lightboxDialog(t, T.photosTitle(L))}` : ''}
 ${homes.length ? `<section class="section section--tight" aria-labelledby="h-title"><div class="container">
   ${sectionHead('', T.homesTitle, T.homesLead, { id: 'h-title' })}
   ${homes.map(([name, slug]) => `<h3 class="homes-name">${esc(name)} Vamiron, CZ</h3><ul class="homes" role="list">${[1, 2, 3, 4, 5].map((n) => {

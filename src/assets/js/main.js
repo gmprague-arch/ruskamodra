@@ -214,7 +214,7 @@
      obsahuje fotku, která se ještě stahuje, krátce se na ni počká, aby se vynořila
      rovnou i s fotkou. */
   const AUTO_REVEAL = [
-    '.section-head', '.grid > *', '.litters > li', '.gallery > li', '.ig-grid > li', '.homes > li',
+    '.section-head', '.grid > *', '.litters > li', '.gallery > li', '.ig-grid > li', '.homes > li', '.foto-grid > li',
     '.week-videos > li', '.article-grid > li', '.family-grid > li', '.faq > *', '.cat-card', '.cats-duo',
     'figure.chart', 'details.wtable', '.care-card', '.contact-bar', '.article-figure', '.prose > *',
     '.split > *', '.stack > .glass', '.coop', '.video-main', '.flags', '.litter-nav-inner > *', '.ig-actions',

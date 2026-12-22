@@ -64,6 +64,13 @@ a `pedigree.js` ji v prohlížeči nahradí interaktivním stromem. Bez JavaScri
 
 ---
 
+## Fotky koťat na stránkách vrhů
+
+- **Odkud:** původní fotky zůstávají ve složce `VRHY FOTO/<vrh>/<koťátko>/` v počítači a do repozitáře se nedávají.
+- **Výřezy:** `src/data/kitten-photos.mjs`. Formáty jsou 4:5 na výšku, 3:2 na šířku a 1:1 čtverec. `cela` = celá fotka, když by se kočka do formátu nevešla celá. `avatar` je kolečko na kartě.
+- **Příkaz:** `npm run fotky -- "C:\cesta\VRHY FOTO"` vytvoří `public/foto/` (nejvýš Full HD, bez EXIF a GPS), náhledy a kolečka. Pak `npm run build`.
+- Vrh, který tu má fotky, ukazuje tuto galerii místo starší pětice „Jak se jim daří v novém domově“.
+
 ## Přidání dalšího jazyka (EN, DE, SK, PL, RU, ES, PT, JA)
 
 1. Zkopírujte `src/i18n/cs.mjs` jako např. `src/i18n/en.mjs`.

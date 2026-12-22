@@ -733,6 +733,16 @@ p { text-wrap: pretty; }
 .homes button { display: block; width: 100%; border-radius: var(--radius-sm); overflow: hidden; }
 .homes img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; transition: transform .5s var(--ease); }
 .homes button:hover img { transform: scale(1.05); }
+/* galerie koťátka: --r = poměr stran; šířka i růst podle poměru, takže řádek má všude stejnou výšku */
+.foto-count { margin-left: .4rem; font-size: .85rem; font-weight: 400; color: var(--muted); }
+.foto-grid { --row: 215px; list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.foto-grid::after { content: ""; flex: 9999 0 0; }
+.foto-grid li { flex: var(--r) 0 calc(var(--r) * var(--row)); min-width: 0; }
+.foto-grid button { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius-sm); overflow: hidden; }
+.foto-grid img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; }
+.foto--4x5 { --r: .8; } .foto--3x2 { --r: 1.5; } .foto--1x1 { --r: 1; }
+.foto--9x16 { --r: .5625; } .foto--2x3 { --r: .6694; } .foto--16x9 { --r: 1.7762; } .foto--2x1 { --r: 2.0574; }
+@media (max-width: 760px) { .foto-grid { --row: 108px; gap: .45rem; } }
 .litter-nav-inner { display: flex; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
 .litter-hub { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .litter-row { display: grid; grid-template-columns: 200px 1fr; text-decoration: none; overflow: hidden; height: 100%; transition: transform .3s var(--ease); }
@@ -748,7 +758,7 @@ p { text-wrap: pretty; }
    KOLO 3 – úpravy podle zpětné vazby
    ============================================================= */
 /* ---------- hladké zaoblení fotek a videí (i během animace) ---------- */
-.gallery button, .homes button, .ig-grid a, .litter-thumb, .yt {
+.gallery button, .homes button, .foto-grid button, .ig-grid a, .litter-thumb, .yt {
   isolation: isolate; transform: translateZ(0);
   -webkit-mask-image: -webkit-radial-gradient(white, black); mask-image: radial-gradient(white, black);
   outline: 1px solid rgba(200, 216, 234, 0.14); outline-offset: -1px;
@@ -887,7 +897,7 @@ p { text-wrap: pretty; }
   box-shadow: var(--shadow);
 }
 .glass::before { display: none; }
-.gallery button, .homes button, .ig-grid a, .litter-thumb, .yt { outline-color: rgba(200, 216, 234, 0.12); }
+.gallery button, .homes button, .foto-grid button, .ig-grid a, .litter-thumb, .yt { outline-color: rgba(200, 216, 234, 0.12); }
 .quick-list a, .coop-stats li { border-color: rgba(200, 216, 234, 0.13); }
 
 /* ---------- kočičky: častější mrkání, plynulé rozhlížení ---------- */
@@ -1191,7 +1201,7 @@ div.parent-link:hover { background: none; }
 /* Tlačítka a karty se po najetí myší nehýbou */
 .btn:hover, .btn--primary:hover, .btn--ghost:hover, .litter:hover, .litter-row:hover, .article-card:hover,
 .wp-thumb:hover, .quick-list a:hover, .ig-logo:hover { transform: none; }
-.yt:hover img, .litter:hover .litter-thumb img, .gallery button:hover img, .homes button:hover img,
+.yt:hover img, .litter:hover .litter-thumb img, .gallery button:hover img, .homes button:hover img, .foto-grid button:hover img,
 .ig-grid a:hover img, .yt:hover .yt-play { transform: none; }
 /* Slabý odlesk přes tlačítka, jeden pomalý přejezd (~2 s) */
 .btn--ghost::before { content: ''; position: absolute; inset: -40% auto -40% -80%; width: 60%; z-index: -1; pointer-events: none;

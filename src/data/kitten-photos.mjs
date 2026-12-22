@@ -1,0 +1,84 @@
+import { existsSync, readFileSync } from 'node:fs';
+
+// Fotky koťat do galerie na stránce vrhu. Výřezy dělá `npm run fotky -- "<složka s fotkami>"`.
+// Každá položka: [soubor, formát, x, y, šířka]. x, y a šířka výřezu jsou podíly původní fotky (0–1, po otočení
+// podle EXIF), výška výřezu se dopočítá z formátu. Výřez je volený tak, aby kočce nic nechybělo.
+// Formáty: '4x5' na výšku, '3x2' na šířku, '1x1' čtverec. 'cela' = celá fotka beze změny,
+// když by se kočka do žádného z formátů nevešla celá.
+// avatar = kolečko na kartě koťátka a v rodokmenu: [soubor, x, y, šířka], vždy čtverec.
+export const kittenPhotos = {
+  A: {
+    Adele: {
+      dir: 'Adele',
+      avatar: ['20250712_114342.jpg', 0, 0.2, 1],
+      photos: [
+        ['20230609_093852.jpg', '1x1', 0.14, 0, 0.75],
+        ['20230702_165658.jpg', '1x1', 0, 0, 1],
+        ['20230802_111455.jpg', 'cela'],
+        ['20230819_082632.jpg', 'cela'],
+        ['20230825_094839.jpg', 'cela'],
+        ['20240526_191459.jpg', 'cela'],
+        ['61064ae916f8c814da864fb9bd127ab6_0.jpeg', 'cela'],
+        ['20240816_131148.jpg', '4x5', 0, 0.225, 1],
+        ['20241005_114119.jpg', '4x5', 0, 0.13, 1],
+        ['20241103_201837.jpg', 'cela'],
+        ['IMG_20250419_204225_465.webp', '1x1', 0, 0, 1],
+        ['20250615_115943.jpg', 'cela'],
+        ['20250621_140044.jpg', '3x2', 0.06, 0, 0.8445],
+        ['20250712_114342.jpg', '4x5', 0, 0.17, 1],
+        ['20250813_122151.jpg', 'cela'],
+        ['20260201_124544.jpg', '4x5', 0, 0.1065, 1],
+        ['20260311_134149.jpg', 'cela'],
+      ],
+    },
+    Alexander: {
+      dir: 'ALEXANDER',
+      avatar: ['20181005_200918.jpg', 0.17, 0, 0.642],
+      photos: [
+        ['18837023_115114159075974_1786610425764209327_o.jpg', '3x2', 0.1, 0, 0.84375],
+        ['19264696_125088371411886_5009091955667499111_o.jpg', '4x5', 0, 0.08, 1],
+        ['19417549_127085001212223_3841946366849312236_o.jpg', '3x2', 0.1, 0, 0.84375],
+        ['19693859_131439237443466_3921987999135935125_o.jpg', 'cela'],
+        ['IMG_20170825_175311.jpg', 'cela'],
+        ['FB_IMG_1512490911490.jpg', 'cela'],
+        ['FB_IMG_1510680313545_01.jpg', '3x2', 0.17, 0, 0.7297],
+        ['FB_IMG_1512490877821.jpg', '3x2', 0.1, 0, 0.7297],
+        ['FB_IMG_1512490892636.jpg', '3x2', 0.05, 0, 0.7297],
+        ['FB_IMG_1512503334187.jpg', '3x2', 0.05, 0, 0.729],
+        ['20181005_153612.jpg', '3x2', 0, 0.015, 1],
+        ['20181005_200918.jpg', '3x2', 0.02, 0, 0.963],
+        ['20181007_110159.jpg', '3x2', 0.09, 0, 0.8993],
+        ['alexander-vamiron-001.jpg', '1x1', 0, 0, 1],
+        ['alexander-vamiron-002.jpg', '1x1', 0, 0, 1],
+        ['alexander-vamiron-003.jpg', '1x1', 0, 0, 1],
+        ['alexander-vamiron-004.jpg', '1x1', 0, 0, 1],
+        ['alexander-vamiron-005.jpg', '1x1', 0, 0, 1],
+      ],
+    },
+    Amos: {
+      dir: 'AMOS',
+      avatar: ['IMG_20170513_181246_01.jpg', 0.2513, 0.0384, 0.5291],
+      photos: [
+        ['IMG_20170513_163152.jpg', '1x1', 0.12, 0.1, 0.8],
+        ['IMG_20170513_181246_01.jpg', '1x1', 0.2, 0.035, 0.72],
+        ['IMG_2412.jpg', '4x5', 0.1, 0.15, 0.8],
+        ['IMG_2421.jpg', '4x5', 0, 0, 1],
+        ['IMG_2456.jpg', '1x1', 0, 0.07, 1],
+        ['IMG_2674.jpg', '1x1', 0, 0.13, 1],
+        ['IMG_2681.jpg', '3x2', 0, 0.05, 0.9],
+        ['IMG_2779.jpg', '1x1', 0.08, 0, 0.75],
+        ['IMG_2824.jpg', '3x2', 0, 0.08, 0.95],
+        ['IMG_2828.jpg', '4x5', 0.05, 0.1, 0.9],
+        ['IMG_2853.jpg', '4x5', 0, 0.03, 1],
+      ],
+    },
+  },
+};
+
+// Hotové fotky koťátka pro stránku vrhu (seznam vytváří scripts/kitten-photos.mjs)
+const manifestUrl = new URL('../../data/kitten-photos.json', import.meta.url);
+const manifest = existsSync(manifestUrl) ? JSON.parse(readFileSync(manifestUrl, 'utf8')) : {};
+// třída pro CSS: celé fotky dostanou nejbližší z běžných poměrů mobilů a fotoaparátů
+const FULL = [['9x16', 9 / 16], ['2x3', 2 / 3], ['16x9', 16 / 9], ['2x1', 1111 / 540]];
+const shapeOf = (p) => (p.format !== 'cela' ? p.format : FULL.toSorted((a, b) => Math.abs(a[1] - p.w / p.h) - Math.abs(b[1] - p.w / p.h))[0][0]);
+export const photosFor = (letter, name) => (manifest[letter]?.[name] ?? []).map((p) => ({ ...p, shape: shapeOf(p) }));

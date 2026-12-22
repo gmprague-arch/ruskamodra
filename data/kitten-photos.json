@@ -1,0 +1,838 @@
+{
+ "A": {
+  "Adele": [
+   {
+    "file": "adele-vamiron-01.jpg",
+    "w": 1920,
+    "h": 1920,
+    "format": "1x1",
+    "thumbs": [
+     {
+      "file": "nahled/adele-vamiron-01-320.webp",
+      "w": 320,
+      "h": 320
+     },
+     {
+      "file": "nahled/adele-vamiron-01-640.webp",
+      "w": 640,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "adele-vamiron-02.jpg",
+    "w": 1920,
+    "h": 1920,
+    "format": "1x1",
+    "thumbs": [
+     {
+      "file": "nahled/adele-vamiron-02-320.webp",
+      "w": 320,
+      "h": 320
+     },
+     {
+      "file": "nahled/adele-vamiron-02-640.webp",
+      "w": 640,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "adele-vamiron-03.jpg",
+    "w": 1080,
+    "h": 1920,
+    "format": "cela",
+    "thumbs": [
+     {
+      "file": "nahled/adele-vamiron-03-320.webp",
+      "w": 180,
+      "h": 320
+     },
+     {
+      "file": "nahled/adele-vamiron-03-640.webp",
+      "w": 360,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "adele-vamiron-04.jpg",
+    "w": 1081,
+    "h": 1920,
+    "format": "cela",
+    "thumbs": [
+     {
+      "file": "nahled/adele-vamiron-04-320.webp",
+      "w": 180,
+      "h": 320
+     },
+     {
+      "file": "nahled/adele-vamiron-04-640.webp",
+      "w": 360,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "adele-vamiron-05.jpg",
+    "w": 1081,
+    "h": 1920,
+    "format": "cela",
+    "thumbs": [
+     {
+      "file": "nahled/adele-vamiron-05-320.webp",
+      "w": 180,
+      "h": 320
+     },
+     {
+      "file": "nahled/adele-vamiron-05-640.webp",
+      "w": 360,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "adele-vamiron-06.jpg",
+    "w": 1081,
+    "h": 1920,
+    "format": "cela",
+    "thumbs": [
+     {
+      "file": "nahled/adele-vamiron-06-320.webp",
+      "w": 180,
+      "h": 320
+     },
+     {
+      "file": "nahled/adele-vamiron-06-640.webp",
+      "w": 360,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "adele-vamiron-07.jpg",
+    "w": 1080,
+    "h": 1920,
+    "format": "cela",
+    "thumbs": [
+     {
+      "file": "nahled/adele-vamiron-07-320.webp",
+      "w": 180,
+      "h": 320
+     },
+     {
+      "file": "nahled/adele-vamiron-07-640.webp",
+      "w": 360,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "adele-vamiron-08.jpg",
+    "w": 1536,
+    "h": 1920,
+    "format": "4x5",
+    "thumbs": [
+     {
+      "file": "nahled/adele-vamiron-08-320.webp",
+      "w": 256,
+      "h": 320
+     },
+     {
+      "file": "nahled/adele-vamiron-08-640.webp",
+      "w": 512,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "adele-vamiron-09.jpg",
+    "w": 1536,
+    "h": 1920,
+    "format": "4x5",
+    "thumbs": [
+     {
+      "file": "nahled/adele-vamiron-09-320.webp",
+      "w": 256,
+      "h": 320
+     },
+     {
+      "file": "nahled/adele-vamiron-09-640.webp",
+      "w": 512,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "adele-vamiron-10.jpg",
+    "w": 1081,
+    "h": 1920,
+    "format": "cela",
+    "thumbs": [
+     {
+      "file": "nahled/adele-vamiron-10-320.webp",
+      "w": 180,
+      "h": 320
+     },
+     {
+      "file": "nahled/adele-vamiron-10-640.webp",
+      "w": 360,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "adele-vamiron-11.jpg",
+    "w": 1440,
+    "h": 1440,
+    "format": "1x1",
+    "thumbs": [
+     {
+      "file": "nahled/adele-vamiron-11-320.webp",
+      "w": 320,
+      "h": 320
+     },
+     {
+      "file": "nahled/adele-vamiron-11-640.webp",
+      "w": 640,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "adele-vamiron-12.jpg",
+    "w": 1081,
+    "h": 1920,
+    "format": "cela",
+    "thumbs": [
+     {
+      "file": "nahled/adele-vamiron-12-320.webp",
+      "w": 180,
+      "h": 320
+     },
+     {
+      "file": "nahled/adele-vamiron-12-640.webp",
+      "w": 360,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "adele-vamiron-13.jpg",
+    "w": 1920,
+    "h": 1280,
+    "format": "3x2",
+    "thumbs": [
+     {
+      "file": "nahled/adele-vamiron-13-320.webp",
+      "w": 480,
+      "h": 320
+     },
+     {
+      "file": "nahled/adele-vamiron-13-640.webp",
+      "w": 960,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "adele-vamiron-14.jpg",
+    "w": 1536,
+    "h": 1920,
+    "format": "4x5",
+    "thumbs": [
+     {
+      "file": "nahled/adele-vamiron-14-320.webp",
+      "w": 256,
+      "h": 320
+     },
+     {
+      "file": "nahled/adele-vamiron-14-640.webp",
+      "w": 512,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "adele-vamiron-15.jpg",
+    "w": 1920,
+    "h": 1081,
+    "format": "cela",
+    "thumbs": [
+     {
+      "file": "nahled/adele-vamiron-15-320.webp",
+      "w": 568,
+      "h": 320
+     },
+     {
+      "file": "nahled/adele-vamiron-15-640.webp",
+      "w": 1137,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "adele-vamiron-16.jpg",
+    "w": 1536,
+    "h": 1920,
+    "format": "4x5",
+    "thumbs": [
+     {
+      "file": "nahled/adele-vamiron-16-320.webp",
+      "w": 256,
+      "h": 320
+     },
+     {
+      "file": "nahled/adele-vamiron-16-640.webp",
+      "w": 512,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "adele-vamiron-17.jpg",
+    "w": 1081,
+    "h": 1920,
+    "format": "cela",
+    "thumbs": [
+     {
+      "file": "nahled/adele-vamiron-17-320.webp",
+      "w": 180,
+      "h": 320
+     },
+     {
+      "file": "nahled/adele-vamiron-17-640.webp",
+      "w": 360,
+      "h": 640
+     }
+    ]
+   }
+  ],
+  "Alexander": [
+   {
+    "file": "alexander-vamiron-01.jpg",
+    "w": 1215,
+    "h": 810,
+    "format": "3x2",
+    "thumbs": [
+     {
+      "file": "nahled/alexander-vamiron-01-320.webp",
+      "w": 480,
+      "h": 320
+     },
+     {
+      "file": "nahled/alexander-vamiron-01-640.webp",
+      "w": 960,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "alexander-vamiron-02.jpg",
+    "w": 800,
+    "h": 1000,
+    "format": "4x5",
+    "thumbs": [
+     {
+      "file": "nahled/alexander-vamiron-02-320.webp",
+      "w": 256,
+      "h": 320
+     },
+     {
+      "file": "nahled/alexander-vamiron-02-640.webp",
+      "w": 512,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "alexander-vamiron-03.jpg",
+    "w": 1215,
+    "h": 810,
+    "format": "3x2",
+    "thumbs": [
+     {
+      "file": "nahled/alexander-vamiron-03-320.webp",
+      "w": 480,
+      "h": 320
+     },
+     {
+      "file": "nahled/alexander-vamiron-03-640.webp",
+      "w": 960,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "alexander-vamiron-04.jpg",
+    "w": 964,
+    "h": 1440,
+    "format": "cela",
+    "thumbs": [
+     {
+      "file": "nahled/alexander-vamiron-04-320.webp",
+      "w": 214,
+      "h": 320
+     },
+     {
+      "file": "nahled/alexander-vamiron-04-640.webp",
+      "w": 428,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "alexander-vamiron-05.jpg",
+    "w": 1080,
+    "h": 1920,
+    "format": "cela",
+    "thumbs": [
+     {
+      "file": "nahled/alexander-vamiron-05-320.webp",
+      "w": 180,
+      "h": 320
+     },
+     {
+      "file": "nahled/alexander-vamiron-05-640.webp",
+      "w": 360,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "alexander-vamiron-06.jpg",
+    "w": 1111,
+    "h": 540,
+    "format": "cela",
+    "thumbs": [
+     {
+      "file": "nahled/alexander-vamiron-06-320.webp",
+      "w": 658,
+      "h": 320
+     },
+     {
+      "file": "nahled/alexander-vamiron-06-640.webp",
+      "w": 1111,
+      "h": 540
+     }
+    ]
+   },
+   {
+    "file": "alexander-vamiron-07.jpg",
+    "w": 810,
+    "h": 540,
+    "format": "3x2",
+    "thumbs": [
+     {
+      "file": "nahled/alexander-vamiron-07-320.webp",
+      "w": 480,
+      "h": 320
+     },
+     {
+      "file": "nahled/alexander-vamiron-07-640.webp",
+      "w": 810,
+      "h": 540
+     }
+    ]
+   },
+   {
+    "file": "alexander-vamiron-08.jpg",
+    "w": 810,
+    "h": 540,
+    "format": "3x2",
+    "thumbs": [
+     {
+      "file": "nahled/alexander-vamiron-08-320.webp",
+      "w": 480,
+      "h": 320
+     },
+     {
+      "file": "nahled/alexander-vamiron-08-640.webp",
+      "w": 810,
+      "h": 540
+     }
+    ]
+   },
+   {
+    "file": "alexander-vamiron-09.jpg",
+    "w": 810,
+    "h": 540,
+    "format": "3x2",
+    "thumbs": [
+     {
+      "file": "nahled/alexander-vamiron-09-320.webp",
+      "w": 480,
+      "h": 320
+     },
+     {
+      "file": "nahled/alexander-vamiron-09-640.webp",
+      "w": 810,
+      "h": 540
+     }
+    ]
+   },
+   {
+    "file": "alexander-vamiron-10.jpg",
+    "w": 810,
+    "h": 540,
+    "format": "3x2",
+    "thumbs": [
+     {
+      "file": "nahled/alexander-vamiron-10-320.webp",
+      "w": 480,
+      "h": 320
+     },
+     {
+      "file": "nahled/alexander-vamiron-10-640.webp",
+      "w": 810,
+      "h": 540
+     }
+    ]
+   },
+   {
+    "file": "alexander-vamiron-11.jpg",
+    "w": 1920,
+    "h": 1280,
+    "format": "3x2",
+    "thumbs": [
+     {
+      "file": "nahled/alexander-vamiron-11-320.webp",
+      "w": 480,
+      "h": 320
+     },
+     {
+      "file": "nahled/alexander-vamiron-11-640.webp",
+      "w": 960,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "alexander-vamiron-12.jpg",
+    "w": 1920,
+    "h": 1280,
+    "format": "3x2",
+    "thumbs": [
+     {
+      "file": "nahled/alexander-vamiron-12-320.webp",
+      "w": 480,
+      "h": 320
+     },
+     {
+      "file": "nahled/alexander-vamiron-12-640.webp",
+      "w": 960,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "alexander-vamiron-13.jpg",
+    "w": 1920,
+    "h": 1280,
+    "format": "3x2",
+    "thumbs": [
+     {
+      "file": "nahled/alexander-vamiron-13-320.webp",
+      "w": 480,
+      "h": 320
+     },
+     {
+      "file": "nahled/alexander-vamiron-13-640.webp",
+      "w": 960,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "alexander-vamiron-14.jpg",
+    "w": 700,
+    "h": 700,
+    "format": "1x1",
+    "thumbs": [
+     {
+      "file": "nahled/alexander-vamiron-14-320.webp",
+      "w": 320,
+      "h": 320
+     },
+     {
+      "file": "nahled/alexander-vamiron-14-640.webp",
+      "w": 640,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "alexander-vamiron-15.jpg",
+    "w": 700,
+    "h": 700,
+    "format": "1x1",
+    "thumbs": [
+     {
+      "file": "nahled/alexander-vamiron-15-320.webp",
+      "w": 320,
+      "h": 320
+     },
+     {
+      "file": "nahled/alexander-vamiron-15-640.webp",
+      "w": 640,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "alexander-vamiron-16.jpg",
+    "w": 700,
+    "h": 700,
+    "format": "1x1",
+    "thumbs": [
+     {
+      "file": "nahled/alexander-vamiron-16-320.webp",
+      "w": 320,
+      "h": 320
+     },
+     {
+      "file": "nahled/alexander-vamiron-16-640.webp",
+      "w": 640,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "alexander-vamiron-17.jpg",
+    "w": 700,
+    "h": 700,
+    "format": "1x1",
+    "thumbs": [
+     {
+      "file": "nahled/alexander-vamiron-17-320.webp",
+      "w": 320,
+      "h": 320
+     },
+     {
+      "file": "nahled/alexander-vamiron-17-640.webp",
+      "w": 640,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "alexander-vamiron-18.jpg",
+    "w": 700,
+    "h": 700,
+    "format": "1x1",
+    "thumbs": [
+     {
+      "file": "nahled/alexander-vamiron-18-320.webp",
+      "w": 320,
+      "h": 320
+     },
+     {
+      "file": "nahled/alexander-vamiron-18-640.webp",
+      "w": 640,
+      "h": 640
+     }
+    ]
+   }
+  ],
+  "Amos": [
+   {
+    "file": "amos-vamiron-01.jpg",
+    "w": 1920,
+    "h": 1920,
+    "format": "1x1",
+    "thumbs": [
+     {
+      "file": "nahled/amos-vamiron-01-320.webp",
+      "w": 320,
+      "h": 320
+     },
+     {
+      "file": "nahled/amos-vamiron-01-640.webp",
+      "w": 640,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "amos-vamiron-02.jpg",
+    "w": 1920,
+    "h": 1920,
+    "format": "1x1",
+    "thumbs": [
+     {
+      "file": "nahled/amos-vamiron-02-320.webp",
+      "w": 320,
+      "h": 320
+     },
+     {
+      "file": "nahled/amos-vamiron-02-640.webp",
+      "w": 640,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "amos-vamiron-03.jpg",
+    "w": 1536,
+    "h": 1920,
+    "format": "4x5",
+    "thumbs": [
+     {
+      "file": "nahled/amos-vamiron-03-320.webp",
+      "w": 256,
+      "h": 320
+     },
+     {
+      "file": "nahled/amos-vamiron-03-640.webp",
+      "w": 512,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "amos-vamiron-04.jpg",
+    "w": 1536,
+    "h": 1920,
+    "format": "4x5",
+    "thumbs": [
+     {
+      "file": "nahled/amos-vamiron-04-320.webp",
+      "w": 256,
+      "h": 320
+     },
+     {
+      "file": "nahled/amos-vamiron-04-640.webp",
+      "w": 512,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "amos-vamiron-05.jpg",
+    "w": 1920,
+    "h": 1920,
+    "format": "1x1",
+    "thumbs": [
+     {
+      "file": "nahled/amos-vamiron-05-320.webp",
+      "w": 320,
+      "h": 320
+     },
+     {
+      "file": "nahled/amos-vamiron-05-640.webp",
+      "w": 640,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "amos-vamiron-06.jpg",
+    "w": 1920,
+    "h": 1920,
+    "format": "1x1",
+    "thumbs": [
+     {
+      "file": "nahled/amos-vamiron-06-320.webp",
+      "w": 320,
+      "h": 320
+     },
+     {
+      "file": "nahled/amos-vamiron-06-640.webp",
+      "w": 640,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "amos-vamiron-07.jpg",
+    "w": 1920,
+    "h": 1280,
+    "format": "3x2",
+    "thumbs": [
+     {
+      "file": "nahled/amos-vamiron-07-320.webp",
+      "w": 480,
+      "h": 320
+     },
+     {
+      "file": "nahled/amos-vamiron-07-640.webp",
+      "w": 960,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "amos-vamiron-08.jpg",
+    "w": 1920,
+    "h": 1920,
+    "format": "1x1",
+    "thumbs": [
+     {
+      "file": "nahled/amos-vamiron-08-320.webp",
+      "w": 320,
+      "h": 320
+     },
+     {
+      "file": "nahled/amos-vamiron-08-640.webp",
+      "w": 640,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "amos-vamiron-09.jpg",
+    "w": 1920,
+    "h": 1280,
+    "format": "3x2",
+    "thumbs": [
+     {
+      "file": "nahled/amos-vamiron-09-320.webp",
+      "w": 480,
+      "h": 320
+     },
+     {
+      "file": "nahled/amos-vamiron-09-640.webp",
+      "w": 960,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "amos-vamiron-10.jpg",
+    "w": 1536,
+    "h": 1920,
+    "format": "4x5",
+    "thumbs": [
+     {
+      "file": "nahled/amos-vamiron-10-320.webp",
+      "w": 256,
+      "h": 320
+     },
+     {
+      "file": "nahled/amos-vamiron-10-640.webp",
+      "w": 512,
+      "h": 640
+     }
+    ]
+   },
+   {
+    "file": "amos-vamiron-11.jpg",
+    "w": 1536,
+    "h": 1920,
+    "format": "4x5",
+    "thumbs": [
+     {
+      "file": "nahled/amos-vamiron-11-320.webp",
+      "w": 256,
+      "h": 320
+     },
+     {
+      "file": "nahled/amos-vamiron-11-640.webp",
+      "w": 512,
+      "h": 640
+     }
+    ]
+   }
+  ]
+ }
+}
