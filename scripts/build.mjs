@@ -17,7 +17,7 @@ import { litterPages } from '../src/data/litter-pages.mjs';
 import { pedigrees, pedigreesIndexed } from '../src/data/pedigrees.mjs';
 import { privacy } from '../src/i18n/privacy.mjs';
 import { esc, enabledLangs, pagePath, absUrl, header, footer } from '../src/templates/components.mjs';
-import { pages } from '../src/templates/pages.mjs';
+import { pages, photosOfKitten } from '../src/templates/pages.mjs';
 import { redirects } from '../src/data/redirects.mjs';
 import { schemaFor } from '../src/templates/schema.mjs';
 
@@ -61,8 +61,9 @@ for (const l of enabledLangs) {
 for (const l of enabledLangs) {
   const t = i18n[l.code], P = t.pedigree;
   for (const p of pedigrees) {
+    const name = `${p.fullName}, CZ`, photos = photosOfKitten(p.letter, p.name).length > 0;
     const [sire, dam] = [0, 1].map((i) => { const [name, titles] = p.data.cats[p.data.tree[i]]; return [...titles, name].join(' '); });
-    t.pages[p.key] = { title: P.titleFn(p.fullName, p.letter), description: P.descFn(p.fullName, sire, dam), navLabel: P.crumb(p.name), crumb: P.crumb(p.name), h1: P.h1Fn(p.fullName), lead: P.lead };
+    t.pages[p.key] = { title: P.titleFn(p.fullName, p.letter, photos), description: P.descFn(p.fullName, sire, dam, photos), navLabel: name, crumb: name, h1: name, lead: P.lead };
   }
 }
 for (const l of enabledLangs) {

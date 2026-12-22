@@ -418,13 +418,15 @@
     bSire.addEventListener('click', () => go(2));
     bDam.addEventListener('click', () => go(3));
     swBtns.forEach((b, i) => b.addEventListener('click', () => { const g = options()[i]; const up = g > state.gens; state.gens = g; render({ deeper: up }); }));
-    window.addEventListener('popstate', () => go(fromHash(), { push: false }));
+    // jiné kotvy na stránce (např. #fotky) stromem nehýbou
+    window.addEventListener('popstate', () => { if (!location.hash || location.hash.startsWith('#predek-')) go(fromHash(), { push: false }); });
 
     /* ---------- výměna tabulky za strom ---------- */
     // Když tabulka leží v obalu .pedigree-wrap (posuvný fallback), nahradí se celý obal.
     (table.closest('.pedigree-wrap') || table).replaceWith(box);
     state.root = fromHash();
     render({ animate: false });
+    if (state.root > 1 && !window.scrollY) box.scrollIntoView(); // odkaz přímo na předka: strom je až pod fotkami
     let last = scroller.clientWidth;
     new ResizeObserver(() => { if (scroller.clientWidth !== last) { last = scroller.clientWidth; render({ animate: false }); } }).observe(scroller);
   }

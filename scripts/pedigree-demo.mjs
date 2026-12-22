@@ -5,7 +5,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const out = process.argv[2] || 'ukazka-rodokmen';
-const page = await readFile('dist/vrhy-kotatek/vrh-a/rodokmen-adele/index.html', 'utf8');
+const page = await readFile('dist/vrhy-kotatek/vrh-a/adele-vamiron/index.html', 'utf8');
 let table = page.match(/<div class="pedigree-wrap"[\s\S]*?<\/table><\/div>/)[0];
 // portréty vložit přímo do ukázky
 for (const [, url] of table.matchAll(/data-photo="([^"]+)"/g)) table = table.replace(url, `data:image/jpeg;base64,${(await readFile(join('dist', url))).toString('base64')}`);

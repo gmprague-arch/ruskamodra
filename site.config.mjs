@@ -138,10 +138,9 @@ for (const L of litterLetters) {
 }
 export const litterKeys = litterLetters.map((L) => `litter-${L}`);
 
-// Rodokmeny koťat: podstránka vrhu, např. /vrhy-kotatek/vrh-a/rodokmen-adele/
+// Stránky koťat (fotky a rodokmen): podstránka vrhu, např. /vrhy-kotatek/vrh-a/adele-vamiron/
 import { pedigrees } from './src/data/pedigrees.mjs';
-const pedigreeWord = { cs: 'rodokmen', en: 'pedigree', de: 'stammbaum', sk: 'rodokmen', pl: 'rodowod', ru: 'rodoslovnaya', es: 'pedigri', pt: 'pedigree', ja: 'pedigree' };
-for (const p of pedigrees) routes[p.key] = Object.fromEntries(Object.entries(pedigreeWord).map(([l, w]) => [l, `${routes[`litter-${p.letter}`][l]}/${w}-${p.slug}`]));
+for (const p of pedigrees) routes[p.key] = Object.fromEntries(Object.entries(routes[`litter-${p.letter}`]).map(([l, path]) => [l, `${path}/${p.slug}-vamiron`]));
 export const pedigreeKeys = pedigrees.map((p) => p.key);
 
 // Články (blog) převzaté ze starého webu: rozcestník + jedna stránka na článek

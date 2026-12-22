@@ -335,15 +335,7 @@ const avatar = (name, alt, sex, extra = '') => {
 };
 const kittenAvatar = (k, c) => avatar(k.name, `${k.name} Vamiron, CZ`, c.sex, `<span class="${c.cls}" aria-hidden="true"></span>`);
 
-// galerie koťátka: fotky v řádku mají stejnou výšku (poměr stran drží třída foto--…), klik otevře velkou verzi
-const kittenGallery = (L, name, photos, t) => {
-  const base = `/foto/vrh-${L.toLowerCase()}/`;
-  return `<h3 class="homes-name" id="foto-${name.toLowerCase().replace(/[^a-z]+/g, '-')}">${esc(name)} Vamiron, CZ <span class="foto-count">${esc(t.litterPage.photosCount(photos.length))}</span></h3><ul class="foto-grid" role="list">${photos.map((p, i) => {
-    const alt = t.litterPage.photosAlt(name, i + 1);
-    const [s, b] = p.thumbs;
-    return `<li class="foto--${p.shape}"><button type="button" data-lightbox data-full="${base}${p.file}" data-w="${p.w}" data-h="${p.h}" data-alt="${esc(alt)}" data-download="${p.file}" aria-label="${esc(t.ui.openPhoto)}: ${esc(alt)}"><img src="${base}${b.file}" srcset="${base}${s.file} ${s.w}w, ${base}${b.file} ${b.w}w" sizes="(max-width: 760px) ${Math.round(150 * p.w / p.h)}px, ${Math.round(280 * p.w / p.h)}px" alt="${esc(alt)}" width="${b.w}" height="${b.h}" loading="lazy" decoding="async"></button></li>`;
-  }).join('')}</ul>`;
-};
+const motherArticle = { Vanessa: 'vanessa-ruska-modra-kocka', Adele: 'adele-vamiron-ruska-modra-kocka' };
 
 const litterPage = (L) => (lang, t) => {
   const i = litterPages.findIndex((x) => x.letter === L);
@@ -351,9 +343,6 @@ const litterPage = (L) => (lang, t) => {
   const info = litters.find((x) => x.letter === L);
   const T = t.litterPage;
   const prev = litterPages[i - 1], next = litterPages[i + 1];
-  const motherArticle = { Vanessa: 'vanessa-ruska-modra-kocka', Adele: 'adele-vamiron-ruska-modra-kocka' };
-  const albums = lp.kittens.map((k) => [k.name, photosFor(L, k.name)]).filter(([, p]) => p.length);
-  const homes = albums.length ? [] : Object.entries(lp.homes || {});
   const kc = kittenColors(lp);
   return `
 <section class="page-hero page-hero--litter">
@@ -384,8 +373,8 @@ const litterPage = (L) => (lang, t) => {
       ${lp.kittens.map((k, j) => {
         const weeks = k.lastDate ? Math.round(daysBetween(lp.born, k.lastDate) / 7) : null;
         const ped = pedigreeOf(L, k.name);
-        return `<li${ped ? ' class="has-pedigree"' : ''}>${kittenAvatar(k, kc[j])}<div><strong>${esc(k.name)} Vamiron,&nbsp;CZ</strong>
-        ${k.time ? `<span>${esc(fmtDate(lp.born, lang))}, ${esc(k.time)}</span>` : ''}<span>${esc(T.birthWeight)} ${k.birth} g</span>${weeks ? `<span>${esc(T.lastWeight(k.last, weeks))}</span>` : ''}${ped ? `<a class="pedigree-link" href="${pagePath(lang, ped.key)}">${icon('tree')}${esc(t.pedigree.show)}<span class="sr-only"> – ${esc(ped.fullName)}</span></a>` : ''}</div></li>`;
+        return `<li${ped ? ' class="has-pedigree"' : ''}>${kittenAvatar(k, kc[j])}<div><strong>${ped ? `<a class="kitten-link" href="${pagePath(lang, ped.key)}">${esc(k.name)} Vamiron,&nbsp;CZ</a>` : `${esc(k.name)} Vamiron,&nbsp;CZ`}</strong>
+        ${k.time ? `<span>${esc(fmtDate(lp.born, lang))}, ${esc(k.time)}</span>` : ''}<span>${esc(T.birthWeight)} ${k.birth} g</span>${weeks ? `<span>${esc(T.lastWeight(k.last, weeks))}</span>` : ''}${ped ? `<span class="kitten-more">${esc(photosOfKitten(L, k.name).length ? t.pedigree.morePhotos : t.pedigree.more)}${icon('arrow')}</span>` : ''}</div></li>`;
       }).join('')}
     </ul>
   </div>
@@ -396,17 +385,6 @@ const litterPage = (L) => (lang, t) => {
   ${weightTable(lp, t, lang)}
 </div></section>
 <div class="container litter-rec">${recBar(t)}</div>
-${albums.length ? `<section class="section section--tight" aria-labelledby="f-title"><div class="container">
-  ${sectionHead('', T.photosTitle(L), T.photosLead, { id: 'f-title' })}
-  ${albums.map(([name, photos]) => kittenGallery(L, name, photos, t)).join('\n')}
-</div></section>${lightboxDialog(t, T.photosTitle(L))}` : ''}
-${homes.length ? `<section class="section section--tight" aria-labelledby="h-title"><div class="container">
-  ${sectionHead('', T.homesTitle, T.homesLead, { id: 'h-title' })}
-  ${homes.map(([name, slug]) => `<h3 class="homes-name">${esc(name)} Vamiron, CZ</h3><ul class="homes" role="list">${[1, 2, 3, 4, 5].map((n) => {
-    const img = `domov-${slug}-${n}`; const full = largestJpg(img); const alt = T.homesAlt(name, n);
-    return `<li><button type="button" data-lightbox data-full="${full.src}" data-w="${full.w}" data-h="${full.h}" data-alt="${esc(alt)}" aria-label="${esc(t.ui.openPhoto)}: ${esc(alt)}">${picture(img, { alt, sizes: '(max-width: 760px) 46vw, 230px', cover: 1 })}</button></li>`;
-  }).join('')}</ul>`).join('')}
-</div></section>${lightboxDialog(t, T.homesTitle)}` : ''}
 <section class="section section--tight" aria-labelledby="v-title"><div class="container">
   ${sectionHead('', T.videosTitle, T.videosLead(lp.videos.length + (lp.main ? 1 : 0)), { id: 'v-title' })}
   <ul class="week-videos" role="list">${lp.videos.map((v) => `<li class="glass">${ytFacade(v.id, `${T.h1Fn(L)} – ${trText(lang, v.title)}`, t)}<span>${esc(trText(lang, v.title))}</span></li>`).join('')}</ul>
@@ -441,28 +419,70 @@ const pedigreeTable = (p, lang, t) => {
     for (let g = 1; g <= generations; g++) { const span = size / 2 ** g; if (i % span === 0) tds += cell(2 ** g + i / span); }
     return `<tr>${tds}</tr>`;
   });
-  return `<div class="pedigree-wrap" tabindex="0" role="region" aria-label="${esc(t.pages[p.key].h1)}"><table class="pedigree" data-name="${esc(p.fullName)}" data-sex="${p.sex}" data-photo="${p.photo}" data-meta="${esc(`${fmtDate(p.born, lang)} · CZ`)}"><caption>${esc(p.fullName)}</caption><tbody>
+  return `<div class="pedigree-wrap" tabindex="0" role="region" aria-label="${esc(`${t.pedigree.title}: ${p.fullName}, CZ`)}"><table class="pedigree" data-name="${esc(p.fullName)}" data-sex="${p.sex}" data-photo="${p.photo}" data-meta="${esc(`${fmtDate(p.born, lang)} · CZ`)}"><caption>${esc(p.fullName)}</caption><tbody>
 ${rows.join('\n')}
 </tbody></table></div>`;
 };
 
-const pedigreePage = (p) => (lang, t) => {
-  const P = t.pedigree;
+// fotky koťátka: nová galerie, případně starší fotky z nového domova
+export const photosOfKitten = (letter, name) => {
+  const photos = photosFor(letter, name);
+  if (photos.length) return photos;
+  const slug = litterPages.find((x) => x.letter === letter).homes?.[name];
+  return slug ? [1, 2, 3, 4, 5].map((n) => {
+    const img = `domov-${slug}-${n}`, full = largestJpg(img);
+    const file = { url: full.src, w: full.w, h: full.h };
+    return { ...file, shape: '1x1', name: `${slug}-vamiron-${n}.jpg`, thumbs: [file] };
+  }) : [];
+};
+
+// fotky v řádku mají stejnou výšku (poměr stran drží třída foto--…), klik otevře velkou verzi
+const kittenGallery = (name, photos, t) => `<ul class="foto-grid" role="list">${photos.map((p, i) => {
+  const alt = t.pedigree.photosAlt(name, i + 1), big = p.thumbs.at(-1), width = (h) => Math.round(h * p.w / p.h);
+  return `<li class="foto--${p.shape}"><button type="button" data-lightbox data-full="${p.url}" data-w="${p.w}" data-h="${p.h}" data-alt="${esc(alt)}" data-download="${p.name}" aria-label="${esc(t.ui.openPhoto)}: ${esc(alt)}"><img src="${big.url}" srcset="${p.thumbs.map((x) => `${x.url} ${x.w}w`).join(', ')}" sizes="(max-width: 760px) ${width(150)}px, ${width(280)}px" alt="${esc(alt)}" width="${big.w}" height="${big.h}" loading="lazy" decoding="async"></button></li>`;
+}).join('')}</ul>`;
+
+// ---------- stránka koťátka: základní údaje, fotky, rodokmen ----------
+const kittenPage = (p) => (lang, t) => {
+  const P = t.pedigree, T = t.litterPage;
   const siblings = pedigrees.filter((x) => x.letter === p.letter);
+  const lp = litterPages.find((x) => x.letter === p.letter);
+  const k = lp.kittens.find((x) => x.name === p.name);
+  const weeks = k.lastDate ? Math.round(daysBetween(lp.born, k.lastDate) / 7) : null;
+  const photos = photosOfKitten(p.letter, p.name);
+  const facts = [
+    [T.factBorn, `${fmtDate(lp.born, lang)}${k.time ? `, ${k.time}` : ''}`],
+    [P.sexLabel, P.sex[p.sex]],
+    [T.birthWeight, `${k.birth} g`],
+    weeks && [P.lastWeightLabel(weeks), `${k.last} g`],
+    [T.mother, `${lp.mother}, CZ`],
+    [T.father, lp.father],
+  ].filter(Boolean);
   return `
-<section class="page-hero page-hero--pedigree"><div class="container container--wide">
+<section class="page-hero page-hero--kitten"><div class="container container--wide">
   ${breadcrumbs(lang, p.key, t)}
-  <h1>${esc(t.pages[p.key].h1)}</h1>
-  <p class="lead">${esc(P.lead)}</p>
+  <div class="kitten-hero">
+    ${avatar(p.name, `${p.fullName}, CZ`, p.sex)}
+    <div>
+      <h1>${esc(t.pages[p.key].h1)}</h1>
+      ${photos.length ? `<p class="kitten-jump"><a class="btn btn--ghost btn--sm" href="#fotky">${icon('camera')}${esc(P.photosTitle)} (${photos.length})</a><a class="btn btn--ghost btn--sm" href="#rodokmen">${icon('tree')}${esc(P.title)}</a>${motherArticle[p.name] ? `<a class="btn btn--ghost btn--sm" href="${pagePath(lang, `article-${motherArticle[p.name]}`)}">${esc(T.motherLink)}${icon('arrow')}</a>` : ''}</p>` : ''}
+    </div>
+    <dl class="litter-facts">${facts.map(([dt, dd]) => `<div><dt>${esc(dt)}</dt><dd>${esc(dd)}</dd></div>`).join('')}</dl>
+  </div>
 </div></section>
-<section class="pedigree-section" aria-label="${esc(t.pages[p.key].h1)}"><div class="container container--wide">
+${photos.length ? `<section class="section section--kitten" id="fotky" aria-labelledby="f-title"><div class="container container--wide">
+  ${sectionHead('', P.photosTitle, P.photosLead, { id: 'f-title' })}
+  ${kittenGallery(p.name, photos, t)}
+</div></section>${lightboxDialog(t, `${P.photosTitle}: ${p.fullName}, CZ`)}` : ''}
+<section class="section section--kitten pedigree-section" id="rodokmen" aria-labelledby="r-title"><div class="container container--wide">
+  ${sectionHead('', P.title, P.lead, { id: 'r-title' })}
   ${pedigreeTable(p, lang, t)}
   <p class="note">${esc(P.titles)}</p>
   <p class="note">${esc(P.source)}</p>
 </div></section>
 <nav class="section section--tight litter-nav" aria-label="${esc(P.siblings)}"><div class="container litter-nav-inner litter-nav-inner--center">
   <a class="btn btn--ghost" href="${pagePath(lang, `litter-${p.letter}`)}">${icon('left')}${esc(t.pages[`litter-${p.letter}`].crumb)}</a>
-  ${siblings.filter((x) => x !== p).map((x) => `<a class="btn btn--ghost" href="${pagePath(lang, x.key)}">${icon('tree')}${esc(P.crumb(x.name))}</a>`).join('')}
+  ${siblings.filter((x) => x !== p).map((x) => `<a class="btn btn--ghost" href="${pagePath(lang, x.key)}">${esc(x.fullName)}, CZ</a>`).join('')}
 </div></nav>`;
 };
 
@@ -584,7 +604,7 @@ export const pages = {
   ...Object.fromEntries(articles.map((a) => [`article-${a.slug}`, articlePage(a)])),
   litters: littersHub,
   ...Object.fromEntries(litterPages.map((lp) => [`litter-${lp.letter}`, litterPage(lp.letter)])),
-  ...Object.fromEntries(pedigrees.map((p) => [p.key, pedigreePage(p)])),
+  ...Object.fromEntries(pedigrees.map((p) => [p.key, kittenPage(p)])),
   home: (lang, t, ctx) =>
     hero(lang, t) + catteriesSection(lang, t) + littersSection(lang, t) + gallerySection(t) +
     youtubeSection(lang, t) + instagramSection(t, ctx.instagram) + coopSection(lang, t) +

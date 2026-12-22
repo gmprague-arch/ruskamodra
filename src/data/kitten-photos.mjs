@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 
-// Fotky koťat do galerie na stránce vrhu. Výřezy dělá `npm run fotky -- "<složka s fotkami>"`.
+// Fotky koťat do galerie na stránce koťátka. Výřezy dělá `npm run fotky -- "<složka s fotkami>"`.
 // Každá položka: [soubor, formát, x, y, šířka]. x, y a šířka výřezu jsou podíly původní fotky (0–1, po otočení
 // podle EXIF), výška výřezu se dopočítá z formátu. Výřez je volený tak, aby kočce nic nechybělo.
 // Formáty: '4x5' na výšku, '3x2' na šířku, '1x1' čtverec. 'cela' = celá fotka beze změny,
@@ -75,10 +75,13 @@ export const kittenPhotos = {
   },
 };
 
-// Hotové fotky koťátka pro stránku vrhu (seznam vytváří scripts/kitten-photos.mjs)
+// Hotové fotky koťátka pro jeho stránku (seznam vytváří scripts/kitten-photos.mjs)
 const manifestUrl = new URL('../../data/kitten-photos.json', import.meta.url);
 const manifest = existsSync(manifestUrl) ? JSON.parse(readFileSync(manifestUrl, 'utf8')) : {};
 // třída pro CSS: celé fotky dostanou nejbližší z běžných poměrů mobilů a fotoaparátů
 const FULL = [['9x16', 9 / 16], ['2x3', 2 / 3], ['16x9', 16 / 9], ['2x1', 1111 / 540]];
 const shapeOf = (p) => (p.format !== 'cela' ? p.format : FULL.toSorted((a, b) => Math.abs(a[1] - p.w / p.h) - Math.abs(b[1] - p.w / p.h))[0][0]);
-export const photosFor = (letter, name) => (manifest[letter]?.[name] ?? []).map((p) => ({ ...p, shape: shapeOf(p) }));
+export const photosFor = (letter, name) => (manifest[letter]?.[name] ?? []).map((p) => {
+  const base = `/foto/vrh-${letter.toLowerCase()}/`;
+  return { url: base + p.file, name: p.file, w: p.w, h: p.h, shape: shapeOf(p), thumbs: p.thumbs.map((x) => ({ url: base + x.file, w: x.w, h: x.h })) };
+});

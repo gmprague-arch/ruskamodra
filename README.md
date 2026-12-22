@@ -46,9 +46,9 @@ Hledejte v souborech `TODO` – to jsou místa, kde chybí údaje.
 
 ---
 
-## Rodokmeny koťat
+## Stránky koťat (fotky a rodokmen)
 
-Stránky `/vrhy-kotatek/vrh-a/rodokmen-adele/` atd. Build vypíše běžnou tabulku `<table class="pedigree">` s 10 generacemi
+Každé koťátko má stránku, např. `/vrhy-kotatek/vrh-a/adele-vamiron/`: nahoře základní údaje, pak fotky (když nějaké má) a pod nimi rodokmen. Odkaz na ni je jméno na kartě koťátka na stránce vrhu. Build vypíše běžnou tabulku `<table class="pedigree">` s 10 generacemi
 a `pedigree.js` ji v prohlížeči nahradí interaktivním stromem. Bez JavaScriptu zůstane tabulka.
 
 - **Další vrh:** `node scripts/import-pedigree.mjs "Cindy Vamiron.htm" vrh-c` a pak doplnit vrh do `files` a `females` v `src/data/pedigrees.mjs`.
@@ -64,12 +64,12 @@ a `pedigree.js` ji v prohlížeči nahradí interaktivním stromem. Bez JavaScri
 
 ---
 
-## Fotky koťat na stránkách vrhů
+## Fotky koťat
 
 - **Odkud:** původní fotky zůstávají ve složce `VRHY FOTO/<vrh>/<koťátko>/` v počítači a do repozitáře se nedávají.
 - **Výřezy:** `src/data/kitten-photos.mjs`. Formáty jsou 4:5 na výšku, 3:2 na šířku a 1:1 čtverec. `cela` = celá fotka, když by se kočka do formátu nevešla celá. `avatar` je kolečko na kartě.
 - **Příkaz:** `npm run fotky -- "C:\cesta\VRHY FOTO"` vytvoří `public/foto/` (nejvýš Full HD, bez EXIF a GPS), náhledy a kolečka. Pak `npm run build`.
-- Vrh, který tu má fotky, ukazuje tuto galerii místo starší pětice „Jak se jim daří v novém domově“.
+- Koťátko bez fotek v tomto seznamu ukáže starší fotky `domov-<jméno>-1` až `5` (Cathleen, Cliff). Když nemá žádné, je na stránce jen rodokmen.
 
 ## Přidání dalšího jazyka (EN, DE, SK, PL, RU, ES, PT, JA)
 
