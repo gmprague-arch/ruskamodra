@@ -52,7 +52,7 @@ Stránky `/vrhy-kotatek/vrh-a/rodokmen-adele/` atd. Build vypíše běžnou tabu
 a `pedigree.js` ji v prohlížeči nahradí interaktivním stromem. Bez JavaScriptu zůstane tabulka.
 
 - **Další vrh:** `node scripts/import-pedigree.mjs "Cindy Vamiron.htm" vrh-c` a pak doplnit vrh do `files` a `females` v `src/data/pedigrees.mjs`.
-- **Vyhledávače:** stránky mají `noindex` a nejsou v sitemapě, dokud v `src/data/pedigrees.mjs` nenastavíte `pedigreesIndexed = true`.
+- **Vyhledávače:** rodokmeny jsou povolené pro vyhledávače a jsou v sitemapě. Když v `src/data/pedigrees.mjs` nastavíte `pedigreesIndexed = false`, dostanou `noindex` a ze sitemapy zmizí.
 - **Vzhled a chování:** `src/assets/css/pedigree.css` a `src/assets/js/pedigree.js`. Oba soubory fungují i samostatně, stačí do hlavičky stránky s tabulkou vložit:
 
 ```html
