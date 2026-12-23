@@ -74,7 +74,7 @@ export const kittenPhotos = {
 // Kolečka na kartách, na stránkách koťat a v rodokmenu. Vzor je Vanessa: velká hlava, kolem uší jen úzký okraj.
 // Pravidlo pro další kočky: špičky uší jsou asi v 93 % poloměru od středu, brada asi v 60–75 %, pod ní kousek těla.
 // Soubor public/img/rodokmen-<klíč>.jpg vznikne z [soubor, střed x, střed y, poloměr, okraj], v pixelech fotky.
-// Cesta 'src/…' je v repozitáři, ostatní ve složce VRHY FOTO. Když kruh přesáhne horní okraj fotky, pozadí se tam
+// Cesta 'src/…' je v repozitáři, ostatní ve složce VRHY FOTO. Když kruh přesáhne okraj fotky, pozadí se tam
 // dokreslí: 'copy' protáhne krajní řadu (jednobarevná zeď), 'mirror' ji zrcadlí (vzorované pozadí).
 export const circles = {
   adele: ['A/Adele/20250621_140044.jpg', 2370, 930, 930],
@@ -84,6 +84,10 @@ export const circles = {
   cliff: ['src/images-src/domov-cliff-3.jpg', 400, 230, 260, 'mirror'],
   vanessa: ['src/images-src/ruska-modra-portret.jpg', 830, 310, 385, 'copy'],
   'ch-czar-pyotr-von-rhiannon-de': ['CH Pyotr.jpg', 1065, 165, 172, 'mirror'],
+  'ic-benjamin-cz': ['IC Benjamin JeryjeCZ.jpg', 296, 168, 214, 'mirror'],
+  'cid-cz': ['cid.jpg', 425, 248, 304, 'mirror'],
+  // koláž: vlevo Adele, vpravo Warek, bere se jen pravé pole [vlevo, nahoře, šířka, výška]
+  'warek-cz': ['adele_warek-2048x2048.jpg', 1527, 450, 545, 'mirror', [1037, 27, 983, 1500]],
 };
 
 // Hotové fotky koťátka pro jeho stránku (seznam vytváří scripts/kitten-photos.mjs)

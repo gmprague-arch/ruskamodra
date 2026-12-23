@@ -255,6 +255,7 @@ export default {
     lead: 'News from the cattery and photos of Vanessa and Adele are also on the Russian Blue Cattery Vamiron, CZ page.',
     stats: [{ value: '3,100+', label: 'followers' }],
     cta: 'Follow on Facebook',
+    photoAlt: 'A young Russian Blue cat from the VAMIRON, CZ cattery',
   },
 
   consent: {
@@ -322,11 +323,16 @@ export default {
     mainVideoTitle: 'The whole litter in one video',
     bonusVideoTitle: (L) => `Kittens of litter ${L}`,
     factVideos: 'Videos',
+    parentBorn: (d) => `born ${d}`,
     factBorn: 'Born',
     sexes: (m, f) => [m && `${m} ${m === 1 ? 'boy' : 'boys'}`, f && `${f} ${f === 1 ? 'girl' : 'girls'}`].filter(Boolean).join(', '),
     weightsTitle: 'How the kittens gained weight',
     weightsLead: 'We weighed the kittens every day, later every few days. The chart shows the weight in grams by the kitten’s age.',
     chartHint: 'Each kitten has its own row, all drawn to the same scale. Hover over or tap the chart to see every kitten’s weight on that day.',
+    gainTitle: 'Weight gain',
+    gain: (g, w) => `+${g} g in ${w} weeks`,
+    chartHintOne: 'Weight in grams since birth. Hover over or tap the chart to see the weight on that day.',
+    chartLabelOne: (name) => `Weight chart of ${name}`,
     chartNow: (w, d) => `${w} g · day ${d}`,
     chartLabel: (L) => `Weight gain chart of litter ${L}`,
     axisDays: 'days since birth',
@@ -422,8 +428,8 @@ export default {
     text: 'A FIFe-registered Russian Blue cattery and member of the Prague 4 cat breeders’ club. Since 2016 we raised 8 litters and filmed every kitten week by week. Today we help people find a kitten from breeders we trust.',
     cta: 'Our story',
     profile: 'Full profile',
-    vanessa: { name: 'Vanessa', meta: 'born 24 Sep 2015 · founder of the cattery' },
-    adele: { name: 'Adele', meta: 'born 10 Feb 2017 · mother of litters C, E, F, G and H' },
+    vanessa: { name: 'Vanessa', meta: 'born 24 Sep 2015 · founder of the cattery', litters: 'Mother of litters A, B and D' },
+    adele: { name: 'Adele', meta: 'born 10 Feb 2017 · from Vanessa’s first litter', litters: 'Mother of litters C, E, F, G and H' },
   },
 
   guideTeaser: {
@@ -550,7 +556,7 @@ export default {
         img: 'vanessa-ruska-modra',
         article: 'vanessa-ruska-modra-kocka',
         name: 'Vanessa ❤️',
-        facts: ['Born 24 Sep 2015', 'Founder of the cattery', 'FIFe pedigree, 10+ generations', 'Weight 2.9 kg'],
+        facts: ['Born 24 Sep 2015', 'Founder of the cattery', 'Mother of litters A, B, D', 'FIFe pedigree, 10+ generations', 'Weight 2.9 kg'],
         text: 'Cuddly and playful, she adores fetching a toy mouse. She likes watching the street from the windowsill and sleeps on the duvet at night. A model, caring mother of litters A, B and D.',
       },
       {

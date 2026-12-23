@@ -46,7 +46,7 @@ Hledejte v souborech `TODO` – to jsou místa, kde chybí údaje.
 
 ---
 
-## Stránky koťat (fotky a rodokmen)
+## Stránky koťat (fotky, váhové přírůstky a rodokmen)
 
 Každé koťátko má stránku, např. `/vrhy-kotatek/vrh-a/adele-vamiron/`: nahoře základní údaje, pak fotky (když nějaké má) a pod nimi rodokmen. Odkaz na ni je jméno na kartě koťátka na stránce vrhu. Build vypíše běžnou tabulku `<table class="pedigree">` s 10 generacemi
 a `pedigree.js` ji v prohlížeči nahradí interaktivním stromem. Bez JavaScriptu zůstane tabulka.
@@ -74,6 +74,10 @@ a `pedigree.js` ji v prohlížeči nahradí interaktivním stromem. Bez JavaScri
 ## Každá úprava platí pro všechny jazyky
 
 Obsah, fotky, rodokmeny i odkazy měňte vždy zároveň v češtině, angličtině a němčině (`src/i18n/{cs,en,de}.mjs` a texty v `src/data/`). Také náhled před zveřejněním musí obsahovat všechny tři jazyky, aby v něm fungoval přepínač.
+
+## Jednotný vzhled koček
+
+Kočky a matky jsou vždy růžové (`#F08FB0`), kocouři a otcové modří (`#60A5FA`): kolečko, rámeček i záře karty. Platí to pro stránky vrhů, stránky koťat i rodokmeny, pro všechny kočky stejně. Karty rodičů kreslí jedna funkce `parentCards` v `src/templates/pages.mjs`.
 
 ## Přidání dalšího jazyka (EN, DE, SK, PL, HU, RU, ES, PT, JA)
 

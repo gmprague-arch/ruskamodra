@@ -255,6 +255,7 @@ export default {
     lead: 'Neuigkeiten aus der Zucht und Fotos von Vanessa und Adele finden Sie auch auf der Seite Russian Blue Cattery Vamiron, CZ.',
     stats: [{ value: '3.100+', label: 'Follower' }],
     cta: 'Auf Facebook folgen',
+    photoAlt: 'Junge Russisch-Blau-Katze aus der Zucht VAMIRON, CZ',
   },
 
   consent: {
@@ -322,11 +323,16 @@ export default {
     mainVideoTitle: 'Der ganze Wurf in einem Video',
     bonusVideoTitle: (L) => `Die Kitten des Wurfs ${L}`,
     factVideos: 'Videos',
+    parentBorn: (d) => `geboren am ${d}`,
     factBorn: 'Geburt',
     sexes: (m, f) => [m && `${m} ${m === 1 ? 'Junge' : 'Jungen'}`, f && `${f} Mädchen`].filter(Boolean).join(', '),
     weightsTitle: 'Wie die Kitten zugenommen haben',
     weightsLead: 'Wir haben die Kitten jeden Tag gewogen, später alle paar Tage. Das Diagramm zeigt das Gewicht in Gramm nach dem Alter des Kittens.',
     chartHint: 'Jedes Kitten hat eine eigene Zeile, alle im gleichen Maßstab. Fahren Sie mit der Maus über das Diagramm oder tippen Sie darauf, um das Gewicht aller Kitten an diesem Tag zu sehen.',
+    gainTitle: 'Gewichtszunahme',
+    gain: (g, w) => `+${g} g in ${w} Wochen`,
+    chartHintOne: 'Gewicht in Gramm seit der Geburt. Fahren Sie mit der Maus über das Diagramm oder tippen Sie darauf, um das Gewicht an diesem Tag zu sehen.',
+    chartLabelOne: (name) => `Gewichtsdiagramm von ${name}`,
     chartNow: (w, d) => `${w} g · Tag ${d}`,
     chartLabel: (L) => `Gewichtsdiagramm des Wurfs ${L}`,
     axisDays: 'Tage seit der Geburt',
@@ -422,8 +428,8 @@ export default {
     text: 'Eine bei der FIFe registrierte Russisch Blau Zucht und Mitglied des Katzenzüchtervereins Prag 4. Seit 2016 haben wir 8 Würfe aufgezogen und jedes Kitten Woche für Woche gefilmt. Heute helfen wir Interessenten, ein Kitten bei Züchtern zu finden, denen wir vertrauen.',
     cta: 'Unsere Geschichte',
     profile: 'Ganzer Steckbrief',
-    vanessa: { name: 'Vanessa', meta: 'geb. 24. 9. 2015 · Gründerin der Zucht' },
-    adele: { name: 'Adele', meta: 'geb. 10. 2. 2017 · Mutter der Würfe C, E, F, G und H' },
+    vanessa: { name: 'Vanessa', meta: 'geb. 24. 9. 2015 · Gründerin der Zucht', litters: 'Mutter der Würfe A, B und D' },
+    adele: { name: 'Adele', meta: 'geb. 10. 2. 2017 · aus Vanessas erstem Wurf', litters: 'Mutter der Würfe C, E, F, G und H' },
   },
 
   guideTeaser: {
@@ -550,7 +556,7 @@ export default {
         img: 'vanessa-ruska-modra',
         article: 'vanessa-ruska-modra-kocka',
         name: 'Vanessa ❤️',
-        facts: ['Geboren 24. 9. 2015', 'Gründerin der Zucht', 'FIFe-Stammbaum, 10+ Generationen', 'Gewicht 2,9 kg'],
+        facts: ['Geboren 24. 9. 2015', 'Gründerin der Zucht', 'Mutter der Würfe A, B, D', 'FIFe-Stammbaum, 10+ Generationen', 'Gewicht 2,9 kg'],
         text: 'Verschmust und verspielt, liebt es, eine Spielmaus zu apportieren. Beobachtet gern die Straße vom Fensterbrett und schläft abends auf der Bettdecke. Eine vorbildliche, fürsorgliche Mutter der Würfe A, B und D.',
       },
       {
