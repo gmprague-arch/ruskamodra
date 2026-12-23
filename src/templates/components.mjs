@@ -7,6 +7,7 @@ import { litterPages } from '../data/litter-pages.mjs';
 import { catteries } from '../data/catteries.mjs';
 import { readFileSync } from 'node:fs';
 import { irisDataUri } from '../data/iris.mjs';
+import { flag } from './flags.mjs';
 
 const images = JSON.parse(readFileSync(new URL('../../data/images.json', import.meta.url), 'utf8'));
 
@@ -255,11 +256,11 @@ export const langSwitcher = (lang, key, t) => {
     .filter((l) => l.enabled || site.showUpcomingLanguages)
     .map((l) =>
       l.enabled
-        ? `<li><a href="${pagePath(l.code, key)}" hreflang="${l.hreflang}" lang="${l.hreflang}"${l.code === lang ? ' aria-current="true"' : ''}>${esc(l.label)} <small>${l.short}</small></a></li>`
-        : `<li><span aria-disabled="true" lang="${l.hreflang}">${esc(l.label)} <small>${esc(t.ui.upcoming)}</small></span></li>`
+        ? `<li><a href="${pagePath(l.code, key)}" hreflang="${l.hreflang}" lang="${l.hreflang}"${l.code === lang ? ' aria-current="true"' : ''}>${flag(l.code)}<span class="lang-name">${esc(l.label)}</span> <small>${l.short}</small></a></li>`
+        : `<li><span aria-disabled="true" lang="${l.hreflang}">${flag(l.code)}<span class="lang-name">${esc(l.label)}</span> <small>${esc(t.ui.upcoming)}</small></span></li>`
     )
     .join('');
-  return `<details class="lang"><summary aria-label="${esc(t.ui.language)}: ${esc(cur.label)}">${icon('globe')}${cur.short}</summary><ul class="lang-menu" role="list">${items}</ul></details>`;
+  return `<details class="lang"><summary aria-label="${esc(t.ui.language)}: ${esc(cur.label)}">${flag(cur.code)}${cur.short}</summary><ul class="lang-menu" role="list">${items}</ul></details>`;
 };
 
 // ---------- patička ----------

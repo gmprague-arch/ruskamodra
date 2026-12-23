@@ -269,16 +269,19 @@ p { text-wrap: pretty; }
   font-size: .88rem; font-weight: 600; color: var(--silver-2);
 }
 .lang summary::-webkit-details-marker { display: none; }
-.lang summary svg { width: 18px; height: 18px; }
+.flag { flex: none; width: 24px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(200, 216, 234, 0.35); }
+.lang summary { gap: .55rem; }
+.lang summary .flag { box-shadow: 0 0 0 1px rgba(200, 216, 234, 0.5), 0 0 12px rgba(200, 216, 234, 0.45); }
 .lang[open] summary { background: rgba(200, 216, 234, 0.08); }
 .lang-menu {
   position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px; padding: .5rem; z-index: 60;
   list-style: none; background: rgba(15, 21, 34, 0.97); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: var(--shadow);
 }
-.lang-menu a, .lang-menu span {
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+.lang-menu a, .lang-menu span[aria-disabled] {
+  display: flex; align-items: center; gap: .75rem;
   padding: .55rem .75rem; border-radius: 10px; font-size: .93rem; text-decoration: none;
 }
+.lang-name { flex: 1; }
 .lang-menu a:hover { background: rgba(200, 216, 234, 0.08); }
 .lang-menu a[aria-current='true'] { color: var(--emerald-2); }
 .lang-menu span[aria-disabled='true'] { color: #7c8aa0; }
@@ -290,6 +293,8 @@ p { text-wrap: pretty; }
     padding: 1rem var(--pad) 1.5rem; background: #0b0f17; border-bottom: 1px solid var(--line);
     transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity .25s, transform .25s var(--ease), visibility .25s; }
   .nav[data-open='true'] { opacity: 1; transform: none; visibility: visible; }
+  /* dlouhá nabídka jazyků se na mobilu posouvá uvnitř menu */
+  .nav { max-height: calc(100vh - 72px); max-height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain; }
   .nav-list { flex-direction: column; }
   .nav-list a { padding: .85rem 1rem; font-size: 1.05rem; }
   .header-cta { display: inline-flex; align-self: stretch; order: -1; margin-bottom: .25rem; }
