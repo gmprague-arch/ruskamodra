@@ -751,7 +751,7 @@ p { text-wrap: pretty; }
 .foto-grid button { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius-sm); overflow: hidden; }
 .foto-grid img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; }
 .foto--4x5 { --r: .8; } .foto--3x2 { --r: 1.5; } .foto--1x1 { --r: 1; }
-.foto--9x16 { --r: .5625; } .foto--2x3 { --r: .6694; } .foto--16x9 { --r: 1.7762; } .foto--2x1 { --r: 2.0574; }
+.foto--9x16 { --r: .5625; } .foto--2x3 { --r: .6694; } .foto--16x9 { --r: 1.7762; } .foto--2x1 { --r: 2.0574; } .foto--3x4 { --r: .75; } .foto--4x3 { --r: 1.3333; } .foto--6x5 { --r: 1.2; }
 @media (max-width: 760px) { .foto-grid { --row: 108px; gap: .45rem; } }
 .litter-nav-inner { display: flex; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
 @media (max-width: 860px) { .litter-hub { grid-template-columns: 1fr; } .homes { grid-template-columns: repeat(3, 1fr); } }
