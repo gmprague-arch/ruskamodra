@@ -122,7 +122,7 @@ export default {
 
   hero: {
     eyebrow: 'Kocięta rosyjskie niebieskie z rodowodem · Praga',
-    h1: 'Kocięta rosyjskie niebieskie <span class="grad">zdrowe, przytulne i z rodowodem</span>',
+    h1: 'Kocięta rosyjskie niebieskie <span class="grad">zdrowe, przymilne i z rodowodem</span>',
     lead:
       'Szmaragdowe oczka, aksamitne srebrne futerko i charakter stworzony do przytulania. Pokażemy ci, jak kocięta rosną tydzień po tygodniu – i polecimy sprawdzoną hodowlę, w której zarezerwujesz swojego.',
     ctaPrimary: 'Gdzie kupić kociaka',
@@ -568,7 +568,7 @@ export default {
         article: 'adele-vamiron-ruska-modra-kocka',
         name: 'Adele ❤️',
         facts: ['Ur. 10.02.2017', 'Z pierwszego miotu Vanessy', 'Matka miotów C, E, F, G, H', 'Waga 3,3 kg'],
-        text: 'Wśród rodzeństwa buntowniczka i organizatorka wszystkich psot. Temperamentna, ale bardzo miła i przytulna – nie obraża się i nie złości.',
+        text: 'Wśród rodzeństwa buntowniczka i organizatorka wszystkich psot. Temperamentna, ale bardzo miła i przymilna – nie obraża się i nie złości.',
       },
     ],
     healthTitle: 'Badania zdrowotne naszych kotów',

@@ -219,7 +219,7 @@ export default {
       { label: 'お手入れの手間', value: 1 },
       { label: '鳴き声の大きさ', value: 1 },
     ],
-    scale: '／5',
+    scale: '/ 5',
     cta: '品種ガイドを読む',
   },
 

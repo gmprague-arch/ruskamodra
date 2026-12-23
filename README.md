@@ -1,4 +1,4 @@
-# ruskamodra – nový web (CZ verze, připravený na 10 jazyků)
+# ruskamodra – nový web (10 jazyků)
 
 Statický web bez databáze a backendu. Hotový web je ve složce **`dist/`** – tu stačí nahrát na hosting.
 
@@ -73,24 +73,28 @@ a `pedigree.js` ji v prohlížeči nahradí interaktivním stromem. Bez JavaScri
 
 ## Každá úprava platí pro všechny jazyky
 
-Obsah, fotky, rodokmeny i odkazy měňte vždy zároveň v češtině, angličtině a němčině (`src/i18n/{cs,en,de}.mjs` a texty v `src/data/`). Také náhled před zveřejněním musí obsahovat všechny tři jazyky, aby v něm fungoval přepínač.
+Obsah, fotky, rodokmeny i odkazy měňte vždy zároveň ve všech 10 jazycích (CS, EN, DE, SK, PL, HU, RU, ES, PT, JA). Kde texty jsou:
+
+- `src/i18n/<jazyk>.mjs`: texty stránek; `src/data/articles.<jazyk>.mjs`: články (čeština v `articles.mjs`)
+- `src/i18n/data-tr.mjs` (EN, DE) a `data-tr-more.mjs` (ostatní): příběhy vrhů a popisky videí
+- `src/data/videos.mjs` (CS, EN, DE) a `src/i18n/videos-tr.mjs` (ostatní): vybraná videa z YouTube
+- `src/i18n/privacy.mjs`: ochrana osobních údajů; `src/assets/js/pedigree.js` → `TEXTS`: ovládání rodokmenu
+
+## Náhled do počítače
+
+`npm run build && npm run nahled` vytvoří složku `nahled-pc/`: jeden soubor HTML na jazyk (`index.html` je čeština) a společné styly a skripty. Otevírá se dvojklikem, přepínač jazyků funguje. Fotky se berou z ostrého webu, takže je potřeba internet. Fotky, které na webu ještě nejsou, předejte jako parametr: `npm run nahled -- /foto/vrh-a/nova.jpg`.
 
 ## Jednotný vzhled koček
 
 Kočky a matky jsou vždy růžové (`#F08FB0`), kocouři a otcové modří (`#60A5FA`): kolečko, rámeček i záře karty. Platí to pro stránky vrhů, stránky koťat i rodokmeny, pro všechny kočky stejně. Karty rodičů kreslí jedna funkce `parentCards` v `src/templates/pages.mjs`.
 
-## Přidání dalšího jazyka (EN, DE, SK, PL, HU, RU, ES, PT, JA)
+## Přidání dalšího jazyka
 
-1. Zkopírujte `src/i18n/cs.mjs` jako např. `src/i18n/en.mjs`.
-2. Přeložte **a lokalizujte** texty – klíčová slova podle toho, jak lidé v dané zemi hledají
-   (EN „Russian Blue kittens for sale“, DE „Russisch Blau Kitten kaufen“, PL „kot rosyjski niebieski hodowla“…).
-3. V `site.config.mjs` přepněte u jazyka `enabled: true`.
-4. Do `src/data/videos.mjs` doplňte titulky videí v daném jazyce (kanál je má).
-5. `npm run build` – automaticky vznikne `/en/…` se správnými slugy, hreflang maticí, sitemapou,
-   `og:locale` a přepínač jazyků bude vést na stejnou podstránku.
+1. Zkopírujte a přeložte soubory z předchozího seznamu, s klíčovými slovy podle toho, jak lidé v dané zemi hledají.
+2. V `site.config.mjs` doplňte jazyk do `languages` a adresy do `routes`.
+3. `npm run build`: stránky, hreflang, sitemapa i přepínač jazyků vzniknou samy.
 
-Pozn. pro RU a JA: font Inter má cyrilici (stačí přidat soubory `inter-cyrillic-*` z @fontsource),
-nadpisový font Fraunces cyrilici ani japonštinu nemá – prohlížeč automaticky použije systémový patkový font.
+Pozn. k písmům: ruština používá `inter-cyrillic`, nadpisy v ruštině a japonštině jedou systémovým písmem, protože Fraunces tyto znaky nemá.
 
 ---
 

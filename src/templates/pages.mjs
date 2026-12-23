@@ -287,6 +287,7 @@ const pageHero = (lang, key, t) => `
 // ---------- stránky vrhů ----------
 // angličtina má měsíc slovem (10 Feb 2017), číslem by si ho Američané a Evropané spletli se dnem
 const fmtDate = (iso, lang) => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: lang === 'en' ? 'short' : 'numeric', year: 'numeric' }).format(new Date(`${iso}T12:00:00`));
+const gram = (lang) => (lang === 'ru' ? 'г' : 'g');
 const daysBetween = (a, b) => Math.round((new Date(`${b}T12:00:00`) - new Date(`${a}T12:00:00`)) / 864e5);
 // barvy koťátek podle pohlaví: kluci zeleno-modré, holky růžovo-oranžové
 const KCOL = { m: ['#34D399', '#60A5FA', '#818CF8', '#8FA8C8'], f: ['#F08FB0', '#FB923C', '#F87171', '#E879F9', '#F4B860'] };
@@ -321,7 +322,7 @@ const weightChart = (lp, t, only = null) => {
     const line = p.map(([d, w]) => `${x(d) * 10},${y(w)}`).join(' ');
     return `<li class="wlane${single ? ' wlane--one' : ''}"><p class="wlane-name">${single ? gain : `<span class="${kc[i].cls}" aria-hidden="true"></span><strong>${esc(k.name)}</strong>`}<span class="wlane-now" aria-hidden="true"></span></p>
     <svg class="wlane-plot" width="100%" height="${H}" aria-hidden="true" focusable="false">${grid}<line class="ch-base" x1="0" x2="100%" y1="${BASE}" y2="${BASE}"/><svg width="100%" height="${H}" viewBox="0 0 1000 ${H}" preserveAspectRatio="none"><polygon points="0,${BASE} ${line} ${x(last[0]) * 10},${BASE}" fill="${color(i)}" fill-opacity=".13"/><polyline points="${line}" fill="none" stroke="${color(i)}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-    <g class="ch-marks">${marks.map((m, j) => `<g${minor(m, j)}><circle class="ch-dot" cx="${x(m[0])}%" cy="${y(m[1])}" r="4.5" fill="${color(i)}"/><text class="ch-val" x="${x(m[0])}%" y="${y(m[1]) - (single && !j ? 14 : 11)}" text-anchor="${j ? 'end' : 'start'}">${m[1]} g</text></g>`).join('')}</g><g class="ch-now" visibility="hidden"><line class="ch-cursor" y1="${TOP - 8}" y2="${BASE}"/><circle class="ch-dot" r="5.5" fill="${color(i)}"/></g></svg></li>`;
+    <g class="ch-marks">${marks.map((m, j) => `<g${minor(m, j)}><circle class="ch-dot" cx="${x(m[0])}%" cy="${y(m[1])}" r="4.5" fill="${color(i)}"/><text class="ch-val" x="${x(m[0])}%" y="${y(m[1]) - (single && !j ? 14 : 11)}" text-anchor="${j ? 'end' : 'start'}">${m[1]} ${gram(t.lang)}</text></g>`).join('')}</g><g class="ch-now" visibility="hidden"><line class="ch-cursor" y1="${TOP - 8}" y2="${BASE}"/><circle class="ch-dot" r="5.5" fill="${color(i)}"/></g></svg></li>`;
   }).join('');
   const axis = days.map((d) => `<text class="ch-lbl" x="${x(d)}%" y="16" text-anchor="${d === 0 ? 'start' : x(d) > 97 ? 'end' : 'middle'}">${d}</text>`).join('');
   const data = { maxD, maxW, top: TOP, base: BASE, s: series };
@@ -388,7 +389,7 @@ const litterPage = (L) => (lang, t) => {
       <dl class="litter-facts">
         <div><dt>${esc(T.factBorn)}</dt><dd>${esc(fmtDate(lp.born, lang))}</dd></div>
         <div><dt>${esc(T.kittensTitle)}</dt><dd>${esc(T.sexes(kc.filter((k) => k.sex === 'm').length, kc.filter((k) => k.sex === 'f').length))}</dd></div>
-        <div><dt>${esc(T.birthWeight)}</dt><dd>${Math.min(...lp.kittens.map((k) => k.birth))}–${Math.max(...lp.kittens.map((k) => k.birth))} g</dd></div>
+        <div><dt>${esc(T.birthWeight)}</dt><dd>${Math.min(...lp.kittens.map((k) => k.birth))}–${Math.max(...lp.kittens.map((k) => k.birth))} ${gram(lang)}</dd></div>
         <div><dt>${esc(T.factVideos)}</dt><dd>${esc(T.videosCount(lp.videos.length + 1))}</dd></div>
       </dl>
     </div>
@@ -404,7 +405,7 @@ const litterPage = (L) => (lang, t) => {
         const weeks = k.lastDate ? Math.round(daysBetween(lp.born, k.lastDate) / 7) : null;
         const ped = pedigreeOf(L, k.name);
         return `<li${ped ? ' class="has-pedigree"' : ''}>${kittenAvatar(k, kc[j])}<div><strong>${ped ? `<a class="kitten-link" href="${pagePath(lang, ped.key)}">${esc(k.name)} Vamiron,&nbsp;CZ</a>` : `${esc(k.name)} Vamiron,&nbsp;CZ`}</strong>
-        ${k.time ? `<span>${esc(fmtDate(lp.born, lang))}, ${esc(k.time)}</span>` : ''}<span>${esc(T.birthWeight)} ${k.birth} g</span>${weeks ? `<span>${esc(T.lastWeight(k.last, weeks))}</span>` : ''}${ped ? `<span class="kitten-more">${esc(photosOfKitten(L, k.name).length ? t.pedigree.morePhotos : t.pedigree.more)}${icon('arrow')}</span>` : ''}</div></li>`;
+        ${k.time ? `<span>${esc(fmtDate(lp.born, lang))}, ${esc(k.time)}</span>` : ''}<span>${esc(T.birthWeight)} ${k.birth} ${gram(lang)}</span>${weeks ? `<span>${esc(T.lastWeight(k.last, weeks))}</span>` : ''}${ped ? `<span class="kitten-more">${esc(photosOfKitten(L, k.name).length ? t.pedigree.morePhotos : t.pedigree.more)}${icon('arrow')}</span>` : ''}</div></li>`;
       }).join('')}
     </ul>
   </div>
@@ -484,8 +485,8 @@ const kittenPage = (p) => (lang, t) => {
   const facts = [
     [T.factBorn, `${fmtDate(lp.born, lang)}${k.time ? `, ${k.time}` : ''}`],
     [P.sexLabel, P.sex[p.sex]],
-    [T.birthWeight, `${k.birth} g`],
-    weeks && [P.lastWeightLabel(weeks), `${k.last} g`],
+    [T.birthWeight, `${k.birth} ${gram(lang)}`],
+    weeks && [P.lastWeightLabel(weeks), `${k.last} ${gram(lang)}`],
   ].filter(Boolean);
   return `
 <section class="page-hero page-hero--kitten"><div class="container container--wide">
