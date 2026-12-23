@@ -55,5 +55,5 @@ export const parentName = (letter, n) => {
   return `${[...titles, name].join(' ')}, ${country}`;
 };
 export const fatherName = (lp) => parentName(lp.letter, 2);
-// Vanessa zatím zůstává krátce (v rodokmenu je Vanessa Kahraba Talkha)
+// Vanessa je u vrhů záměrně jen křestním jménem (přání majitele); celé jméno zůstává v rodokmenech a popisech
 export const motherName = (lp) => (lp.mother === 'Vanessa' ? 'Vanessa, CZ' : parentName(lp.letter, 3));
