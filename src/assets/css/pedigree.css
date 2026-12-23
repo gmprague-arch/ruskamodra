@@ -158,8 +158,8 @@ button.pg-crumb:hover { background: var(--pg-field); color: #fff; }
 
 /* 6 a více generací: poslední sloupec jen se jmény na jeden řádek */
 .is-small .is-last { border-width: 1px; border-radius: 9px; box-shadow: 0 0 10px -3px color-mix(in srgb, var(--c) 70%, transparent); }
-.is-small .is-last .pg-main { padding: 0 46px 0 10px; }
-.is-small .is-last.can-open .pg-main { padding-right: 88px; }
+.is-small .is-last .pg-main { padding: 0 72px 0 10px; }
+.is-small .is-last.can-open .pg-main { padding-right: 114px; }
 .is-small .is-last .pg-meta { display: none; }
 .is-small .is-last .pg-name { display: block; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
 .pg-scroll.is-tall { max-height: min(84vh, 960px); overflow: auto; padding-block: 0; cursor: grab; }
@@ -167,6 +167,21 @@ button.pg-crumb:hover { background: var(--pg-field); color: #fff; }
 .is-tall .pg-cards { will-change: transform; }
 .pg-card.is-off { content-visibility: hidden; visibility: hidden; }
 .pg-scroll.is-dragged, .pg-scroll.is-dragged * { cursor: grabbing !important; user-select: none; }
+
+/* zkopírovat jméno: dva listy papíru nakreslené rámečky, po zkopírování zelená fajfka */
+.pg-copy { position: absolute; right: 3px; bottom: 2px; width: 26px; height: 24px; padding: 0; border: 0; border-radius: 8px; background: none; color: #c8d8ea; opacity: .8; transition: background .2s, opacity .2s; }
+.pg-copy::before, .pg-copy::after { content: ''; position: absolute; width: 9px; height: 11px; border: 1.5px solid currentColor; border-radius: 2.5px; }
+.pg-copy::before { top: 4px; left: 6px; border-right-color: transparent; border-bottom-color: transparent; }
+.pg-copy::after { top: 7px; left: 9px; }
+.pg-copy:hover, .pg-copy:focus-visible { background: rgba(200, 216, 234, .22); color: #fff; opacity: 1; }
+.pg-copy.is-done { background: var(--pg-green); color: #04140d; opacity: 1; }
+.pg-copy.is-done::before { content: none; }
+.pg-copy.is-done::after { top: 4px; left: 10px; width: 6px; height: 11px; border-width: 0 2.5px 2.5px 0; border-radius: 0; rotate: 45deg; }
+.pg-hit { position: relative; }
+.pg-hit > .pg-name { padding-right: 34px; }
+.pg-hit .pg-copy { top: 7px; right: 6px; bottom: auto; }
+.pg-toast { position: fixed; z-index: 60; bottom: 92px; left: 50%; max-width: min(460px, calc(100vw - 32px)); margin: 0; padding: 11px 18px; border: 1px solid var(--pg-green); border-radius: 14px; background: #12322c; color: #dffcf0; font-weight: 600; text-align: center; box-shadow: 0 14px 40px -8px rgba(0, 0, 0, .8); translate: -50% 12px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, translate .2s, visibility .2s; }
+.pg-toast.is-on { translate: -50% 0; opacity: 1; visibility: visible; }
 
 /* koťátko / aktuální předek */
 .pg-card.is-root { border: 2px solid var(--c); border-radius: 20px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 46px -6px var(--c); }
@@ -176,13 +191,13 @@ button.pg-crumb:hover { background: var(--pg-field); color: #fff; }
 .is-root .pg-main { padding-left: 14px; }
 
 /* +6 → : za poslední generací výřezu jsou další známí předci */
-.pg-more { display: none; position: absolute; right: 6px; bottom: 5px; padding: 0 7px; border-radius: 999px; background: rgba(8, 12, 19, .5); color: #dbe6f2; font-size: 11px; font-weight: 700; line-height: 17px; pointer-events: none; }
+.pg-more { display: none; position: absolute; right: 32px; bottom: 5px; padding: 0 7px; border-radius: 999px; background: rgba(8, 12, 19, .5); color: #dbe6f2; font-size: 11px; font-weight: 700; line-height: 17px; pointer-events: none; }
 .is-last .pg-more { display: block; }
 .is-last.is-root .pg-more { display: none; }
 
 /* 3× : předek se ve výřezu opakuje */
-.pg-dup { position: absolute; right: 6px; bottom: 4px; min-width: 28px; height: 19px; padding: 0 6px; border: 1px solid var(--pg-green); border-radius: 999px; background: #12322c; color: #8ff0cb; font-size: 11px; font-weight: 750; line-height: 1; }
-.is-last.can-open .pg-dup { right: 53px; }                              /* vedle štítku „+6 →“ */
+.pg-dup { position: absolute; right: 32px; bottom: 4px; min-width: 28px; height: 19px; padding: 0 6px; border: 1px solid var(--pg-green); border-radius: 999px; background: #12322c; color: #8ff0cb; font-size: 11px; font-weight: 750; line-height: 1; }
+.is-last.can-open .pg-dup { right: 79px; }                              /* vedle štítku „+6 →“ */
 .pg-dup::after { content: ''; position: absolute; inset: -6px; }     /* větší plocha pro prst */
 .pg-dup:hover, .pg-dup[aria-pressed='true'] { background: var(--pg-green); color: #04140d; }
 .has-same .pg-card:not(.is-same) { opacity: .38; }
@@ -246,4 +261,4 @@ table.pedigree td.unk { color: #b4c2d5; text-align: center; }
 table.pedigree .t { font-weight: 700; color: #c8d8ea; }
 table.pedigree .meta { display: block; color: #b4c2d5; }
 
-@media print { .pg-bar, .pg-dup { display: none; } }
+@media print { .pg-bar, .pg-dup, .pg-copy, .pg-toast { display: none; } }

@@ -253,6 +253,9 @@ export const circles = {
   florence: ['FLORENCE/received_354910312503875.jpeg', 1004, 792, 153],
   frederick: ['Frederick/IMG-20210303-WA0000.jpg', 462, 598, 499, 'mirror'],
   gelja: ['GELJA/IMG-20211007-WA0014.jpg', 931, 457, 499, 'mirror'],
+  // společná fotka na krabicích: Gina je nahoře vlevo, Grace dole vpravo (určil Mirek)
+  gina: ['Gina a Grace společné fotky/IMG-20211007-WA0000.jpg', 498, 591, 134],
+  grace: ['Gina a Grace společné fotky/IMG-20211007-WA0000.jpg', 1069, 1135, 119],
   gepetto: ['Gepetto/IMG_20221222_132419_689.jpg', 415, 170, 149],
   hugo: ['Hugo/1648909555577_resized.jpg', 203, 215, 140],
   // spí s hlavou na bok, kolečko je natočené o 32°, aby byly uši nahoře

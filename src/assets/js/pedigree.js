@@ -35,6 +35,7 @@
       unknown: 'Neznámý předek', deeper: (n) => (n === 1 ? 'Je známá ještě 1 další generace' : n < 5 ? `Jsou známy ještě ${n} další generace` : `Je známo ještě ${n} dalších generací`),
       open: 'zobrazit předky', end: 'předci nejsou známi', same: (n) => `V zobrazené části je ${n}×. Zvýraznit všechny výskyty.`, others: (n) => `a ještě ${n}×`,
       left: 'O generaci zpět', right: 'O generaci dál', up: 'Posunout nahoru', down: 'Posunout dolů', full: 'Celá obrazovka', close: 'Zavřít celou obrazovku',
+      copy: 'Zkopírovat celé jméno', copied: (x) => `Zkopírováno: ${x}`, copyFail: 'Kopírování se nepovedlo.',
     },
     en: {
       region: 'Interactive pedigree', path: 'Path through the pedigree', range: (a, b, m) => (a === b ? `Showing generation ${a} of ${m}` : `Showing generations ${a}–${b} of ${m}`),
@@ -45,6 +46,7 @@
       unknown: 'Unknown ancestor', deeper: (n) => `${n} more ${n === 1 ? 'generation' : 'generations'} on record`,
       open: 'show ancestors', end: 'ancestors unknown', same: (n) => `Appears ${n}× in this view. Highlight every occurrence.`, others: (n) => `and ${n} more`,
       left: 'One generation back', right: 'One generation further', up: 'Scroll up', down: 'Scroll down', full: 'Full screen', close: 'Close full screen',
+      copy: 'Copy full name', copied: (x) => `Copied: ${x}`, copyFail: 'Copying failed.',
     },
     de: {
       region: 'Interaktiver Stammbaum', path: 'Pfad durch den Stammbaum', range: (a, b, m) => (a === b ? `Generation ${a} von ${m}` : `Generationen ${a}–${b} von ${m}`),
@@ -55,6 +57,7 @@
       unknown: 'Unbekannter Ahne', deeper: (n) => (n === 1 ? 'Noch 1 weitere Generation bekannt' : `Noch ${n} weitere Generationen bekannt`),
       open: 'Ahnen anzeigen', end: 'Ahnen unbekannt', same: (n) => `Kommt in dieser Ansicht ${n}× vor. Alle hervorheben.`, others: (n) => `und noch ${n}×`,
       left: 'Eine Generation zurück', right: 'Eine Generation weiter', up: 'Nach oben', down: 'Nach unten', full: 'Vollbild', close: 'Vollbild schließen',
+      copy: 'Ganzen Namen kopieren', copied: (x) => `Kopiert: ${x}`, copyFail: 'Kopieren hat nicht geklappt.',
     },
   };
   const T = TEXTS[(document.documentElement.lang || 'cs').slice(0, 2)] || TEXTS.cs;
@@ -203,7 +206,35 @@
     const fullIcon = svgEl('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }); fullIcon.append(svgEl('path', { d: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5' }));
     bFull.append(fullIcon, bFullText);
     top.append(bFull);
-    box.append(top, bar, rail, heads, view);
+    const toast = el('p', 'pg-toast'); toast.setAttribute('role', 'status');
+    box.append(top, bar, rail, heads, view, toast);
+
+    /* ---------- kopírování celého jména (tituly + jméno) ---------- */
+    function copyBtn(c) {
+      const b = button('pg-copy');
+      b.title = T.copy; b.setAttribute('aria-label', `${T.copy}: ${label(c)}`);
+      return b;
+    }
+    async function toClipboard(text, near) {
+      try { await navigator.clipboard.writeText(text); return true; } catch { /* starší prohlížeč nebo zákaz: zkusíme starou cestu */ }
+      const back = document.activeElement, area = el('textarea', 'pg-sr');
+      area.value = text; area.readOnly = true;
+      near.append(area); area.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch { /* nepodporováno */ }
+      area.remove(); if (back) back.focus({ preventScroll: true });
+      return ok;
+    }
+    let toastTimer = 0;
+    async function copyName(b, c) {
+      const ok = await toClipboard(label(c), b.parentElement);
+      for (const x of box.querySelectorAll('.pg-copy.is-done')) x.classList.remove('is-done');
+      b.classList.toggle('is-done', ok);
+      toast.textContent = ok ? T.copied(label(c)) : T.copyFail;
+      toast.classList.add('is-on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { b.classList.remove('is-done'); toast.classList.remove('is-on'); }, 2200);
+    }
 
     /* ---------- karta kočky ---------- */
     function badges(c, into) {
@@ -230,7 +261,7 @@
       if (c.photo) { const img = el('img', 'pg-photo'); img.src = c.photo; img.alt = ''; img.width = img.height = 240; main.append(img); }
       main.append(text);
       main.title = label(c);
-      card.append(main);
+      card.append(main, copyBtn(c));
       if (c.depth > 0) { const more = el('span', 'pg-more', `+${c.depth} →`); more.title = T.deeper(c.depth); more.setAttribute('aria-hidden', 'true'); card.append(more); }
       return card;
     }
@@ -259,7 +290,7 @@
       const height = Math.max(2 ** span * (leafH + gapY) - gapY, rootH);
       const tall = height > (state.full ? view.clientHeight - 54 : 1150);                                                 // vysoký strom se posouvá uvnitř rámu, ovládání zůstává na očích
       if (tall) animate = false;
-      const lastW = small ? Math.max(cardW, 300) : cardW;                         // jméno na jednom řádku potřebuje širší kartu
+      const lastW = small ? Math.max(cardW, 326) : cardW;                         // jméno na jednom řádku potřebuje širší kartu
       const width = span * (cardW + gapX) + lastW;
 
       stage.classList.toggle('no-anim', !animate);
@@ -553,8 +584,9 @@
     list.addEventListener('click', (e) => {
       const card = e.target.closest('.pg-card');
       if (!card) return;
-      const c = nodes.get(+card.dataset.n);
-      if (e.target.closest('.pg-dup')) {                        // ikona „3×“ zvýraznění připne, druhé kliknutí ho zruší
+      const c = nodes.get(+card.dataset.n), copy = e.target.closest('.pg-copy');
+      if (copy) copyName(copy, c);
+      else if (e.target.closest('.pg-dup')) {                        // ikona „3×“ zvýraznění připne, druhé kliknutí ho zruší
         state.pinned = state.pinned === c.key ? null : c.key;
         highlight(state.pinned);
         for (const [n, k] of cards) { const d = k.querySelector('.pg-dup'); if (d) d.setAttribute('aria-pressed', String(!!state.pinned && nodes.get(n).key === state.pinned)); }
@@ -614,6 +646,7 @@
         const li = el('li', `pg-hit pg-hit--${c.sex}`);
         const name = el('div', 'pg-name'); badges(c, name); name.append(c.name);
         if (c.meta) name.append(' ', el('span', 'pg-meta', c.meta));
+        const copy = copyBtn(c); copy.addEventListener('click', () => copyName(copy, c));
         const where = el('div', 'pg-where');
         for (const n of at.slice(0, MAX_AT)) {
           const b = button('pg-at', place(n));
@@ -623,7 +656,7 @@
           where.append(b);
         }
         if (at.length > MAX_AT) where.append(el('span', 'pg-meta', T.others(at.length - MAX_AT)));
-        li.append(name, where); ul.append(li);
+        li.append(name, copy, where); ul.append(li);
       }
       results.append(ul);
       if (hits.length > MAX_CATS) results.append(el('p', 'pg-count', T.more(MAX_CATS)));
