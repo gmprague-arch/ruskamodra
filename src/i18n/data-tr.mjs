@@ -1,5 +1,6 @@
 // Překlady dat (titulky videí vrhů, příběhy vrhů, popisky ve videích YouTube).
-// Čeština je zdroj; pro EN a DE se texty nahrazují tady.
+// Čeština je zdroj; EN a DE jsou tady, ostatní jazyky v data-tr-more.mjs.
+import more from './data-tr-more.mjs';
 
 const short = {
   en: {
@@ -24,6 +25,18 @@ const short = {
   },
 };
 
+// „7. týden“ (more = „– další video“)
+const week = {
+  en: (n, extra) => `Week ${n}${extra ? ' – another video' : ''}`,
+  de: (n, extra) => `Woche ${n}${extra ? ' – weiteres Video' : ''}`,
+};
+
+// „Video, které mapuje 14 týdnů života koťátek vrhu C“
+const movie = {
+  en: (n, L) => `${n} weeks in the life of the kittens${L ? ` of litter ${L}` : ''} in one video`,
+  de: (n, L) => `${n} Wochen im Leben der Kitten${L ? ` des Wurfs ${L}` : ''} in einem Video`,
+};
+
 // krátký text videa / popisek tabulky
 export const trText = (lang, s) => {
   if (!s || lang === 'cs') return s;
@@ -31,9 +44,9 @@ export const trText = (lang, s) => {
   if (!d) return s;
   if (d[s]) return d[s];
   let m = /^(\d+)\. týden( – další video)?$/.exec(s);
-  if (m) return lang === 'de' ? `Woche ${m[1]}${m[2] ? ' – weiteres Video' : ''}` : `Week ${m[1]}${m[2] ? ' – another video' : ''}`;
+  if (m) return week[lang](m[1], Boolean(m[2]));
   m = /^Video, které mapuje (\d+) týdnů života koťátek(?: vrhu ([A-H]))?$/.exec(s);
-  if (m) return lang === 'de' ? `${m[1]} Wochen im Leben der Kitten${m[2] ? ` des Wurfs ${m[2]}` : ''} in einem Video` : `${m[1]} weeks in the life of the kittens${m[2] ? ` of litter ${m[2]}` : ''} in one video`;
+  if (m) return movie[lang](m[1], m[2]);
   return s;
 };
 
@@ -60,4 +73,12 @@ const stories = {
     H: ['Die Kitten des Wurfs H sind da. Am 4. 2. 2022 brachte Adele drei Kitten des Wurfs „H“ zur Welt.'],
   },
 };
+
+for (const [lang, d] of Object.entries(more)) {
+  short[lang] = d.short;
+  week[lang] = d.week;
+  movie[lang] = d.movie;
+  stories[lang] = d.stories;
+}
+
 export const trStory = (lang, lp) => stories[lang]?.[lp.letter] ?? lp.story;

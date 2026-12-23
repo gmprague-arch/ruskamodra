@@ -553,7 +553,7 @@ const litterCard = (lp, lang, t, tag = 'h2') => {
 const fmtArticleDate = (d, lang) => new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${d}T12:00:00`));
 const fillLinks = (html, lang) => html.replace(/\{\{(page|article):([^|}]+)\|([^}]+)\}\}/g, (_, kind, k, text) => `<a href="${pagePath(lang, kind === 'article' ? `article-${k}` : k)}">${text}</a>`);
 const wallpapers = (() => { try { return JSON.parse(readFileSync(new URL('../../data/wallpapers.json', import.meta.url), 'utf8')); } catch { return {}; } })();
-const mb = (b, lang = 'cs') => `${(b / 1048576).toFixed(1).replace('.', lang === 'en' ? '.' : ',')} MB`;
+const mb = (b, lang = 'cs') => `${(b / 1048576).toFixed(1).replace('.', lang === 'en' || lang === 'ja' ? '.' : ',')} MB`;
 const wallpaperGallery = (set, t) => {
   const W = t.blogPage.wp, data = wallpapers[set];
   if (!data) return '';

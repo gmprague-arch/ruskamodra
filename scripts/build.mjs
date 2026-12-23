@@ -138,7 +138,7 @@ ${ogLocaleAlt}
 <meta name="twitter:image" content="${ogImg}">
 <meta name="twitter:image:alt" content="${esc(t.images['kotatka-ruska-modra-hero'])}">
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+${lang === 'ja' ? '' : `<link rel="preload" href="/fonts/${lang === 'ru' ? 'inter-cyrillic' : 'fraunces-latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`}
 <link rel="stylesheet" href="${cssFile}">
 <script src="${jsFile}" defer></script>
 ${key.startsWith('pedigree-') ? `<link rel="stylesheet" href="${pedCssFile}">\n<script src="${pedJsFile}" defer></script>` : ''}

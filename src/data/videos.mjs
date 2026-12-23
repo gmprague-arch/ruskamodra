@@ -104,3 +104,10 @@ export const litters = [
 export const extraPlaylists = [
   { key: 'catsPlaylist', list: 'PLBr0vR-ivW8T4CS73HZXAS1cdBtLeWKRr' }, // VANESSA & ADELE (21 videí)
 ];
+
+// ---------- Překlady videí pro další jazyky (SK, PL, HU, RU, ES, PT, JA) ----------
+import { videosTr } from '../i18n/videos-tr.mjs';
+for (const v of [promo, ...videos]) {
+  Object.assign(v.title, videosTr[v.id]?.title);
+  Object.assign(v.desc, videosTr[v.id]?.desc);
+}
