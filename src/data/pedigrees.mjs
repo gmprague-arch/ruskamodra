@@ -47,3 +47,13 @@ export const pedigrees = Object.entries(files).flatMap(([letter, file]) => {
   }));
 });
 export const pedigreeOf = (letter, name) => pedigrees.find((p) => p.letter === letter && p.name === name);
+
+// Celé jméno rodiče s tituly a zemí přímo z rodokmenu (např. „IC Benjamin Jeryje, CZ“); 2 = otec, 3 = matka
+export const parentName = (letter, n) => {
+  const { cats, tree } = pedigrees.find((p) => p.letter === letter).data;
+  const [name, titles, , country] = cats[tree[n - 2]];
+  return `${[...titles, name].join(' ')}, ${country}`;
+};
+export const fatherName = (lp) => parentName(lp.letter, 2);
+// Vanessa zatím zůstává krátce (v rodokmenu je Vanessa Kahraba Talkha)
+export const motherName = (lp) => (lp.mother === 'Vanessa' ? 'Vanessa, CZ' : parentName(lp.letter, 3));

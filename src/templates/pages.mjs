@@ -8,7 +8,7 @@ import { videos, promo, litters, extraPlaylists } from '../data/videos.mjs';
 import { gallery, instagramFallback, facebookPhotos } from '../data/gallery.mjs';
 import { litterPages } from '../data/litter-pages.mjs';
 import { photosFor } from '../data/kitten-photos.mjs';
-import { pedigrees, pedigreeOf, kittenPhoto, females } from '../data/pedigrees.mjs';
+import { pedigrees, pedigreeOf, kittenPhoto, females, fatherName, motherName } from '../data/pedigrees.mjs';
 import { articles, localArticle } from '../data/articles.mjs';
 import { trText, trStory } from '../i18n/data-tr.mjs';
 import {
@@ -363,10 +363,10 @@ const parentBorn = {
 const parentCards = (lp, lang, T) => {
   const art = motherArticle[lp.mother];
   const card = (name, full, role, sex) => `${avatar(name, full, sex)}<div><strong>${esc(full)}</strong><span>${esc(role)}</span>${parentBorn[name] ? `<span class="parent-born">${esc(T.parentBorn(fmtDate(parentBorn[name], lang), sex))}</span>` : ''}</div>`;
-  const mom = card(lp.mother, `${lp.mother}, CZ`, T.mother, 'f');
+  const mom = card(lp.mother, motherName(lp), T.mother, 'f');
   return `<ul class="family-grid family-grid--parents" role="list">
       <li class="parent parent--f">${art ? `<a class="parent-link" href="${pagePath(lang, `article-${art}`)}">${mom}${icon('arrow')}</a>` : `<div class="parent-link">${mom}</div>`}</li>
-      <li class="parent parent--m"><div class="parent-link">${card(lp.father, lp.father, T.father, 'm')}</div></li>
+      <li class="parent parent--m"><div class="parent-link">${card(lp.father, fatherName(lp), T.father, 'm')}</div></li>
     </ul>`;
 };
 
@@ -543,7 +543,7 @@ const litterCard = (lp, lang, t, tag = 'h2') => {
       <div class="lcard-head"><span class="litter-thumb"><img src="https://i.ytimg.com/vi/${info.thumb}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
         <div><${tag}><a class="lcard-link" href="${pagePath(lang, `litter-${lp.letter}`)}">${esc(T.h1Fn(lp.letter))}</a></${tag}>
         <p>${esc(fmtDate(lp.born, lang))}<br>${esc(T.kittensNum(lp.kittens.length))} · ${esc(T.videosCount(lp.videos.length + (lp.main ? 1 : 0)))}</p></div></div>
-      <ul class="lcard-parents" role="list">${parent(lp.mother, `${lp.mother}, CZ`, T.mother, 'f')}${parent(lp.father, lp.father, T.father, 'm')}</ul>
+      <ul class="lcard-parents" role="list">${parent(lp.mother, motherName(lp), T.mother, 'f')}${parent(lp.father, fatherName(lp), T.father, 'm')}</ul>
       <ul class="lcard-kids" role="list">${lp.kittens.map((k) => `<li><a href="${pagePath(lang, pedigreeOf(lp.letter, k.name).key)}">${avatar(k.name, '', females.has(k.name) ? 'f' : 'm')}<span>${esc(k.name)}</span></a></li>`).join('')}</ul>
     </li>`;
 };

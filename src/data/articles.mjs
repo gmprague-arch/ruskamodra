@@ -254,9 +254,9 @@ export const articles = [
       { h2: 'Amos Vamiron, CZ' },
       { p: `Vrh A · 2017 · syn Vanessy · otec CH Czar Pyotr von Rhiannon, DE · ${ext('https://www.instagram.com/explore/tags/amosvamiron/', 'Fotky na Instagramu #amosvamiron')}` },
       { h2: 'Cliff Vamiron, CZ' },
-      { p: `Vrh C · 2018 · syn Adele · otec IC Benjamin, CZ · ${ext('https://www.instagram.com/explore/tags/cliffvamiron/', 'Fotky na Instagramu #cliffvamiron')}` },
+      { p: `Vrh C · 2018 · syn Adele · otec IC Benjamin Jeryje, CZ · ${ext('https://www.instagram.com/explore/tags/cliffvamiron/', 'Fotky na Instagramu #cliffvamiron')}` },
       { h2: 'Cathleen Vamiron, CZ' },
-      { p: `Vrh C · 2018 · dcera Adele · otec IC Benjamin, CZ · ${ext('https://www.instagram.com/explore/tags/cathleenvamiron/', 'Fotky na Instagramu #cathleenvamiron')}` },
+      { p: `Vrh C · 2018 · dcera Adele · otec IC Benjamin Jeryje, CZ · ${ext('https://www.instagram.com/explore/tags/cathleenvamiron/', 'Fotky na Instagramu #cathleenvamiron')}` },
     ],
   },
 ];

@@ -220,9 +220,9 @@ export default {
       { h2: 'Amos Vamiron, CZ' },
       { p: `Litter A · 2017 · Vanessa’s son · sire CH Czar Pyotr von Rhiannon, DE · ${ext('https://www.instagram.com/explore/tags/amosvamiron/', 'Photos on Instagram #amosvamiron')}` },
       { h2: 'Cliff Vamiron, CZ' },
-      { p: `Litter C · 2018 · Adele’s son · sire IC Benjamin, CZ · ${ext('https://www.instagram.com/explore/tags/cliffvamiron/', 'Photos on Instagram #cliffvamiron')}` },
+      { p: `Litter C · 2018 · Adele’s son · sire IC Benjamin Jeryje, CZ · ${ext('https://www.instagram.com/explore/tags/cliffvamiron/', 'Photos on Instagram #cliffvamiron')}` },
       { h2: 'Cathleen Vamiron, CZ' },
-      { p: `Litter C · 2018 · Adele’s daughter · sire IC Benjamin, CZ · ${ext('https://www.instagram.com/explore/tags/cathleenvamiron/', 'Photos on Instagram #cathleenvamiron')}` },
+      { p: `Litter C · 2018 · Adele’s daughter · sire IC Benjamin Jeryje, CZ · ${ext('https://www.instagram.com/explore/tags/cathleenvamiron/', 'Photos on Instagram #cathleenvamiron')}` },
     ],
   },
 };
