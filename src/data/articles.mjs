@@ -1,7 +1,7 @@
 // Články převzaté ze starého webu (vamiron_v4) – texty zachované, jen opravené zjevné překlepy.
 // Bloky: { h2 }, { h3 }, { p } (HTML), { ul: [HTML…] }, { ol: [HTML…] }, { note } (HTML), { quote } (HTML)
 // Odkazy uvnitř textu: ext(url, text) = externí odkaz, {{page:klíč}} a {{article:slug}} se při buildu nahradí adresou.
-// Zatím jen česky – ostatní jazyky převezmou české texty, dokud nebudou přeložené.
+// Čeština je zdroj; překlady jsou v articles.<jazyk>.mjs. Chybějící pole převezme češtinu.
 const ext = (url, text) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 const yt = (id, text) => ext(`https://youtu.be/${id}`, text);
 
@@ -254,17 +254,24 @@ export const articles = [
       { h2: 'Amos Vamiron, CZ' },
       { p: `Vrh A · 2017 · syn Vanessy · otec CH Czar Pyotr von Rhiannon, DE · ${ext('https://www.instagram.com/explore/tags/amosvamiron/', 'Fotky na Instagramu #amosvamiron')}` },
       { h2: 'Cliff Vamiron, CZ' },
-      { p: `Vrh C · 2018 · syn Adele · otec IC Benjamin, CZ · ${ext('https://www.instagram.com/explore/tags/cliffvamiron/', 'Fotky na Instagramu #cliffvamiron')}` },
+      { p: `Vrh C · 2018 · syn Adele · otec IC Benjamin Jeryje, CZ · ${ext('https://www.instagram.com/explore/tags/cliffvamiron/', 'Fotky na Instagramu #cliffvamiron')}` },
       { h2: 'Cathleen Vamiron, CZ' },
-      { p: `Vrh C · 2018 · dcera Adele · otec IC Benjamin, CZ · ${ext('https://www.instagram.com/explore/tags/cathleenvamiron/', 'Fotky na Instagramu #cathleenvamiron')}` },
+      { p: `Vrh C · 2018 · dcera Adele · otec IC Benjamin Jeryje, CZ · ${ext('https://www.instagram.com/explore/tags/cathleenvamiron/', 'Fotky na Instagramu #cathleenvamiron')}` },
     ],
   },
 ];
 
-// ---------- Překlady (EN, DE) – sloučí přeložená pole přes české ----------
+// ---------- Překlady – sloučí přeložená pole přes české ----------
 import en from './articles.en.mjs';
 import de from './articles.de.mjs';
-const TR = { en, de };
+import sk from './articles.sk.mjs';
+import pl from './articles.pl.mjs';
+import hu from './articles.hu.mjs';
+import ru from './articles.ru.mjs';
+import es from './articles.es.mjs';
+import pt from './articles.pt.mjs';
+import ja from './articles.ja.mjs';
+const TR = { en, de, sk, pl, hu, ru, es, pt, ja };
 export const localArticle = (a, lang) => {
   const o = TR[lang]?.[a.slug];
   if (!o) return a;

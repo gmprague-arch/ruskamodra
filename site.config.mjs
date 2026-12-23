@@ -18,7 +18,7 @@ export const site = {
   // Výchozí jazyk = kořen webu (/). Ostatní jazyky jsou v podsložkách (/en/, /de/ …).
   defaultLang: 'cs',
 
-  // 9 jazyků stejně jako YouTube kanál a navíc maďarština.
+  // 9 jazyků stejně jako YouTube kanál a navíc maďarština. Všech 10 je přeložených a zapnutých.
   // enabled: true  -> jazyk se generuje, je v hreflang, sitemapě a přepínači.
   // enabled: false -> zatím se negeneruje; v přepínači se ukáže jako „připravujeme“.
   // Pro zapnutí jazyka: vytvořte src/i18n/<kód>.mjs (zkopírujte cs.mjs, přeložte)
@@ -27,13 +27,13 @@ export const site = {
     { code: 'cs', hreflang: 'cs', ogLocale: 'cs_CZ', label: 'Čeština', short: 'CS', enabled: true },
     { code: 'en', hreflang: 'en', ogLocale: 'en_US', label: 'English', short: 'EN', enabled: true },
     { code: 'de', hreflang: 'de', ogLocale: 'de_DE', label: 'Deutsch', short: 'DE', enabled: true },
-    { code: 'sk', hreflang: 'sk', ogLocale: 'sk_SK', label: 'Slovenčina', short: 'SK', enabled: false },
-    { code: 'pl', hreflang: 'pl', ogLocale: 'pl_PL', label: 'Polski', short: 'PL', enabled: false },
-    { code: 'hu', hreflang: 'hu', ogLocale: 'hu_HU', label: 'Magyar', short: 'HU', enabled: false },
-    { code: 'ru', hreflang: 'ru', ogLocale: 'ru_RU', label: 'Русский', short: 'RU', enabled: false },
-    { code: 'es', hreflang: 'es', ogLocale: 'es_ES', label: 'Español', short: 'ES', enabled: false },
-    { code: 'pt', hreflang: 'pt', ogLocale: 'pt_PT', label: 'Português', short: 'PT', enabled: false },
-    { code: 'ja', hreflang: 'ja', ogLocale: 'ja_JP', label: '日本語', short: 'JA', enabled: false },
+    { code: 'sk', hreflang: 'sk', ogLocale: 'sk_SK', label: 'Slovenčina', short: 'SK', enabled: true },
+    { code: 'pl', hreflang: 'pl', ogLocale: 'pl_PL', label: 'Polski', short: 'PL', enabled: true },
+    { code: 'hu', hreflang: 'hu', ogLocale: 'hu_HU', label: 'Magyar', short: 'HU', enabled: true },
+    { code: 'ru', hreflang: 'ru', ogLocale: 'ru_RU', label: 'Русский', short: 'RU', enabled: true },
+    { code: 'es', hreflang: 'es', ogLocale: 'es_ES', label: 'Español', short: 'ES', enabled: true },
+    { code: 'pt', hreflang: 'pt', ogLocale: 'pt_PT', label: 'Português', short: 'PT', enabled: true },
+    { code: 'ja', hreflang: 'ja', ogLocale: 'ja_JP', label: '日本語', short: 'JA', enabled: true },
   ],
   showUpcomingLanguages: true,
 

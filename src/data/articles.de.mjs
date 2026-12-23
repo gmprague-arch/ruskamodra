@@ -220,9 +220,9 @@ export default {
       { h2: 'Amos Vamiron, CZ' },
       { p: `Wurf A · 2017 · Sohn von Vanessa · Vater CH Czar Pyotr von Rhiannon, DE · ${ext('https://www.instagram.com/explore/tags/amosvamiron/', 'Fotos auf Instagram #amosvamiron')}` },
       { h2: 'Cliff Vamiron, CZ' },
-      { p: `Wurf C · 2018 · Sohn von Adele · Vater IC Benjamin, CZ · ${ext('https://www.instagram.com/explore/tags/cliffvamiron/', 'Fotos auf Instagram #cliffvamiron')}` },
+      { p: `Wurf C · 2018 · Sohn von Adele · Vater IC Benjamin Jeryje, CZ · ${ext('https://www.instagram.com/explore/tags/cliffvamiron/', 'Fotos auf Instagram #cliffvamiron')}` },
       { h2: 'Cathleen Vamiron, CZ' },
-      { p: `Wurf C · 2018 · Tochter von Adele · Vater IC Benjamin, CZ · ${ext('https://www.instagram.com/explore/tags/cathleenvamiron/', 'Fotos auf Instagram #cathleenvamiron')}` },
+      { p: `Wurf C · 2018 · Tochter von Adele · Vater IC Benjamin Jeryje, CZ · ${ext('https://www.instagram.com/explore/tags/cathleenvamiron/', 'Fotos auf Instagram #cathleenvamiron')}` },
     ],
   },
 };

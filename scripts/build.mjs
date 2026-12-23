@@ -14,7 +14,7 @@ import { join, dirname } from 'node:path';
 import { site, routes, pageOrder, litterKeys, articleKeys, pedigreeKeys } from '../site.config.mjs';
 import { articles, localArticle } from '../src/data/articles.mjs';
 import { litterPages } from '../src/data/litter-pages.mjs';
-import { pedigrees, pedigreesIndexed } from '../src/data/pedigrees.mjs';
+import { pedigrees, pedigreesIndexed, fatherName, motherName } from '../src/data/pedigrees.mjs';
 import { privacy } from '../src/i18n/privacy.mjs';
 import { esc, enabledLangs, pagePath, absUrl, header, footer } from '../src/templates/components.mjs';
 import { pages, photosOfKitten } from '../src/templates/pages.mjs';
@@ -52,7 +52,7 @@ for (const l of enabledLangs) {
     const n = T.kittensNum(lp.kittens.length);
     t.pages[`litter-${lp.letter}`] = {
       title: T.titleFn(lp.letter, year, names),
-      description: T.descFn(lp.letter, date, n, lp.mother, lp.father, names),
+      description: T.descFn(lp.letter, date, n, motherName(lp), fatherName(lp), names),
       navLabel: T.crumbFn(lp.letter), crumb: T.crumbFn(lp.letter),
       h1: T.h1Fn(lp.letter), lead: T.leadFn(date, n, lp.mother),
     };
@@ -138,7 +138,7 @@ ${ogLocaleAlt}
 <meta name="twitter:image" content="${ogImg}">
 <meta name="twitter:image:alt" content="${esc(t.images['kotatka-ruska-modra-hero'])}">
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+${lang === 'ja' ? '' : `<link rel="preload" href="/fonts/${lang === 'ru' ? 'inter-cyrillic' : 'fraunces-latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`}
 <link rel="stylesheet" href="${cssFile}">
 <script src="${jsFile}" defer></script>
 ${key.startsWith('pedigree-') ? `<link rel="stylesheet" href="${pedCssFile}">\n<script src="${pedJsFile}" defer></script>` : ''}
