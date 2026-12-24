@@ -153,6 +153,21 @@ export const kittenPhotos = {
       photos: [
         ['1658862428982.jpg', '3x2', 0, 0.08, 1],
         ['1659338626563.jpg', '3x2', 0, 0.11, 1],
+        ['54503.jpg', 'cela'],
+        ['54514.jpg', 'cela'],
+        ['54530.jpg', '4x5', 0, 0.04, 1],
+        ['54508.jpg', 'cela'],
+        ['54511.jpg', 'cela'],
+        ['54510.jpg', '4x5', 0, 0.15, 1],
+        ['54525.jpg', '4x5', 0, 0.05, 1],
+        ['54527.jpg', 'cela'],
+        ['54529.jpg', 'cela'],
+        ['54544.jpg', '4x5', 0, 0.2, 1],
+        ['54547.jpg', 'cela'],
+        // nahoře vlevo jsou nohy člověka, výřez je bez nich
+        ['54550.jpg', '4x5', 0, 0.25, 1],
+        ['54553.jpg', '4x5', 0, 0.08, 1],
+        ['54559.jpg', '4x5', 0, 0.17, 1],
       ],
     },
     // vynecháno: na IMG_20210203_200532_551 je člověk (hlava kočky z ní je v kolečku)
