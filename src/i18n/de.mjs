@@ -432,8 +432,14 @@ export default {
     adele: { name: 'Adele', meta: 'geb. 10. 2. 2017 · aus Vanessas erstem Wurf', litters: 'Mutter der Würfe C, E, F, G und H' },
   },
 
+  // první varovný signál na úvodu, u doporučených stanic i v průvodci koupí
+  euPassport: {
+    t: 'Das Kitten hat keinen EU-Heimtierausweis.',
+    d: 'Wir empfehlen ihn dringend: Er kostet den Züchter ungefähr so viel wie ein gewöhnlicher Impfpass, erleichtert Reisen außerhalb Tschechiens und ist deutlich glaubwürdiger, denn die Seite mit der Mikrochipnummer muss der Tierarzt mit einer transparenten Schutzfolie versiegeln und der Aufkleber der Tollwutimpfung ist gegen Ablösen gesichert, sodass sich diese Angaben nicht unbemerkt ändern lassen.',
+  },
+
   guideTeaser: {
-    h2: 'Bevor Sie ein Kitten reservieren: 5 Warnzeichen',
+    h2: 'Bevor Sie ein Kitten reservieren: 6 Warnzeichen',
     items: [
       'Der Züchter erlaubt keinen persönlichen Besuch',
       'Übergabe auf einem Parkplatz, am Einkaufszentrum oder an der Tankstelle',

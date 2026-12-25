@@ -432,8 +432,14 @@ export default {
     adele: { name: 'Adele', meta: 'born 10 Feb 2017 · from Vanessa’s first litter', litters: 'Mother of litters C, E, F, G and H' },
   },
 
+  // první varovný signál na úvodu, u doporučených stanic i v průvodci koupí
+  euPassport: {
+    t: 'The kitten has no EU pet passport.',
+    d: 'We strongly recommend one: it costs the breeder about the same as an ordinary vaccination booklet, makes travel outside the Czech Republic easier and is far more trustworthy, because the vet must seal the page with the microchip number under transparent protective film and the rabies vaccine sticker is secured against removal, so these details cannot be altered unnoticed.',
+  },
+
   guideTeaser: {
-    h2: 'Before you reserve a kitten: 5 warning signs',
+    h2: 'Before you reserve a kitten: 6 warning signs',
     items: [
       'The breeder does not allow a personal visit',
       'Handover in a car park, at a shopping centre or a petrol station',

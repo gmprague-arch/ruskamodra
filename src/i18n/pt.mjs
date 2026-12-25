@@ -437,8 +437,14 @@ export default {
     adele: { name: 'Adele', meta: 'n. 10/02/2017 · da primeira ninhada da Vanessa', litters: 'Mãe das ninhadas C, E, F, G e H' },
   },
 
+  // první varovný signál na úvodu, u doporučených stanic i v průvodci koupí
+  euPassport: {
+    t: 'O gatinho não tem passaporte europeu.',
+    d: 'Recomendamo-lo vivamente: ao criador custa mais ou menos o mesmo que um boletim de vacinas normal, facilita as viagens para fora da República Checa e é muito mais fiável, porque o veterinário tem de selar a página com o número do microchip com uma película protetora transparente e a etiqueta da vacina contra a raiva está protegida contra a remoção, pelo que estes dados não podem ser alterados sem que se note.',
+  },
+
   guideTeaser: {
-    h2: 'Antes de reservar um gatinho: 5 sinais de alerta',
+    h2: 'Antes de reservar um gatinho: 6 sinais de alerta',
     items: [
       'O criador não o deixa visitar o gatinho pessoalmente',
       'Entrega num parque de estacionamento, num centro comercial ou numa bomba de gasolina',
