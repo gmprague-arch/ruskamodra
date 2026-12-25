@@ -437,8 +437,14 @@ export default {
     adele: { name: 'Adele', meta: 'szül. 2017. 02. 10. · Vanessa első almából', litters: 'A C, E, F, G és H alom anyja' },
   },
 
+  // první varovný signál na úvodu, u doporučených stanic i v průvodci koupí
+  euPassport: {
+    t: 'A kiscicának nincs EU-s állatútlevele.',
+    d: 'Nyomatékosan ajánljuk: a tenyésztőnek nagyjából annyiba kerül, mint egy hagyományos oltási könyv, megkönnyíti a Csehországon kívüli utazást, és sokkal megbízhatóbb, mert a mikrochip számát tartalmazó oldalt az állatorvosnak átlátszó védőfóliával kell leragasztania, a veszettség elleni oltás matricája pedig eltávolítás ellen védett, így ezeket az adatokat nem lehet észrevétlenül átírni.',
+  },
+
   guideTeaser: {
-    h2: 'Mielőtt kiscicát foglal: 5 figyelmeztető jel',
+    h2: 'Mielőtt kiscicát foglal: 6 figyelmeztető jel',
     items: [
       'A tenyésztő nem engedi a személyes látogatást',
       'Átadás parkolóban, bevásárlóközpontnál vagy benzinkútnál',

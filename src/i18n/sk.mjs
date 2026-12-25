@@ -436,8 +436,14 @@ export default {
     adele: { name: 'Adele', meta: 'nar. 10. 2. 2017 · z prvého vrhu Vanessy', litters: 'Matka vrhov C, E, F, G a H' },
   },
 
+  // první varovný signál na úvodu, u doporučených stanic i v průvodci koupí
+  euPassport: {
+    t: 'Mačiatko nemá európsky pas (EU pas).',
+    d: 'Dôrazne ho odporúčame: chovateľa vyjde podobne ako bežný očkovací preukaz, uľahčí cestovanie mimo Českej republiky a je oveľa dôveryhodnejší, pretože stranu s číslom mikročipu v ňom veterinár povinne prelepuje priehľadnou ochrannou fóliou a nálepka vakcíny proti besnote je zabezpečená proti odlepeniu, takže tieto údaje nemožno nepozorovane prepísať.',
+  },
+
   guideTeaser: {
-    h2: 'Skôr než si mačiatko zarezervujete: 5 varovných signálov',
+    h2: 'Skôr než si mačiatko zarezervujete: 6 varovných signálov',
     items: [
       'Chovateľ neumožní osobnú návštevu mačiatka',
       'Odovzdanie na parkovisku, pri obchodnom centre alebo na benzínke',

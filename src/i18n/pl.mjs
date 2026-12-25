@@ -439,8 +439,14 @@ export default {
     adele: { name: 'Adele', meta: 'ur. 10.02.2017 · z pierwszego miotu Vanessy', litters: 'Matka miotów C, E, F, G i H' },
   },
 
+  // první varovný signál na úvodu, u doporučených stanic i v průvodci koupí
+  euPassport: {
+    t: 'Kocię nie ma paszportu UE.',
+    d: 'Zdecydowanie go zalecamy: hodowcę kosztuje mniej więcej tyle co zwykła książeczka szczepień, ułatwia podróże poza Czechy i jest znacznie bardziej wiarygodny, ponieważ stronę z numerem mikroczipa weterynarz musi zakleić przezroczystą folią ochronną, a naklejka szczepionki przeciwko wściekliźnie jest zabezpieczona przed odklejeniem, więc tych danych nie da się niepostrzeżenie zmienić.',
+  },
+
   guideTeaser: {
-    h2: 'Zanim zarezerwujesz kociaka: 5 sygnałów ostrzegawczych',
+    h2: 'Zanim zarezerwujesz kociaka: 6 sygnałów ostrzegawczych',
     items: [
       'Hodowca nie zgadza się na osobistą wizytę',
       'Odbiór na parkingu, pod centrum handlowym lub na stacji benzynowej',

@@ -250,6 +250,12 @@ const faqSection = (t) => `
   </div>
 </section>`;
 
+// Seznam varovných signálů; na prvním místě je vždy chybějící evropský pas (t.euPassport)
+const warningList = (t, items, cls = 'flags glass') => {
+  const row = (html) => `<li>${icon('alert')}<span>${html}</span></li>`;
+  return `<ul class="${cls}" role="list">${row(`<strong>${esc(t.euPassport.t)}</strong> ${esc(t.euPassport.d)}`)}${items.map((x) => row(esc(x))).join('')}</ul>`;
+};
+
 const guideTeaser = (lang, t) => `
 <section class="section section--tight" aria-labelledby="flags-title">
   <div class="container split">
@@ -257,7 +263,7 @@ const guideTeaser = (lang, t) => `
       <h2 id="flags-title" class="section-head">${esc(t.guideTeaser.h2)}</h2>
       <a class="btn btn--ghost" href="${pagePath(lang, 'guide')}">${esc(t.guideTeaser.cta)}${icon('arrow')}</a>
     </div>
-    <ul class="flags glass reveal" role="list">${t.guideTeaser.items.map((x) => `<li>${icon('alert')}<span>${esc(x)}</span></li>`).join('')}</ul>
+    ${warningList(t, t.guideTeaser.items, 'flags glass reveal')}
   </div>
 </section>`;
 
@@ -663,7 +669,7 @@ export const pages = {
     why(t) +
     `<section class="section section--tight"><div class="container split">
       <div><h2 class="section-head">${esc(t.guideTeaser.h2)}</h2><a class="btn btn--ghost" href="${pagePath(lang, 'guide')}">${esc(t.guideTeaser.cta)}${icon('arrow')}</a></div>
-      <ul class="flags glass" role="list">${t.guideTeaser.items.map((x) => `<li>${icon('alert')}<span>${esc(x)}</span></li>`).join('')}</ul>
+      ${warningList(t, t.guideTeaser.items)}
     </div></section>`,
 
   guide: (lang, t) =>
@@ -674,7 +680,7 @@ export const pages = {
     </div></section>
     <section class="section section--tight" aria-labelledby="red-title"><div class="container split">
       <div><h2 id="red-title">${esc(t.guide.redFlagsTitle)}</h2></div>
-      <ul class="flags glass" role="list">${t.guide.redFlags.map((x) => `<li>${icon('alert')}<span>${esc(x)}</span></li>`).join('')}</ul>
+      ${warningList(t, t.guide.redFlags)}
     </div></section>
     <section class="section section--tight"><div class="container grid grid-2">
       <div class="glass card-pad stack"><h2>${esc(t.guide.svsTitle)}</h2><p>${esc(t.guide.svsText)}</p><ul class="bullets" role="list">${t.guide.svsLinks.map((l) => `<li>${icon('external')}${ext(l.url, esc(l.label), { cls: 'link' })}</li>`).join('')}</ul></div>

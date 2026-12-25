@@ -437,8 +437,14 @@ export default {
     adele: { name: 'Adele', meta: 'n. 10/2/2017 · de la primera camada de Vanessa', litters: 'Madre de las camadas C, E, F, G y H' },
   },
 
+  // první varovný signál na úvodu, u doporučených stanic i v průvodci koupí
+  euPassport: {
+    t: 'El gatito no tiene pasaporte europeo.',
+    d: 'Lo recomendamos encarecidamente: al criador le cuesta más o menos lo mismo que una cartilla de vacunación normal, facilita los viajes fuera de la República Checa y es mucho más fiable, porque el veterinario debe sellar la página con el número de microchip con una lámina protectora transparente y la etiqueta de la vacuna antirrábica está protegida para que no se pueda despegar, así que estos datos no se pueden modificar sin que se note.',
+  },
+
   guideTeaser: {
-    h2: 'Antes de reservar un gatito: 5 señales de alarma',
+    h2: 'Antes de reservar un gatito: 6 señales de alarma',
     items: [
       'El criador no te permite visitar al gatito en persona',
       'Entrega en un aparcamiento, un centro comercial o una gasolinera',
