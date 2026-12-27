@@ -350,7 +350,7 @@ p { text-wrap: pretty; }
 .trust div:has(.trust-link) { position: relative; transition: background .25s; }
 .trust-link { color: inherit; text-decoration: none; }
 .trust-link::after { content: ''; position: absolute; inset: 0; }
-.trust div:has(.trust-link):hover, .trust div:has(.trust-link):focus-within { background: rgba(200, 216, 234, 0.1); }
+.trust div:has(.trust-link):hover { background: rgba(200, 216, 234, 0.1); }
 .trust div:hover .trust-link { color: var(--silver-2); text-decoration: underline; text-underline-offset: 3px; }
 .trust-link:focus-visible { outline: none; }
 .trust-link:focus-visible::after { outline: 2px solid var(--emerald-2); outline-offset: -3px; }
