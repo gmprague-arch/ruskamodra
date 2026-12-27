@@ -125,7 +125,7 @@ export default {
     quickTitle: 'Contact the recommended cattery:',
     imageAlt: 'Four Russian Blue kittens with green eyes side by side',
     trust: [
-      { value: '22,300+', label: 'followers on Instagram', brand: 'instagram' },
+      { value: '22,100+', label: 'followers on Instagram', brand: 'instagram' },
       { value: '284,000+', label: 'views on YouTube', brand: 'youtube' },
       { value: '3,100+', label: 'followers on Facebook', brand: 'facebook' },
     ],
@@ -230,7 +230,7 @@ export default {
     views: (n) => `${n} views`,
     stats: [
       { value: '284,000+', label: 'views' },
-      { value: '799+', label: 'subscribers' },
+      { value: '800+', label: 'subscribers' },
       { value: '8', label: 'litters A–H' },
     ],
     cta: 'Subscribe on YouTube',
@@ -240,9 +240,9 @@ export default {
   instagram: {
     eyebrow: 'Instagram',
     h2: 'Follow Vanessa and Adele on Instagram',
-    lead: 'More than 22,300 people follow @vanesska_cat. Daily photos, reels and cat moments.',
+    lead: 'More than 22,100 people follow @vanesska_cat. Daily photos, reels and cat moments.',
     stats: [
-      { value: '22,300+', label: 'followers' },
+      { value: '22,100+', label: 'followers' },
       { value: '1,565+', label: 'posts' },
     ],
     cta: 'Follow on Instagram',
@@ -362,7 +362,7 @@ export default {
     lead: 'We no longer breed, but Vanessa and Adele are still stars of Instagram and YouTube. We will happily feature your promo video or a link to your website, write an article recommending your product linked to YouTube, or shoot a short Instagram reel.',
     statsTitle: 'Our reach',
     stats: [
-      { value: '22,300+', label: 'followers on Instagram', brand: 'instagram' },
+      { value: '22,100+', label: 'followers on Instagram', brand: 'instagram' },
       { value: '284,000+', label: 'views on YouTube', brand: 'youtube' },
       { value: '3,100+', label: 'followers on Facebook', brand: 'facebook' },
     ],

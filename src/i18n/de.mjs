@@ -125,7 +125,7 @@ export default {
     quickTitle: 'Direkter Kontakt zur empfohlenen Zucht:',
     imageAlt: 'Vier Russisch Blau Kitten mit grünen Augen nebeneinander',
     trust: [
-      { value: '22.300+', label: 'Follower auf Instagram', brand: 'instagram' },
+      { value: '22.100+', label: 'Follower auf Instagram', brand: 'instagram' },
       { value: '284.000+', label: 'Aufrufe auf YouTube', brand: 'youtube' },
       { value: '3.100+', label: 'Follower auf Facebook', brand: 'facebook' },
     ],
@@ -230,7 +230,7 @@ export default {
     views: (n) => `${n} Aufrufe`,
     stats: [
       { value: '284.000+', label: 'Aufrufe' },
-      { value: '799+', label: 'Abonnenten' },
+      { value: '800+', label: 'Abonnenten' },
       { value: '8', label: 'Würfe A–H' },
     ],
     cta: 'YouTube-Kanal abonnieren',
@@ -240,9 +240,9 @@ export default {
   instagram: {
     eyebrow: 'Instagram',
     h2: 'Folgen Sie Vanessa und Adele auf Instagram',
-    lead: 'Über 22.300 Menschen folgen @vanesska_cat. Tägliche Fotos, Reels und Katzenmomente.',
+    lead: 'Über 22.100 Menschen folgen @vanesska_cat. Tägliche Fotos, Reels und Katzenmomente.',
     stats: [
-      { value: '22.300+', label: 'Follower' },
+      { value: '22.100+', label: 'Follower' },
       { value: '1.565+', label: 'Beiträge' },
     ],
     cta: 'Auf Instagram folgen',
@@ -362,7 +362,7 @@ export default {
     lead: 'Wir züchten nicht mehr, aber Vanessa und Adele sind weiterhin Stars auf Instagram und YouTube. Gern platzieren wir Ihr Promo-Video oder einen Link zu Ihrer Website, schreiben einen Empfehlungsartikel über Ihr Produkt mit YouTube-Verknüpfung oder drehen ein kurzes Instagram-Reel.',
     statsTitle: 'Unsere Reichweite',
     stats: [
-      { value: '22.300+', label: 'Follower auf Instagram', brand: 'instagram' },
+      { value: '22.100+', label: 'Follower auf Instagram', brand: 'instagram' },
       { value: '284.000+', label: 'Aufrufe auf YouTube', brand: 'youtube' },
       { value: '3.100+', label: 'Follower auf Facebook', brand: 'facebook' },
     ],

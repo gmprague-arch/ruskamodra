@@ -130,7 +130,7 @@ export default {
     quickTitle: 'Contacto rápido com o gatil recomendado:',
     imageAlt: 'Quatro gatinhos azul russo de olhos verdes lado a lado',
     trust: [
-      { value: '22.300+', label: 'seguidores no Instagram', brand: 'instagram' },
+      { value: '22.100+', label: 'seguidores no Instagram', brand: 'instagram' },
       { value: '284.000+', label: 'visualizações no YouTube', brand: 'youtube' },
       { value: '3.100+', label: 'seguidores no Facebook', brand: 'facebook' },
     ],
@@ -235,7 +235,7 @@ export default {
     views: (n) => `${n} visualizações`,
     stats: [
       { value: '284.000+', label: 'visualizações' },
-      { value: '799+', label: 'subscritores' },
+      { value: '800+', label: 'subscritores' },
       { value: '8', label: 'ninhadas A–H' },
     ],
     cta: 'Subscrever no YouTube',
@@ -245,9 +245,9 @@ export default {
   instagram: {
     eyebrow: 'Instagram',
     h2: 'Siga a Vanessa e a Adele no Instagram',
-    lead: 'Mais de 22.300 pessoas seguem @vanesska_cat. Fotos diárias, reels e momentos felinos.',
+    lead: 'Mais de 22.100 pessoas seguem @vanesska_cat. Fotos diárias, reels e momentos felinos.',
     stats: [
-      { value: '22.300+', label: 'seguidores' },
+      { value: '22.100+', label: 'seguidores' },
       { value: '1.565+', label: 'publicações' },
     ],
     cta: 'Seguir no Instagram',
@@ -367,7 +367,7 @@ export default {
     lead: 'Já não criamos, mas a Vanessa e a Adele continuam a ser estrelas do Instagram e do YouTube. Teremos todo o gosto em publicar o seu vídeo promocional ou uma ligação para o seu site, em escrever um artigo a recomendar o seu produto, ligado ao YouTube, ou em gravar um reel curto para o Instagram.',
     statsTitle: 'O nosso alcance',
     stats: [
-      { value: '22.300+', label: 'seguidores no Instagram', brand: 'instagram' },
+      { value: '22.100+', label: 'seguidores no Instagram', brand: 'instagram' },
       { value: '284.000+', label: 'visualizações no YouTube', brand: 'youtube' },
       { value: '3.100+', label: 'seguidores no Facebook', brand: 'facebook' },
     ],

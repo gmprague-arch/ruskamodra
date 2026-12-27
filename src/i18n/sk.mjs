@@ -129,7 +129,7 @@ export default {
     quickTitle: 'Rýchly kontakt na odporúčanú stanicu:',
     imageAlt: 'Štyri mačiatka ruskej modrej mačky so zelenými očami vedľa seba',
     trust: [
-      { value: '22 300+', label: 'sledovateľov na Instagrame', brand: 'instagram' },
+      { value: '22 100+', label: 'sledovateľov na Instagrame', brand: 'instagram' },
       { value: '284 000+', label: 'zhliadnutí na YouTube', brand: 'youtube' },
       { value: '3 100+', label: 'sledovateľov na Facebooku', brand: 'facebook' },
     ],
@@ -234,7 +234,7 @@ export default {
     views: (n) => `${n} zhliadnutí`,
     stats: [
       { value: '284 000+', label: 'zhliadnutí' },
-      { value: '799+', label: 'odberateľov' },
+      { value: '800+', label: 'odberateľov' },
       { value: '8', label: 'vrhov A–H' },
     ],
     cta: 'Odoberať kanál na YouTube',
@@ -244,9 +244,9 @@ export default {
   instagram: {
     eyebrow: 'Instagram',
     h2: 'Sledujte Vanessu a Adele na Instagrame',
-    lead: 'Na @vanesska_cat nás sleduje viac ako 22 300 ľudí. Každodenné fotky, reels a mačacie momenty.',
+    lead: 'Na @vanesska_cat nás sleduje viac ako 22 100 ľudí. Každodenné fotky, reels a mačacie momenty.',
     stats: [
-      { value: '22 300+', label: 'sledovateľov' },
+      { value: '22 100+', label: 'sledovateľov' },
       { value: '1 565+', label: 'príspevkov' },
     ],
     cta: 'Sledovať na Instagrame',
@@ -366,7 +366,7 @@ export default {
     lead: 'Chov sme už ukončili, ale Vanessa a Adele zostávajú hviezdami Instagramu aj YouTube. Radi umiestnime vaše promo video alebo odkaz na web, napíšeme o vašom produkte článok s odporúčaním a prepojíme ho s YouTube, alebo natočíme krátky reel na Instagram.',
     statsTitle: 'Náš dosah',
     stats: [
-      { value: '22 300+', label: 'sledovateľov na Instagrame', brand: 'instagram' },
+      { value: '22 100+', label: 'sledovateľov na Instagrame', brand: 'instagram' },
       { value: '284 000+', label: 'zhliadnutí na YouTube', brand: 'youtube' },
       { value: '3 100+', label: 'sledovateľov na Facebooku', brand: 'facebook' },
     ],

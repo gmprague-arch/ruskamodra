@@ -138,7 +138,7 @@ export default {
     quickTitle: 'Быстрая связь с рекомендуемым питомником:',
     imageAlt: 'Четыре котёнка русской голубой с зелёными глазами рядом друг с другом',
     trust: [
-      { value: '22 300+', label: 'подписчиков в Instagram', brand: 'instagram' },
+      { value: '22 100+', label: 'подписчиков в Instagram', brand: 'instagram' },
       { value: '284 000+', label: 'просмотров на YouTube', brand: 'youtube' },
       { value: '3 100+', label: 'подписчиков в Facebook', brand: 'facebook' },
     ],
@@ -243,7 +243,7 @@ export default {
     views: (n) => `${n} просмотров`,
     stats: [
       { value: '284 000+', label: 'просмотров' },
-      { value: '799+', label: 'подписчиков' },
+      { value: '800+', label: 'подписчиков' },
       { value: '8', label: 'помётов A–H' },
     ],
     cta: 'Подписаться на YouTube',
@@ -253,9 +253,9 @@ export default {
   instagram: {
     eyebrow: 'Instagram',
     h2: 'Следите за Ванессой и Адель в Instagram',
-    lead: 'На @vanesska_cat подписаны более 22 300 человек. Ежедневные фото, reels и кошачьи моменты.',
+    lead: 'На @vanesska_cat подписаны более 22 100 человек. Ежедневные фото, reels и кошачьи моменты.',
     stats: [
-      { value: '22 300+', label: 'подписчиков' },
+      { value: '22 100+', label: 'подписчиков' },
       { value: '1 565+', label: 'публикаций' },
     ],
     cta: 'Подписаться в Instagram',
@@ -375,7 +375,7 @@ export default {
     lead: 'Разведением мы больше не занимаемся, но Ванесса и Адель остаются звёздами Instagram и YouTube. Мы с радостью разместим ваш промо-ролик или ссылку на сайт, напишем статью с рекомендацией вашего продукта и свяжем её с YouTube или снимем короткий reel для Instagram.',
     statsTitle: 'Наш охват',
     stats: [
-      { value: '22 300+', label: 'подписчиков в Instagram', brand: 'instagram' },
+      { value: '22 100+', label: 'подписчиков в Instagram', brand: 'instagram' },
       { value: '284 000+', label: 'просмотров на YouTube', brand: 'youtube' },
       { value: '3 100+', label: 'подписчиков в Facebook', brand: 'facebook' },
     ],

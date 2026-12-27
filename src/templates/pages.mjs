@@ -45,7 +45,7 @@ const hero = (lang, t) => `
       </div>
     </div>
     <div class="hero-rec">${recBar(t)}</div>
-    <dl class="trust trust--${t.hero.trust.length}">${t.hero.trust.map((x) => `<div><dt>${x.brand ? brand(x.brand) : ''}${countVal(x.value)}</dt><dd>${esc(x.label)}</dd></div>`).join('')}</dl>
+    <dl class="trust trust--${t.hero.trust.length}">${t.hero.trust.map((x) => { const url = x.brand && site.social[x.brand]?.url; return `<div><dt>${x.brand ? brand(x.brand) : ''}${countVal(x.value)}</dt><dd>${url ? ext(url, esc(x.label), { cls: 'trust-link' }) : esc(x.label)}</dd></div>`; }).join('')}</dl>
   </div>
 </section>`;
 

@@ -46,11 +46,11 @@ export const site = {
   // E-mail se do HTML nevypisuje v čitelné podobě – skládá se až v prohlížeči (ochrana před boty).
   email: { user: 'info', domain: 'ruskamodra.cz' },
 
-  // Čísla pro sekce „social proof“ a Spolupráce. Jen ověřená data! (stav k 13. 12. 2026)
+  // Čísla pro sekce „social proof“ a Spolupráce. Jen ověřená data! (stav k 27. 12. 2026)
   // Aktualizujte občas: YouTube → stránka kanálu „O kanálu“, Instagram → profil.
-  youtubeStats: { totalViews: 284098, subscribers: 799, videos: 289, litters: 8, languages: 9 },
-  instagramStats: { followers: 22000, posts: 1565 },
-  facebookStats: { followers: 3100 },
+  youtubeStats: { totalViews: 284495, subscribers: 801, videos: 289, litters: 8, languages: 9 },
+  instagramStats: { followers: 22114, posts: 1565 },
+  facebookStats: { followers: 3119 },
   // Google Analytics 4 (ID převzato ze starého webu). Načte se AŽ po souhlasu v cookie liště. Prázdné = vypnuto.
   gaId: 'G-XL86HTX97J',
   // Počet odchovaných koťat (vrhy A–H): 3+4+3+3+3+5+4+3 = 28

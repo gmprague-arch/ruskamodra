@@ -131,7 +131,7 @@ export default {
     quickTitle: 'Rychlý kontakt na doporučenou stanici:',
     imageAlt: 'Čtyři koťátka ruské modré kočky se zelenýma očima vedle sebe',
     trust: [
-      { value: '22 300+', label: 'sledujících na Instagramu', brand: 'instagram' },
+      { value: '22 100+', label: 'sledujících na Instagramu', brand: 'instagram' },
       { value: '284 000+', label: 'zhlédnutí na YouTube', brand: 'youtube' },
       { value: '3 100+', label: 'sledujících na Facebooku', brand: 'facebook' },
     ],
@@ -239,7 +239,7 @@ export default {
     views: (n) => `${n} zhlédnutí`,
     stats: [
       { value: '284 000+', label: 'zhlédnutí' },
-      { value: '799+', label: 'odběratelů' },
+      { value: '800+', label: 'odběratelů' },
       { value: '8', label: 'vrhů A–H' },
     ],
     cta: 'Odebírat kanál na YouTube',
@@ -249,9 +249,9 @@ export default {
   instagram: {
     eyebrow: 'Instagram',
     h2: 'Sledujte Vanessu a Adele na Instagramu',
-    lead: 'Na @vanesska_cat nás sleduje přes 22 300 lidí. Každodenní fotky, reels a kočičí momenty.',
+    lead: 'Na @vanesska_cat nás sleduje přes 22 100 lidí. Každodenní fotky, reels a kočičí momenty.',
     stats: [
-      { value: '22 300+', label: 'sledujících' },
+      { value: '22 100+', label: 'sledujících' },
       { value: '1 565+', label: 'příspěvků' },
     ],
     cta: 'Sledovat na Instagramu',
@@ -375,7 +375,7 @@ export default {
     lead: 'Chov jsme už ukončili, ale Vanessa a Adele zůstávají hvězdami Instagramu i YouTube. Rádi umístíme vaše promo video nebo odkaz na web, napíšeme o vašem produktu článek s doporučením a propojíme ho s YouTube, nebo natočíme krátký reel na Instagram.',
     statsTitle: 'Náš dosah',
     stats: [
-      { value: '22 300+', label: 'sledujících na Instagramu', brand: 'instagram' },
+      { value: '22 100+', label: 'sledujících na Instagramu', brand: 'instagram' },
       { value: '284 000+', label: 'zhlédnutí na YouTube', brand: 'youtube' },
       { value: '3 100+', label: 'sledujících na Facebooku', brand: 'facebook' },
     ],
