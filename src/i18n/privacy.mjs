@@ -89,6 +89,12 @@ export const privacy = {
         h2: '8. Změny',
         p: ['Tyto zásady můžeme občas upravit, například když přidáme novou funkci. Aktuální verze je vždy na této stránce.'],
       },
+      {
+        h2: '9. Doporučení chovatelské stanice',
+        p: [
+          'Za doporučení chovatelské stanice nedostáváme žádnou odměnu. Doporučujeme ji proto, že splňuje pravidla, podle kterých jsme sami chovali.',
+        ],
+      },
     ],
   },
 
@@ -162,6 +168,12 @@ export const privacy = {
       {
         h2: '8. Changes',
         p: ['We may update this policy from time to time, for example when we add a new feature. The current version is always on this page.'],
+      },
+      {
+        h2: '9. Cattery recommendation',
+        p: [
+          'We receive no payment or other reward for recommending the cattery. We recommend it because it meets the rules we followed when we were breeding ourselves.',
+        ],
       },
     ],
   },
@@ -237,6 +249,12 @@ export const privacy = {
         h2: '8. Änderungen',
         p: ['Wir können diese Erklärung gelegentlich anpassen, zum Beispiel wenn wir eine neue Funktion hinzufügen. Die aktuelle Fassung steht immer auf dieser Seite.'],
       },
+      {
+        h2: '9. Empfehlung der Zucht',
+        p: [
+          'Für die Empfehlung der Zucht erhalten wir keine Vergütung. Wir empfehlen sie, weil sie die Regeln erfüllt, nach denen wir selbst gezüchtet haben.',
+        ],
+      },
     ],
   },
 
@@ -311,6 +329,12 @@ export const privacy = {
         h2: '8. Zmeny',
         p: [
           'Tieto zásady môžeme občas upraviť, napríklad keď pridáme novú funkciu. Aktuálna verzia je vždy na tejto stránke.',
+        ],
+      },
+      {
+        h2: '9. Odporúčanie chovateľskej stanice',
+        p: [
+          'Za odporúčanie chovateľskej stanice nedostávame žiadnu odmenu. Odporúčame ju preto, že spĺňa pravidlá, podľa ktorých sme sami chovali.',
         ],
       },
     ],
@@ -389,6 +413,12 @@ export const privacy = {
           'Możemy od czasu do czasu zmieniać tę politykę, na przykład gdy dodamy nową funkcję. Aktualna wersja jest zawsze na tej stronie.',
         ],
       },
+      {
+        h2: '9. Polecanie hodowli',
+        p: [
+          'Za polecanie hodowli nie otrzymujemy żadnego wynagrodzenia. Polecamy ją, ponieważ spełnia zasady, według których sami prowadziliśmy hodowlę.',
+        ],
+      },
     ],
   },
 
@@ -463,6 +493,12 @@ export const privacy = {
         h2: '8. Változások',
         p: [
           'Ezt a tájékoztatót időnként módosíthatjuk, például ha új funkciót adunk hozzá. Az aktuális változat mindig ezen az oldalon olvasható.',
+        ],
+      },
+      {
+        h2: '9. A tenyészet ajánlása',
+        p: [
+          'A tenyészet ajánlásáért semmilyen díjazást nem kapunk. Azért ajánljuk, mert megfelel azoknak a szabályoknak, amelyek szerint mi magunk is tenyésztettünk.',
         ],
       },
     ],
@@ -541,6 +577,12 @@ export const privacy = {
           'Мы можем иногда обновлять эту политику, например, когда добавляем новую функцию. Актуальная версия всегда находится на этой странице.',
         ],
       },
+      {
+        h2: '9. Рекомендация питомника',
+        p: [
+          'За рекомендацию питомника мы не получаем никакого вознаграждения. Мы рекомендуем его потому, что он соответствует правилам, по которым мы сами занимались разведением.',
+        ],
+      },
     ],
   },
 
@@ -615,6 +657,12 @@ export const privacy = {
         h2: '8. Cambios',
         p: [
           'Podemos actualizar esta política de vez en cuando, por ejemplo al añadir una función nueva. La versión vigente está siempre en esta página.',
+        ],
+      },
+      {
+        h2: '9. Recomendación del criadero',
+        p: [
+          'No recibimos ninguna remuneración por recomendar el criadero. Lo recomendamos porque cumple las reglas que nosotros mismos seguíamos al criar.',
         ],
       },
     ],
@@ -693,6 +741,12 @@ export const privacy = {
           'Podemos atualizar esta política de vez em quando, por exemplo quando acrescentamos uma nova função. A versão atual está sempre nesta página.',
         ],
       },
+      {
+        h2: '9. Recomendação do gatil',
+        p: [
+          'Não recebemos qualquer remuneração por recomendar o gatil. Recomendamo-lo porque cumpre as regras que nós próprios seguíamos na criação.',
+        ],
+      },
     ],
   },
 
@@ -767,6 +821,12 @@ export const privacy = {
         h2: '8. 変更',
         p: [
           '新しい機能の追加などに伴い、このポリシーを更新することがあります。最新版は常にこのページに掲載しています。',
+        ],
+      },
+      {
+        h2: '9. キャッテリーの推薦について',
+        p: [
+          'キャッテリーの推薦にあたり、報酬は一切受け取っていません。私たち自身が繁殖で守ってきたルールを満たしているため、おすすめしています。',
         ],
       },
     ],

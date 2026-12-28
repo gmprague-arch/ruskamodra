@@ -494,6 +494,8 @@ p { text-wrap: pretty; }
 }
 .yt img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease), opacity .3s; opacity: .9; }
 .yt:hover img { transform: scale(1.04); opacity: 1; }
+/* vlastní náhled se starou adresou dole: ukáže se jen horní část obrázku */
+.yt img.yt-crop { width: 134%; height: 134%; max-width: none; margin-left: -17%; }
 .yt-play {
   position: absolute; inset: 0; margin: auto; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center;
   background: rgba(11, 15, 23, 0.35); border: 1px solid rgba(255, 255, 255, 0.45);

@@ -13,7 +13,7 @@ export default {
   // ---------- SEO pro jednotlivé stránky ----------
   pages: {
     home: {
-      title: 'Ruská modrá koťátka – prodej od ověřené chovatelské stanice | VAMIRON, CZ',
+      title: 'Ruská modrá koťátka s PP – doporučená chovatelská stanice | VAMIRON, CZ',
       description:
         'Hledáte ruské modré kotě s PP? Doporučujeme prověřenou chovatelskou stanici TASHIDELE, CZ – zdravotní testy rodičů, rodinná socializace, kompletní veterinární péče. Rady chovatele a videa.',
       navLabel: 'Domů',
@@ -120,10 +120,10 @@ export default {
 
   // ---------- HOME ----------
   hero: {
-    eyebrow: 'Ruská modrá koťátka s PP · Praha',
+    eyebrow: 'Ruská modrá kočka · rady a doporučení',
     h1: 'Ruská modrá koťátka <span class="grad">zdravá, mazlivá a s průkazem původu</span>',
     lead:
-      'Smaragdová očka, sametový stříbrný kožíšek a povaha k pomazlení. Ukážeme vám, jak koťátka rostou týden po týdnu – a doporučíme ověřenou stanici, kde si to svoje zarezervujete.',
+      'Sami už nechováme. Koťátka s průkazem původu prodává námi doporučená stanice TASHIDELE, CZ. U nás uvidíte, jak malá smaragdová očka a stříbrné kožíšky rostou týden po týdnu.',
     ctaPrimary: 'Kde koupit koťátko',
     ctaSecondary: 'Koťátka týden po týdnu',
     videoTitle: 'Jak rostou ruská modrá koťátka',

@@ -14,7 +14,7 @@ export default {
 
   pages: {
     home: {
-      title: 'Ruské modré mačiatka – predaj z overenej chovateľskej stanice | VAMIRON, CZ',
+      title: 'Ruské modré mačiatka s PP – odporúčaná chovateľská stanica | VAMIRON, CZ',
       description:
         'Hľadáte mačiatko ruskej modrej s PP? Odporúčame preverenú českú chovateľskú stanicu TASHIDELE, CZ – zdravotné testy rodičov, socializácia v rodine, kompletná veterinárna starostlivosť. Rady chovateľa a videá.',
       navLabel: 'Domov',
@@ -118,10 +118,10 @@ export default {
   },
 
   hero: {
-    eyebrow: 'Ruské modré mačiatka s PP · Praha',
+    eyebrow: 'Ruská modrá mačka · rady a odporúčania',
     h1: 'Ruské modré mačiatka <span class="grad">zdravé, maznavé a s preukazom pôvodu</span>',
     lead:
-      'Smaragdové očká, zamatový strieborný kožúšok a povaha na pomaznanie. Ukážeme vám, ako mačiatka rastú týždeň po týždni – a odporučíme overenú stanicu, kde si to svoje zarezervujete.',
+      'Sami už nechováme. Mačiatka s preukazom pôvodu predáva nami odporúčaná stanica TASHIDELE, CZ. U nás uvidíte, ako malé smaragdové očká a strieborné kožúšky rastú týždeň po týždni.',
     ctaPrimary: 'Kde kúpiť mačiatko',
     ctaSecondary: 'Mačiatka týždeň po týždni',
     videoTitle: 'Ako rastú ruské modré mačiatka',

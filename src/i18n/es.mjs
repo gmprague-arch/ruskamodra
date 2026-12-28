@@ -119,10 +119,10 @@ export default {
   },
 
   hero: {
-    eyebrow: 'Gatitos azul ruso con pedigrí · Praga',
+    eyebrow: 'Gato azul ruso · consejos y recomendaciones',
     h1: 'Gatitos azul ruso <span class="grad">sanos, mimosos y con pedigrí</span>',
     lead:
-      'Ojos esmeralda, pelaje plateado de terciopelo y un carácter hecho para los mimos. Te enseñamos cómo crecen los gatitos semana a semana y te recomendamos un criadero verificado donde reservar el tuyo.',
+      'Nosotros ya no criamos. Los gatitos con pedigrí los vende el criadero que recomendamos, TASHIDELE, CZ. Aquí verás cómo crecen semana a semana los gatitos de ojos esmeralda y pelaje plateado.',
     ctaPrimary: 'Dónde comprar un gatito',
     ctaSecondary: 'Gatitos semana a semana',
     videoTitle: 'Cómo crecen los gatitos azul ruso',

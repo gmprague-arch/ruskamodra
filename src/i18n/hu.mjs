@@ -119,10 +119,10 @@ export default {
   },
 
   hero: {
-    eyebrow: 'Törzskönyvezett orosz kék kiscicák · Prága',
+    eyebrow: 'Orosz kék macska · tanácsok és ajánlás',
     h1: 'Orosz kék kiscicák <span class="grad">egészségesen, bújósan és törzskönyvvel</span>',
     lead:
-      'Smaragdzöld szempár, bársonyos ezüst bunda és dorombolni való természet. Megmutatjuk, hogyan nőnek a kiscicák hétről hétre – és ajánlunk egy ellenőrzött tenyészetet, ahol lefoglalhatja a sajátját.',
+      'Mi magunk már nem tenyésztünk. Törzskönyvezett kiscicákat az általunk ajánlott TASHIDELE, CZ tenyészet értékesít. Nálunk azt láthatja, hogyan nőnek hétről hétre a smaragdzöld szemű, ezüstös bundájú kiscicák.',
     ctaPrimary: 'Hol vegyek kiscicát?',
     ctaSecondary: 'Kiscicák hétről hétre',
     videoTitle: 'Így nőnek az orosz kék kiscicák',

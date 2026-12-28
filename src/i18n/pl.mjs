@@ -121,10 +121,10 @@ export default {
   },
 
   hero: {
-    eyebrow: 'Kocięta rosyjskie niebieskie z rodowodem · Praga',
+    eyebrow: 'Kot rosyjski niebieski · porady i rekomendacje',
     h1: 'Kocięta rosyjskie niebieskie <span class="grad">zdrowe, przymilne i z rodowodem</span>',
     lead:
-      'Szmaragdowe oczka, aksamitne srebrne futerko i charakter stworzony do przytulania. Pokażemy ci, jak kocięta rosną tydzień po tygodniu – i polecimy sprawdzoną hodowlę, w której zarezerwujesz swojego.',
+      'Sami już nie hodujemy. Kocięta z rodowodem sprzedaje polecana przez nas hodowla TASHIDELE, CZ. U nas zobaczysz, jak kocięta o szmaragdowych oczkach i srebrnym futerku rosną tydzień po tygodniu.',
     ctaPrimary: 'Gdzie kupić kociaka',
     ctaSecondary: 'Kocięta tydzień po tygodniu',
     videoTitle: 'Jak rosną kocięta rosyjskie niebieskie',

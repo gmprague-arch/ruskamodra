@@ -119,10 +119,10 @@ export default {
   },
 
   hero: {
-    eyebrow: 'Gatinhos azul russo com pedigree · Praga',
+    eyebrow: 'Gato azul russo · conselhos e recomendações',
     h1: 'Gatinhos azul russo <span class="grad">saudáveis, meigos e com pedigree</span>',
     lead:
-      'Olhos esmeralda, pelo prateado de veludo e um temperamento feito para mimos. Mostramos-lhe como os gatinhos crescem semana a semana e recomendamos um gatil verificado onde pode reservar o seu.',
+      'Nós já não criamos. Os gatinhos com pedigree são vendidos pelo gatil que recomendamos, TASHIDELE, CZ. Aqui pode ver como crescem, semana a semana, os gatinhos de olhos esmeralda e pelo prateado.',
     ctaPrimary: 'Onde comprar um gatinho',
     ctaSecondary: 'Gatinhos semana a semana',
     videoTitle: 'Como crescem os gatinhos azul russo',

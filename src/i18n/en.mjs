@@ -114,10 +114,10 @@ export default {
   },
 
   hero: {
-    eyebrow: 'Pedigree Russian Blue kittens · Prague',
+    eyebrow: 'Russian Blue cats · advice and recommendations',
     h1: 'Russian Blue kittens <span class="grad">healthy, cuddly and with a pedigree</span>',
     lead:
-      'Emerald eyes, a velvety silver coat and a cuddly personality. We show you how kittens grow week by week – and recommend a verified cattery where you can reserve yours.',
+      'We no longer breed ourselves. Pedigree kittens are sold by the cattery we recommend, TASHIDELE, CZ. Here you can watch emerald eyes and silver coats grow week by week.',
     ctaPrimary: 'Where to buy a kitten',
     ctaSecondary: 'Kittens week by week',
     videoTitle: 'How Russian Blue kittens grow',

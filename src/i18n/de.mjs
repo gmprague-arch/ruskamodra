@@ -114,10 +114,10 @@ export default {
   },
 
   hero: {
-    eyebrow: 'Russisch Blau Kitten mit Stammbaum · Prag',
+    eyebrow: 'Russisch Blau · Rat und Empfehlung',
     h1: 'Russisch Blau Kitten <span class="grad">gesund, verschmust und mit Stammbaum</span>',
     lead:
-      'Smaragdgrüne Augen, samtiges Silberfell und ein Wesen zum Kuscheln. Wir zeigen Ihnen, wie Kitten Woche für Woche wachsen – und empfehlen eine geprüfte Zucht, bei der Sie Ihres reservieren können.',
+      'Wir züchten selbst nicht mehr. Kitten mit Stammbaum verkauft die von uns empfohlene Zucht TASHIDELE, CZ. Bei uns sehen Sie, wie Kitten mit smaragdgrünen Augen und silbernem Fell Woche für Woche wachsen.',
     ctaPrimary: 'Wo Sie ein Kitten kaufen',
     ctaSecondary: 'Kitten Woche für Woche',
     videoTitle: 'So wachsen Russisch Blau Kitten',
