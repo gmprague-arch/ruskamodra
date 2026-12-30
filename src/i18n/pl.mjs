@@ -285,10 +285,9 @@ export default {
     littersLead: (name) => `Wszystkie mioty, które wydała na świat ${name}. Każdy ma własną stronę z filmami i tabelą wagi.`,
     wp: {
       pc: { title: 'Tapety na komputer', meta: (n) => `Liczba tapet: ${n} · 1920 × 1080 px (Full HD, 16:9)` },
-      mobil: { title: 'Tapety na telefon', meta: (n) => `Liczba tapet: ${n} · 1080 × 1920 px (pionowe)` },
       download: 'Pobierz',
       preview: 'Pokaż podgląd',
-      alt: (kind, n) => `Tapeta kot rosyjski niebieski VAMIRON, CZ na ${kind === 'pc' ? 'komputer' : 'telefon'} nr ${n}`,
+      alt: (n) => `Tapeta kot rosyjski niebieski VAMIRON, CZ na komputer nr ${n}`,
     },
   },
 

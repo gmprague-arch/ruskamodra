@@ -67,11 +67,11 @@ export default {
   },
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Descargas',
-    title: 'Fondos de pantalla para ordenador y móvil: gato azul ruso',
-    description: 'Descarga gratis 85 fondos de pantalla con gatos azul ruso de VAMIRON, CZ: 43 para ordenador (1920 × 1080) y 42 para móvil (1080 × 1920). Cada uno se descarga por separado en calidad completa.',
-    perex: 'Vanessa, Adele y nuestros gatitos en la pantalla de tu ordenador y tu móvil. 85 fondos gratis para descargar. Elige tu favorito.',
+    title: 'Fondos de pantalla para ordenador: gato azul ruso',
+    description: 'Descarga gratis 43 fondos de pantalla para ordenador con gatos azul ruso de VAMIRON, CZ en Full HD (1920 × 1080). Cada uno se descarga por separado en calidad completa.',
+    perex: 'Vanessa, Adele y nuestros gatitos en la pantalla de tu ordenador. 43 fondos gratis para descargar. Elige tu favorito.',
     blocks: [
-      { p: 'Hemos preparado para todos los amantes del azul ruso fondos de pantalla con nuestras gatas y gatitos. Aquí encontrarás 43 imágenes para ordenador en Full HD (1920 × 1080 px) y 42 verticales para móvil (1080 × 1920 px). Los fondos son gratuitos para uso personal.' },
+      { p: 'Hemos preparado para todos los amantes del azul ruso fondos de pantalla con nuestras gatas y gatitos. Aquí encontrarás 43 imágenes para ordenador en Full HD (1920 × 1080 px). Los fondos son gratuitos para uso personal.' },
       { h2: 'Cómo descargar los fondos' },
       { ul: [
         'Haz clic en una imagen para verla en grande. Puedes pasar de una a otra con las flechas (o deslizando el dedo en el móvil).',
@@ -81,11 +81,8 @@ export default {
       { ul: [
         '<strong>Windows:</strong> haz clic derecho en la imagen descargada y elige «Establecer como fondo de escritorio».',
         '<strong>Mac:</strong> haz clic derecho en la imagen y elige «Usar imagen como fondo de pantalla».',
-        '<strong>Android:</strong> abre la imagen en Galería o Fotos y, en el menú ⋮, elige «Establecer como fondo de pantalla».',
-        '<strong>iPhone:</strong> abre la imagen en Fotos, toca el icono de compartir y elige «Usar como fondo de pantalla».',
       ] },
       { wallpapers: 'pc' },
-      { wallpapers: 'mobil' },
       { p: 'Los fondos son para uso personal. Si quieres usarlos de otra manera, escríbenos un correo, por favor. Y si te gustan, nos encantará que nos sigas en Instagram y YouTube. 😊' },
     ],
   },

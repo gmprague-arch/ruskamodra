@@ -282,10 +282,9 @@ export default {
     littersLead: (name) => `Všetky vrhy, ktoré ${name} priviedla na svet. Každý má vlastnú stránku s videami a tabuľkou váh.`,
     wp: {
       pc: { title: 'Tapety pre počítač', meta: (n) => `${n} tapiet · 1920 × 1080 px (Full HD, 16 : 9)` },
-      mobil: { title: 'Tapety pre mobil', meta: (n) => `${n} tapiet · 1080 × 1920 px (na výšku)` },
       download: 'Stiahnuť',
       preview: 'Zobraziť náhľad',
-      alt: (kind, n) => `Tapeta ruská modrá mačka VAMIRON, CZ pre ${kind === 'pc' ? 'počítač' : 'mobil'} č. ${n}`,
+      alt: (n) => `Tapeta ruská modrá mačka VAMIRON, CZ pre počítač č. ${n}`,
     },
   },
 

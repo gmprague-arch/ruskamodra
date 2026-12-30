@@ -68,11 +68,11 @@ export default {
   },
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Downloads',
-    title: 'Hintergrundbilder für PC und Handy – Russisch Blau',
-    description: 'Laden Sie 85 kostenlose Russisch-Blau-Hintergrundbilder von VAMIRON, CZ herunter: 43 für den PC (1920 × 1080) und 42 fürs Handy (1080 × 1920). Jedes Bild einzeln in voller Qualität.',
-    perex: 'Vanessa, Adele und unsere Kitten auf Ihrem PC und Handy. 85 kostenlose Hintergrundbilder. Suchen Sie sich Ihr Lieblingsbild aus.',
+    title: 'Hintergrundbilder für den PC – Russisch Blau',
+    description: 'Laden Sie 43 kostenlose Russisch-Blau-Hintergrundbilder für den PC von VAMIRON, CZ in Full HD (1920 × 1080) herunter. Jedes Bild einzeln in voller Qualität.',
+    perex: 'Vanessa, Adele und unsere Kitten auf Ihrem PC. 43 kostenlose Hintergrundbilder. Suchen Sie sich Ihr Lieblingsbild aus.',
     blocks: [
-      { p: 'Für alle Liebhaber der Russisch Blau haben wir Hintergrundbilder mit unseren Katzen und Kitten vorbereitet. Sie finden 43 PC-Hintergründe in Full HD (1920 × 1080 px) und 42 Handy-Hintergründe im Hochformat (1080 × 1920 px). Die Bilder sind für den privaten Gebrauch kostenlos.' },
+      { p: 'Für alle Liebhaber der Russisch Blau haben wir Hintergrundbilder mit unseren Katzen und Kitten vorbereitet. Sie finden 43 PC-Hintergründe in Full HD (1920 × 1080 px). Die Bilder sind für den privaten Gebrauch kostenlos.' },
       { h2: 'So laden Sie ein Hintergrundbild herunter' },
       { ul: [
         'Ein Klick auf das Bild öffnet eine große Vorschau. Mit den Pfeilen (oder durch Wischen am Handy) blättern Sie weiter.',
@@ -82,11 +82,8 @@ export default {
       { ul: [
         '<strong>Windows:</strong> Rechtsklick auf das heruntergeladene Bild und „Als Desktophintergrund festlegen“ wählen.',
         '<strong>Mac:</strong> Rechtsklick auf das Bild und „Schreibtischbild festlegen“ wählen.',
-        '<strong>Android:</strong> Bild in der Galerie oder in Fotos öffnen und im Menü ⋮ „Als Hintergrund festlegen“ wählen.',
-        '<strong>iPhone:</strong> Bild in Fotos öffnen, auf das Teilen-Symbol tippen und „Als Hintergrundbild“ wählen.',
       ] },
       { wallpapers: 'pc' },
-      { wallpapers: 'mobil' },
       { p: 'Die Hintergrundbilder sind für den privaten Gebrauch bestimmt. Wenn Sie sie anders verwenden möchten, schreiben Sie uns bitte eine E-Mail. Und wenn Ihnen ein Bild gefällt, freuen wir uns, wenn Sie uns auf Instagram und YouTube folgen. 😊' },
     ],
   },

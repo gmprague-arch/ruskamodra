@@ -67,11 +67,11 @@ export default {
   },
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Transferências',
-    title: 'Fundos de ecrã para computador e telemóvel: gato azul russo',
-    description: 'Transfira grátis 85 fundos de ecrã com gatos azul russo da VAMIRON, CZ: 43 para computador (1920 × 1080) e 42 para telemóvel (1080 × 1920). Cada um é transferido em separado, na qualidade máxima.',
-    perex: 'A Vanessa, a Adele e os nossos gatinhos no ecrã do seu computador e telemóvel. 85 fundos grátis para transferir. Escolha o seu preferido.',
+    title: 'Fundos de ecrã para computador: gato azul russo',
+    description: 'Transfira grátis 43 fundos de ecrã para computador com gatos azul russo da VAMIRON, CZ em Full HD (1920 × 1080). Cada um é transferido em separado, na qualidade máxima.',
+    perex: 'A Vanessa, a Adele e os nossos gatinhos no ecrã do seu computador. 43 fundos grátis para transferir. Escolha o seu preferido.',
     blocks: [
-      { p: 'Preparámos para todos os amantes do azul russo fundos de ecrã com as nossas gatas e gatinhos. Aqui encontra 43 imagens para computador em Full HD (1920 × 1080 px) e 42 verticais para telemóvel (1080 × 1920 px). Os fundos são gratuitos para uso pessoal.' },
+      { p: 'Preparámos para todos os amantes do azul russo fundos de ecrã com as nossas gatas e gatinhos. Aqui encontra 43 imagens para computador em Full HD (1920 × 1080 px). Os fundos são gratuitos para uso pessoal.' },
       { h2: 'Como transferir os fundos' },
       { ul: [
         'Clique numa imagem para a ver em grande. Pode percorrer as imagens com as setas (ou deslizando o dedo no telemóvel).',
@@ -81,11 +81,8 @@ export default {
       { ul: [
         '<strong>Windows:</strong> clique com o botão direito na imagem transferida e escolha «Definir como fundo do ambiente de trabalho».',
         '<strong>Mac:</strong> clique com o botão direito na imagem e escolha a opção para a definir como imagem do ecrã.',
-        '<strong>Android:</strong> abra a imagem na Galeria ou no Fotos e, no menu ⋮, escolha «Definir como imagem de fundo».',
-        '<strong>iPhone:</strong> abra a imagem no Fotos, toque no ícone de partilha e escolha a opção para a usar como imagem de fundo.',
       ] },
       { wallpapers: 'pc' },
-      { wallpapers: 'mobil' },
       { p: 'Os fundos destinam-se a uso pessoal. Se os quiser usar de outra forma, escreva-nos um e-mail, por favor. E, se gostar deles, teremos todo o gosto em que nos siga no Instagram e no YouTube. 😊' },
     ],
   },

@@ -1,6 +1,6 @@
 // =============================================================
 //  TAPETY KE STAŽENÍ  (npm run tapety)
-//  Vstup:  src/tapety/pc/*.jpg a src/tapety/mobil/*.jpg  (originály, kopírují se beze změny)
+//  Vstup:  src/tapety/pc/*.jpg  (originály, kopírují se beze změny)
 //  Výstup: public/tapety/<sada>/<soubor>.jpg          – originál ke stažení
 //          public/tapety/<sada>/nahled/<soubor>.webp  – malý náhled do galerie
 //          data/wallpapers.json                        – seznam pro build
@@ -9,7 +9,7 @@ import sharp from 'sharp';
 import { readdir, mkdir, writeFile, copyFile, rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const SETS = { pc: { thumbW: 480 }, mobil: { thumbW: 300 } };
+const SETS = { pc: { thumbW: 480 } };
 const OUT = 'public/tapety';
 
 const manifest = {};

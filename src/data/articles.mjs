@@ -83,11 +83,11 @@ export const articles = [
     date: '2020-05-11',
     tag: 'Ke stažení',
     img: 'clanek-tapety',
-    title: 'Tapety na plochu počítače a mobilu – ruská modrá kočka',
-    description: 'Stáhněte si zdarma 85 tapet s ruskou modrou kočkou od VAMIRON, CZ: 43 tapet pro počítač (1920 × 1080) a 42 tapet pro mobil (1080 × 1920). Každou si stáhnete zvlášť v plné kvalitě.',
-    perex: 'Vanessa, Adélka a naše koťátka na plochu vašeho počítače i mobilu. 85 tapet zdarma ke stažení. Vyberte si tu svou.',
+    title: 'Tapety na plochu počítače – ruská modrá kočka',
+    description: 'Stáhněte si zdarma 43 tapet na počítač s ruskou modrou kočkou od VAMIRON, CZ v rozlišení Full HD (1920 × 1080). Každou si stáhnete zvlášť v plné kvalitě.',
+    perex: 'Vanessa, Adélka a naše koťátka na plochu vašeho počítače. 43 tapet zdarma ke stažení. Vyberte si tu svou.',
     blocks: [
-      { p: 'Pro všechny milovníky ruské modré kočky jsme připravili tapety s našimi kočičkami a koťátky. Najdete tu 43 tapet pro počítač v rozlišení Full HD (1920 × 1080 px) a 42 tapet pro mobil na výšku (1080 × 1920 px). Tapety jsou zdarma pro vaše osobní použití.' },
+      { p: 'Pro všechny milovníky ruské modré kočky jsme připravili tapety s našimi kočičkami a koťátky. Najdete tu 43 tapet pro počítač v rozlišení Full HD (1920 × 1080 px). Tapety jsou zdarma pro vaše osobní použití.' },
       { h2: 'Jak tapetu stáhnout' },
       { ul: [
         'Kliknutím na obrázek se otevře velký náhled. Šipkami (nebo přejetím prstem na mobilu) můžete listovat dál.',
@@ -97,11 +97,8 @@ export const articles = [
       { ul: [
         '<strong>Windows:</strong> klikněte na stažený obrázek pravým tlačítkem a zvolte „Nastavit jako pozadí plochy“.',
         '<strong>Mac:</strong> klikněte na obrázek pravým tlačítkem a zvolte „Nastavit obrázek plochy“.',
-        '<strong>Android:</strong> otevřete obrázek v Galerii nebo Fotkách, v menu ⋮ zvolte „Nastavit jako tapetu“.',
-        '<strong>iPhone:</strong> otevřete obrázek ve Fotkách, klepněte na ikonu sdílení a zvolte „Použít jako tapetu“.',
       ] },
       { wallpapers: 'pc' },
-      { wallpapers: 'mobil' },
       { p: 'Tapety jsou určené pro osobní použití. Pokud je chcete použít jinak, napište nám prosím e-mail. A pokud se vám tapeta líbí, budeme rádi, když nás budete sledovat na Instagramu a YouTube. 😊' },
     ],
   },

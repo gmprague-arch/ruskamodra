@@ -67,11 +67,11 @@ export default {
   },
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Do pobrania',
-    title: 'Tapety na komputer i telefon – kot rosyjski niebieski',
-    description: 'Pobierz za darmo 85 tapet z kotem rosyjskim niebieskim od VAMIRON, CZ: 43 na komputer (1920 × 1080) i 42 na telefon (1080 × 1920). Każdą pobierzesz osobno w pełnej jakości.',
-    perex: 'Vanessa, Adele i nasze kocięta na ekranie twojego komputera i telefonu. 85 darmowych tapet do pobrania. Wybierz swoją ulubioną.',
+    title: 'Tapety na komputer – kot rosyjski niebieski',
+    description: 'Pobierz za darmo 43 tapety na komputer z kotem rosyjskim niebieskim od VAMIRON, CZ w rozdzielczości Full HD (1920 × 1080). Każdą pobierzesz osobno w pełnej jakości.',
+    perex: 'Vanessa, Adele i nasze kocięta na ekranie twojego komputera. 43 darmowe tapety do pobrania. Wybierz swoją ulubioną.',
     blocks: [
-      { p: 'Dla wszystkich miłośników kotów rosyjskich niebieskich przygotowaliśmy tapety z naszymi kotkami i kociętami. Znajdziesz tu 43 tapety na komputer w rozdzielczości Full HD (1920 × 1080 px) i 42 pionowe tapety na telefon (1080 × 1920 px). Tapety są bezpłatne do użytku osobistego.' },
+      { p: 'Dla wszystkich miłośników kotów rosyjskich niebieskich przygotowaliśmy tapety z naszymi kotkami i kociętami. Znajdziesz tu 43 tapety na komputer w rozdzielczości Full HD (1920 × 1080 px). Tapety są bezpłatne do użytku osobistego.' },
       { h2: 'Jak pobrać tapetę' },
       { ul: [
         'Kliknij obrazek, a otworzy się duży podgląd. Strzałkami (lub przesuwając palcem na telefonie) możesz przeglądać kolejne.',
@@ -81,11 +81,8 @@ export default {
       { ul: [
         '<strong>Windows:</strong> kliknij pobrany obraz prawym przyciskiem i wybierz „Ustaw jako tło pulpitu”.',
         '<strong>Mac:</strong> kliknij obraz prawym przyciskiem i wybierz „Ustaw jako obraz biurka”.',
-        '<strong>Android:</strong> otwórz obraz w Galerii lub Zdjęciach i w menu ⋮ wybierz „Ustaw jako tapetę”.',
-        '<strong>iPhone:</strong> otwórz obraz w Zdjęciach, stuknij ikonę udostępniania i wybierz „Użyj jako tapety”.',
       ] },
       { wallpapers: 'pc' },
-      { wallpapers: 'mobil' },
       { p: 'Tapety są przeznaczone do użytku osobistego. Jeśli chcesz ich użyć inaczej, napisz do nas e-mail. A jeśli tapeta ci się podoba, będzie nam miło, jeśli zaobserwujesz nas na Instagramie i YouTube. 😊' },
     ],
   },

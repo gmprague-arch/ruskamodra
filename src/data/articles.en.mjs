@@ -68,11 +68,11 @@ export default {
   },
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Downloads',
-    title: 'Desktop and phone wallpapers – Russian Blue cats',
-    description: 'Download 85 free Russian Blue cat wallpapers from VAMIRON, CZ: 43 for desktop (1920 × 1080) and 42 for phones (1080 × 1920). Pick the one you like and save it in full quality.',
-    perex: 'Vanessa, Adele and our kittens on your computer and phone. 85 free wallpapers to download. Pick the one you like.',
+    title: 'Desktop wallpapers – Russian Blue cats',
+    description: 'Download 43 free Russian Blue cat desktop wallpapers from VAMIRON, CZ in Full HD (1920 × 1080). Pick the one you like and save it in full quality.',
+    perex: 'Vanessa, Adele and our kittens on your computer. 43 free wallpapers to download. Pick the one you like.',
     blocks: [
-      { p: 'For all Russian Blue lovers we have prepared wallpapers with our cats and kittens. You will find 43 desktop wallpapers in Full HD (1920 × 1080 px) and 42 portrait phone wallpapers (1080 × 1920 px). The wallpapers are free for your personal use.' },
+      { p: 'For all Russian Blue lovers we have prepared wallpapers with our cats and kittens. You will find 43 desktop wallpapers in Full HD (1920 × 1080 px). The wallpapers are free for your personal use.' },
       { h2: 'How to download a wallpaper' },
       { ul: [
         'Click an image to open a large preview. Use the arrows (or swipe on your phone) to browse.',
@@ -82,11 +82,8 @@ export default {
       { ul: [
         '<strong>Windows:</strong> right-click the downloaded image and choose “Set as desktop background”.',
         '<strong>Mac:</strong> right-click the image and choose “Set Desktop Picture”.',
-        '<strong>Android:</strong> open the image in Gallery or Photos and choose “Set as wallpaper” in the ⋮ menu.',
-        '<strong>iPhone:</strong> open the image in Photos, tap the share icon and choose “Use as Wallpaper”.',
       ] },
       { wallpapers: 'pc' },
-      { wallpapers: 'mobil' },
       { p: 'The wallpapers are for personal use. If you would like to use them otherwise, please send us an e-mail. And if you like a wallpaper, we will be glad if you follow us on Instagram and YouTube. 😊' },
     ],
   },

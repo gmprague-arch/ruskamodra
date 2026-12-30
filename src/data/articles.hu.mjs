@@ -67,11 +67,11 @@ export default {
   },
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Letölthető',
-    title: 'Háttérképek számítógépre és telefonra – orosz kék macska',
-    description: 'Töltsön le ingyen 85 orosz kék macskás háttérképet a VAMIRON, CZ oldaláról: 43 számítógépre (1920 × 1080) és 42 telefonra (1080 × 1920). Mindegyik külön, teljes minőségben tölthető le.',
-    perex: 'Vanessa, Adele és kiscicáink a számítógépén és a telefonján. 85 ingyenesen letölthető háttérkép. Válassza ki a kedvencét.',
+    title: 'Háttérképek számítógépre – orosz kék macska',
+    description: 'Töltsön le ingyen 43 orosz kék macskás számítógépes háttérképet a VAMIRON, CZ oldaláról Full HD felbontásban (1920 × 1080). Mindegyik külön, teljes minőségben tölthető le.',
+    perex: 'Vanessa, Adele és kiscicáink a számítógépén. 43 ingyenesen letölthető háttérkép. Válassza ki a kedvencét.',
     blocks: [
-      { p: 'Az orosz kék macskák minden kedvelőjének háttérképeket készítettünk cicáinkkal és kiscicáinkkal. 43 számítógépes háttérképet talál itt Full HD felbontásban (1920 × 1080 px) és 42 álló háttérképet telefonra (1080 × 1920 px). A háttérképek személyes használatra ingyenesek.' },
+      { p: 'Az orosz kék macskák minden kedvelőjének háttérképeket készítettünk cicáinkkal és kiscicáinkkal. 43 számítógépes háttérképet talál itt Full HD felbontásban (1920 × 1080 px). A háttérképek személyes használatra ingyenesek.' },
       { h2: 'Hogyan töltse le a háttérképet' },
       { ul: [
         'A képre kattintva megnyílik a nagy előnézet. A nyilakkal (telefonon húzással) lapozhat tovább.',
@@ -81,11 +81,8 @@ export default {
       { ul: [
         '<strong>Windows:</strong> kattintson jobb gombbal a letöltött képre, és válassza a „Beállítás asztali háttérként” lehetőséget.',
         '<strong>Mac:</strong> kattintson jobb gombbal a képre, és válassza az „Íróasztalkép beállítása” lehetőséget.',
-        '<strong>Android:</strong> nyissa meg a képet a Galériában vagy a Fotókban, és a ⋮ menüben válassza a „Beállítás háttérképként” lehetőséget.',
-        '<strong>iPhone:</strong> nyissa meg a képet a Fotókban, koppintson a megosztás ikonra, és válassza a „Használat háttérképként” lehetőséget.',
       ] },
       { wallpapers: 'pc' },
-      { wallpapers: 'mobil' },
       { p: 'A háttérképek személyes használatra készültek. Ha másra szeretné használni őket, kérjük, írjon nekünk e-mailt. Ha pedig tetszik a háttérkép, örülünk, ha követ minket az Instagramon és a YouTube-on. 😊' },
     ],
   },

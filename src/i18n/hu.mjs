@@ -283,10 +283,9 @@ export default {
     littersLead: (name) => `Az összes alom, amelyet ${name} hozott világra. Mindegyiknek saját oldala van videókkal és súlytáblázattal.`,
     wp: {
       pc: { title: 'Háttérképek számítógépre', meta: (n) => `${n} háttérkép · 1920 × 1080 px (Full HD, 16:9)` },
-      mobil: { title: 'Háttérképek telefonra', meta: (n) => `${n} háttérkép · 1080 × 1920 px (álló)` },
       download: 'Letöltés',
       preview: 'Előnézet megnyitása',
-      alt: (kind, n) => `VAMIRON, CZ orosz kék macska háttérkép ${kind === 'pc' ? 'számítógépre' : 'telefonra'}, ${n}. kép`,
+      alt: (n) => `VAMIRON, CZ orosz kék macska háttérkép számítógépre, ${n}. kép`,
     },
   },
 

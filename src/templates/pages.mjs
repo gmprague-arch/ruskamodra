@@ -568,7 +568,7 @@ const wallpaperGallery = (set, t) => {
   return `<section class="wp-set" aria-labelledby="wp-${set}">
   <div class="wp-head"><div><h2 id="wp-${set}">${esc(W[set].title)}</h2><p class="article-meta">${esc(W[set].meta(data.items.length))}</p></div></div>
   <ul class="wp-grid wp-grid--${set}" role="list">${data.items.map((it, i) => {
-    const alt = W.alt(set, i + 1);
+    const alt = W.alt(i + 1);
     return `<li class="wp-item"><button type="button" class="wp-thumb" data-lightbox data-full="${base}${it.file}" data-w="${it.w}" data-h="${it.h}" data-alt="${esc(alt)}" data-download="${it.file}" aria-label="${esc(W.preview)}: ${esc(alt)}"><img src="${base}nahled/${it.thumb}" alt="" width="${it.tw}" height="${it.th}" loading="lazy" decoding="async"></button>
       <a class="wp-dl" href="${base}${it.file}" download>${icon('download')}${esc(W.download)} <small>${mb(it.bytes, t.lang)}</small></a></li>`;
   }).join('')}</ul>

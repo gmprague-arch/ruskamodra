@@ -278,10 +278,9 @@ export default {
     littersLead: (name) => `Alle Würfe, die ${name} zur Welt gebracht hat. Jeder hat eine eigene Seite mit Videos und Gewichtstabelle.`,
     wp: {
       pc: { title: 'Hintergrundbilder für den Computer', meta: (n) => `${n} Hintergrundbilder · 1920 × 1080 px (Full HD, 16:9)` },
-      mobil: { title: 'Hintergrundbilder fürs Handy', meta: (n) => `${n} Hintergrundbilder · 1080 × 1920 px (Hochformat)` },
       download: 'Herunterladen',
       preview: 'Vorschau anzeigen',
-      alt: (kind, n) => `Hintergrundbild Russisch Blau VAMIRON, CZ für ${kind === 'pc' ? 'Computer' : 'Handy'} Nr. ${n}`,
+      alt: (n) => `Hintergrundbild Russisch Blau VAMIRON, CZ für Computer Nr. ${n}`,
     },
   },
 

@@ -278,10 +278,9 @@ export default {
     littersLead: (name) => `All the litters ${name} gave birth to. Each has its own page with videos and a weight table.`,
     wp: {
       pc: { title: 'Desktop wallpapers', meta: (n) => `${n} wallpapers · 1920 × 1080 px (Full HD, 16:9)` },
-      mobil: { title: 'Phone wallpapers', meta: (n) => `${n} wallpapers · 1080 × 1920 px (portrait)` },
       download: 'Download',
       preview: 'Show preview',
-      alt: (kind, n) => `Russian Blue cat wallpaper VAMIRON, CZ for ${kind === 'pc' ? 'desktop' : 'phone'} no. ${n}`,
+      alt: (n) => `Russian Blue cat wallpaper VAMIRON, CZ for desktop no. ${n}`,
     },
   },
 
