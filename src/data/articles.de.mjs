@@ -69,10 +69,11 @@ export default {
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Downloads',
     title: 'Hintergrundbilder für den PC – Russisch Blau',
-    description: 'Laden Sie 43 kostenlose Russisch-Blau-Hintergrundbilder für den PC von VAMIRON, CZ in Full HD (1920 × 1080) herunter. Jedes Bild einzeln in voller Qualität.',
-    perex: 'Vanessa, Adele und unsere Kitten auf Ihrem PC. 43 kostenlose Hintergrundbilder. Suchen Sie sich Ihr Lieblingsbild aus.',
+    description: 'Laden Sie 40 kostenlose Russisch-Blau-Hintergrundbilder für den PC von VAMIRON, CZ in Full HD (1920 × 1080) herunter. Jedes Bild einzeln in voller Qualität.',
+    perex: 'Vanessa, Adele und unsere Kitten auf Ihrem PC. 40 kostenlose Hintergrundbilder. Suchen Sie sich Ihr Lieblingsbild aus.',
     blocks: [
-      { p: 'Für alle Liebhaber der Russisch Blau haben wir Hintergrundbilder mit unseren Katzen und Kitten vorbereitet. Sie finden 43 PC-Hintergründe in Full HD (1920 × 1080 px). Die Bilder sind für den privaten Gebrauch kostenlos.' },
+      { p: 'Für alle Liebhaber der Russisch Blau haben wir Hintergrundbilder mit unseren Katzen und Kitten vorbereitet. Sie finden 40 PC-Hintergründe in Full HD (1920 × 1080 px). Die Bilder sind für den privaten Gebrauch kostenlos.' },
+      { video: 'BYMlugbIuTY', uploadDate: '2026-12-30T01:14:58-08:00', duration: 'PT12M41S', h2: 'Hintergrundbilder in Bewegung: 12 ruhige Minuten mit Kitten', title: 'Russisch-Blau-Kitten | Ruhiges Video zum Entspannen', text: 'Möchten Sie einfach nur zuschauen? Wir haben unsere Fotos zu einem ruhigen Video mit Musik zusammengestellt. Neugierige Kitten, Schläfchen im Körbchen, die grünen Augen erwachsener Katzen und Momente mit der Mama gehen langsam ineinander über. Ideal zum Entspannen nach der Arbeit, zum Morgenkaffee oder als schönes Bild im Hintergrund.' },
       { h2: 'So laden Sie ein Hintergrundbild herunter' },
       { ul: [
         'Ein Klick auf das Bild öffnet eine große Vorschau. Mit den Pfeilen (oder durch Wischen am Handy) blättern Sie weiter.',

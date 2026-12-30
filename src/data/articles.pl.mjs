@@ -68,10 +68,11 @@ export default {
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Do pobrania',
     title: 'Tapety na komputer – kot rosyjski niebieski',
-    description: 'Pobierz za darmo 43 tapety na komputer z kotem rosyjskim niebieskim od VAMIRON, CZ w rozdzielczości Full HD (1920 × 1080). Każdą pobierzesz osobno w pełnej jakości.',
-    perex: 'Vanessa, Adele i nasze kocięta na ekranie twojego komputera. 43 darmowe tapety do pobrania. Wybierz swoją ulubioną.',
+    description: 'Pobierz za darmo 40 tapet na komputer z kotem rosyjskim niebieskim od VAMIRON, CZ w rozdzielczości Full HD (1920 × 1080). Każdą pobierzesz osobno w pełnej jakości.',
+    perex: 'Vanessa, Adele i nasze kocięta na ekranie twojego komputera. 40 darmowych tapet do pobrania. Wybierz swoją ulubioną.',
     blocks: [
-      { p: 'Dla wszystkich miłośników kotów rosyjskich niebieskich przygotowaliśmy tapety z naszymi kotkami i kociętami. Znajdziesz tu 43 tapety na komputer w rozdzielczości Full HD (1920 × 1080 px). Tapety są bezpłatne do użytku osobistego.' },
+      { p: 'Dla wszystkich miłośników kotów rosyjskich niebieskich przygotowaliśmy tapety z naszymi kotkami i kociętami. Znajdziesz tu 40 tapet na komputer w rozdzielczości Full HD (1920 × 1080 px). Tapety są bezpłatne do użytku osobistego.' },
+      { video: 'BYMlugbIuTY', uploadDate: '2026-12-30T01:14:58-08:00', duration: 'PT12M41S', h2: 'Tapety w ruchu: 12 spokojnych minut z kociętami', title: 'Kocięta rosyjskie niebieskie | Spokojne wideo na relaks', text: 'Chcesz po prostu popatrzeć? Z naszych zdjęć złożyliśmy spokojne wideo z muzyką. Powoli przenikają się w nim ciekawskie kocięta, drzemki w legowisku, zielone oczy dorosłych kotów i chwile z mamą. Sprawdzi się podczas odpoczynku po pracy, przy porannej kawie albo jako przyjemny obraz w tle.' },
       { h2: 'Jak pobrać tapetę' },
       { ul: [
         'Kliknij obrazek, a otworzy się duży podgląd. Strzałkami (lub przesuwając palcem na telefonie) możesz przeglądać kolejne.',

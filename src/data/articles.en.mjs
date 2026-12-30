@@ -69,10 +69,11 @@ export default {
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Downloads',
     title: 'Desktop wallpapers – Russian Blue cats',
-    description: 'Download 43 free Russian Blue cat desktop wallpapers from VAMIRON, CZ in Full HD (1920 × 1080). Pick the one you like and save it in full quality.',
-    perex: 'Vanessa, Adele and our kittens on your computer. 43 free wallpapers to download. Pick the one you like.',
+    description: 'Download 40 free Russian Blue cat desktop wallpapers from VAMIRON, CZ in Full HD (1920 × 1080). Pick the one you like and save it in full quality.',
+    perex: 'Vanessa, Adele and our kittens on your computer. 40 free wallpapers to download. Pick the one you like.',
     blocks: [
-      { p: 'For all Russian Blue lovers we have prepared wallpapers with our cats and kittens. You will find 43 desktop wallpapers in Full HD (1920 × 1080 px). The wallpapers are free for your personal use.' },
+      { p: 'For all Russian Blue lovers we have prepared wallpapers with our cats and kittens. You will find 40 desktop wallpapers in Full HD (1920 × 1080 px). The wallpapers are free for your personal use.' },
+      { video: 'BYMlugbIuTY', uploadDate: '2026-12-30T01:14:58-08:00', duration: 'PT12M41S', h2: 'Wallpapers in motion: 12 calm minutes with kittens', title: 'Russian Blue kittens | Calm video for relaxation', text: 'Just want to sit back and watch? We put our photos together into a calm video with music. Curious kittens, naps in the bed, the green eyes of adult cats and moments with mum slowly fade into one another. It is great for unwinding after work, with your morning coffee or as a pleasant picture in the background.' },
       { h2: 'How to download a wallpaper' },
       { ul: [
         'Click an image to open a large preview. Use the arrows (or swipe on your phone) to browse.',

@@ -576,6 +576,10 @@ const wallpaperGallery = (set, t) => {
 };
 const articleBlock = (b, lang, t) => {
   if (b.wallpapers) return wallpaperGallery(b.wallpapers, t);
+  if (b.video) return `<section class="wp-video" aria-labelledby="v-${b.video}">
+  ${ytFacade(b.video, b.title, t, '', true).replace('decoding="async"', 'loading="lazy" decoding="async"')}
+  <div><h2 id="v-${b.video}">${esc(b.h2)}</h2><p>${esc(b.text)}</p><p>${ext(`${site.social.youtube.url}?sub_confirmation=1`, `${brand('youtube')}${esc(t.youtube.cta)}`, { cls: 'btn btn--ghost btn--sm' })}</p><p class="note">${esc(t.youtube.privacy)}</p></div>
+</section>`;
   if (b.h2) return `<h2>${esc(b.h2)}</h2>`;
   if (b.h3) return `<h3>${esc(b.h3)}</h3>`;
   if (b.p) return `<p>${fillLinks(b.p, lang)}</p>`;

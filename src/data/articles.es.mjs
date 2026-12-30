@@ -68,10 +68,11 @@ export default {
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Descargas',
     title: 'Fondos de pantalla para ordenador: gato azul ruso',
-    description: 'Descarga gratis 43 fondos de pantalla para ordenador con gatos azul ruso de VAMIRON, CZ en Full HD (1920 × 1080). Cada uno se descarga por separado en calidad completa.',
-    perex: 'Vanessa, Adele y nuestros gatitos en la pantalla de tu ordenador. 43 fondos gratis para descargar. Elige tu favorito.',
+    description: 'Descarga gratis 40 fondos de pantalla para ordenador con gatos azul ruso de VAMIRON, CZ en Full HD (1920 × 1080). Cada uno se descarga por separado en calidad completa.',
+    perex: 'Vanessa, Adele y nuestros gatitos en la pantalla de tu ordenador. 40 fondos gratis para descargar. Elige tu favorito.',
     blocks: [
-      { p: 'Hemos preparado para todos los amantes del azul ruso fondos de pantalla con nuestras gatas y gatitos. Aquí encontrarás 43 imágenes para ordenador en Full HD (1920 × 1080 px). Los fondos son gratuitos para uso personal.' },
+      { p: 'Hemos preparado para todos los amantes del azul ruso fondos de pantalla con nuestras gatas y gatitos. Aquí encontrarás 40 imágenes para ordenador en Full HD (1920 × 1080 px). Los fondos son gratuitos para uso personal.' },
+      { video: 'BYMlugbIuTY', uploadDate: '2026-12-30T01:14:58-08:00', duration: 'PT12M41S', h2: 'Fondos en movimiento: 12 minutos de calma con gatitos', title: 'Gatitos azul ruso | Vídeo tranquilo para relajarse', text: '¿Solo quieres mirar? Hemos reunido nuestras fotos en un vídeo tranquilo con música. Gatitos curiosos, siestas en la camita, los ojos verdes de los gatos adultos y momentos con su madre se funden poco a poco. Va muy bien para descansar después del trabajo, con el café de la mañana o como imagen agradable de fondo.' },
       { h2: 'Cómo descargar los fondos' },
       { ul: [
         'Haz clic en una imagen para verla en grande. Puedes pasar de una a otra con las flechas (o deslizando el dedo en el móvil).',

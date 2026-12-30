@@ -82,12 +82,13 @@ export const articles = [
     slug: 'tapety-na-plochu-pc-a-mobilu',
     date: '2020-05-11',
     tag: 'Ke stažení',
-    img: 'clanek-tapety',
+    img: 'clanek-tapety-pc',
     title: 'Tapety na plochu počítače – ruská modrá kočka',
-    description: 'Stáhněte si zdarma 43 tapet na počítač s ruskou modrou kočkou od VAMIRON, CZ v rozlišení Full HD (1920 × 1080). Každou si stáhnete zvlášť v plné kvalitě.',
-    perex: 'Vanessa, Adélka a naše koťátka na plochu vašeho počítače. 43 tapet zdarma ke stažení. Vyberte si tu svou.',
+    description: 'Stáhněte si zdarma 40 tapet na počítač s ruskou modrou kočkou od VAMIRON, CZ v rozlišení Full HD (1920 × 1080). Každou si stáhnete zvlášť v plné kvalitě.',
+    perex: 'Vanessa, Adélka a naše koťátka na plochu vašeho počítače. 40 tapet zdarma ke stažení. Vyberte si tu svou.',
     blocks: [
-      { p: 'Pro všechny milovníky ruské modré kočky jsme připravili tapety s našimi kočičkami a koťátky. Najdete tu 43 tapet pro počítač v rozlišení Full HD (1920 × 1080 px). Tapety jsou zdarma pro vaše osobní použití.' },
+      { p: 'Pro všechny milovníky ruské modré kočky jsme připravili tapety s našimi kočičkami a koťátky. Najdete tu 40 tapet pro počítač v rozlišení Full HD (1920 × 1080 px). Tapety jsou zdarma pro vaše osobní použití.' },
+      { video: 'BYMlugbIuTY', uploadDate: '2026-12-30T01:14:58-08:00', duration: 'PT12M41S', h2: 'Tapety v pohybu: 12 minut klidu s koťátky', title: 'Koťátka ruské modré kočky | Klidné video k relaxaci', text: 'Chcete se jen dívat? Naše fotky jsme složili do klidného videa s hudbou. Pomalu se prolínají zvědavá koťata, spánek v pelíšku, zelené oči dospělých koček i chvíle s mámou. Hodí se k odpočinku po práci, k ranní kávě nebo jako příjemný obraz do pozadí.' },
       { h2: 'Jak tapetu stáhnout' },
       { ul: [
         'Kliknutím na obrázek se otevře velký náhled. Šipkami (nebo přejetím prstem na mobilu) můžete listovat dál.',

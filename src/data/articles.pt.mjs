@@ -68,10 +68,11 @@ export default {
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Transferências',
     title: 'Fundos de ecrã para computador: gato azul russo',
-    description: 'Transfira grátis 43 fundos de ecrã para computador com gatos azul russo da VAMIRON, CZ em Full HD (1920 × 1080). Cada um é transferido em separado, na qualidade máxima.',
-    perex: 'A Vanessa, a Adele e os nossos gatinhos no ecrã do seu computador. 43 fundos grátis para transferir. Escolha o seu preferido.',
+    description: 'Transfira grátis 40 fundos de ecrã para computador com gatos azul russo da VAMIRON, CZ em Full HD (1920 × 1080). Cada um é transferido em separado, na qualidade máxima.',
+    perex: 'A Vanessa, a Adele e os nossos gatinhos no ecrã do seu computador. 40 fundos grátis para transferir. Escolha o seu preferido.',
     blocks: [
-      { p: 'Preparámos para todos os amantes do azul russo fundos de ecrã com as nossas gatas e gatinhos. Aqui encontra 43 imagens para computador em Full HD (1920 × 1080 px). Os fundos são gratuitos para uso pessoal.' },
+      { p: 'Preparámos para todos os amantes do azul russo fundos de ecrã com as nossas gatas e gatinhos. Aqui encontra 40 imagens para computador em Full HD (1920 × 1080 px). Os fundos são gratuitos para uso pessoal.' },
+      { video: 'BYMlugbIuTY', uploadDate: '2026-12-30T01:14:58-08:00', duration: 'PT12M41S', h2: 'Fundos em movimento: 12 minutos de calma com gatinhos', title: 'Gatinhos azul russo | Vídeo calmo para relaxar', text: 'Quer apenas ver? Reunimos as nossas fotografias num vídeo calmo com música. Gatinhos curiosos, sestas na caminha, os olhos verdes dos gatos adultos e momentos com a mãe sucedem-se lentamente. É ideal para descansar depois do trabalho, para o café da manhã ou como imagem agradável de fundo.' },
       { h2: 'Como transferir os fundos' },
       { ul: [
         'Clique numa imagem para a ver em grande. Pode percorrer as imagens com as setas (ou deslizando o dedo no telemóvel).',

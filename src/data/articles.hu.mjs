@@ -68,10 +68,11 @@ export default {
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Letölthető',
     title: 'Háttérképek számítógépre – orosz kék macska',
-    description: 'Töltsön le ingyen 43 orosz kék macskás számítógépes háttérképet a VAMIRON, CZ oldaláról Full HD felbontásban (1920 × 1080). Mindegyik külön, teljes minőségben tölthető le.',
-    perex: 'Vanessa, Adele és kiscicáink a számítógépén. 43 ingyenesen letölthető háttérkép. Válassza ki a kedvencét.',
+    description: 'Töltsön le ingyen 40 orosz kék macskás számítógépes háttérképet a VAMIRON, CZ oldaláról Full HD felbontásban (1920 × 1080). Mindegyik külön, teljes minőségben tölthető le.',
+    perex: 'Vanessa, Adele és kiscicáink a számítógépén. 40 ingyenesen letölthető háttérkép. Válassza ki a kedvencét.',
     blocks: [
-      { p: 'Az orosz kék macskák minden kedvelőjének háttérképeket készítettünk cicáinkkal és kiscicáinkkal. 43 számítógépes háttérképet talál itt Full HD felbontásban (1920 × 1080 px). A háttérképek személyes használatra ingyenesek.' },
+      { p: 'Az orosz kék macskák minden kedvelőjének háttérképeket készítettünk cicáinkkal és kiscicáinkkal. 40 számítógépes háttérképet talál itt Full HD felbontásban (1920 × 1080 px). A háttérképek személyes használatra ingyenesek.' },
+      { video: 'BYMlugbIuTY', uploadDate: '2026-12-30T01:14:58-08:00', duration: 'PT12M41S', h2: 'Mozgó háttérképek: 12 nyugodt perc kiscicákkal', title: 'Orosz kék kiscicák | Nyugodt videó a kikapcsolódáshoz', text: 'Csak nézelődne? Fotóinkból nyugodt, zenés videót állítottunk össze. Kíváncsi kiscicák, szundikálás a fekhelyen, a felnőtt macskák zöld szeme és a mamával töltött pillanatok lassan úsznak egymásba. Jól illik a munka utáni pihenéshez, a reggeli kávéhoz vagy kellemes háttérnek.' },
       { h2: 'Hogyan töltse le a háttérképet' },
       { ul: [
         'A képre kattintva megnyílik a nagy előnézet. A nyilakkal (telefonon húzással) lapozhat tovább.',

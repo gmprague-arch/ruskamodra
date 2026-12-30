@@ -3,7 +3,7 @@ node_modules/
 .env.*
 /dist/
 /nahled/
-# originály tapet jsou byte-for-byte i v public/tapety (zdroj pro npm run tapety)
+# originály tapet bez vodoznaku (zdroj pro npm run tapety)
 /src/tapety/
 .DS_Store
 Thumbs.db

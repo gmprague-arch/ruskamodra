@@ -68,10 +68,11 @@ export default {
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Na stiahnutie',
     title: 'Tapety na plochu počítača – ruská modrá mačka',
-    description: 'Stiahnite si zadarmo 43 tapiet na počítač s ruskou modrou mačkou od VAMIRON, CZ v rozlíšení Full HD (1920 × 1080). Každú si stiahnete zvlášť v plnej kvalite.',
-    perex: 'Vanessa, Adele a naše mačiatka na ploche vášho počítača. 43 tapiet zadarmo na stiahnutie. Vyberte si tú svoju.',
+    description: 'Stiahnite si zadarmo 40 tapiet na počítač s ruskou modrou mačkou od VAMIRON, CZ v rozlíšení Full HD (1920 × 1080). Každú si stiahnete zvlášť v plnej kvalite.',
+    perex: 'Vanessa, Adele a naše mačiatka na ploche vášho počítača. 40 tapiet zadarmo na stiahnutie. Vyberte si tú svoju.',
     blocks: [
-      { p: 'Pre všetkých milovníkov ruskej modrej mačky sme pripravili tapety s našimi mačičkami a mačiatkami. Nájdete tu 43 tapiet pre počítač v rozlíšení Full HD (1920 × 1080 px). Tapety sú zadarmo na vaše osobné použitie.' },
+      { p: 'Pre všetkých milovníkov ruskej modrej mačky sme pripravili tapety s našimi mačičkami a mačiatkami. Nájdete tu 40 tapiet pre počítač v rozlíšení Full HD (1920 × 1080 px). Tapety sú zadarmo na vaše osobné použitie.' },
+      { video: 'BYMlugbIuTY', uploadDate: '2026-12-30T01:14:58-08:00', duration: 'PT12M41S', h2: 'Tapety v pohybe: 12 minút pokoja s mačiatkami', title: 'Mačiatka ruskej modrej mačky | Pokojné video na relax', text: 'Chcete sa len pozerať? Naše fotky sme zložili do pokojného videa s hudbou. Pomaly sa prelínajú zvedavé mačiatka, spánok v pelechu, zelené oči dospelých mačiek aj chvíle s mamou. Hodí sa na oddych po práci, k rannej káve alebo ako príjemný obraz do pozadia.' },
       { h2: 'Ako tapetu stiahnuť' },
       { ul: [
         'Kliknutím na obrázok sa otvorí veľký náhľad. Šípkami (alebo potiahnutím prstom na mobile) môžete listovať ďalej.',

@@ -8,8 +8,10 @@
 //  Fotky a tapety se načítají z ostrého webu. Fotka, která na něm ještě není,
 //  se v náhledu neukáže: takovou cestu předejte jako parametr a vloží se přímo do HTML
 //    (npm run nahled -- /foto/vrh-a/nova.jpg).
+//  Více nových souborů zkopíruje vedle náhledu začátek cesty s hvězdičkou
+//    (npm run nahled -- "/tapety/pc/*" "/img/clanek-tapety-pc-*").
 // =============================================================
-import { readFile, writeFile, readdir, mkdir, rm } from 'node:fs/promises';
+import { readFile, writeFile, readdir, mkdir, rm, cp } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { site as config } from '../site.config.mjs';
@@ -17,7 +19,9 @@ import { site as config } from '../site.config.mjs';
 const DIST = 'dist';
 const OUT = 'nahled-pc';
 const LIVE = 'https://www.ruskamodra.cz';
-const inline = new Set(process.argv.slice(2));
+const args = process.argv.slice(2);
+const inline = new Set(args.filter((a) => !a.endsWith('*')));
+const beside = args.filter((a) => a.endsWith('*')).map((a) => a.slice(0, -1));
 const langs = config.languages.filter((l) => l.enabled).map((l) => l.code);
 const fileOf = (lang) => (lang === config.defaultLang ? 'index.html' : `${lang}.html`);
 
@@ -49,6 +53,7 @@ const toPreview = (url) => {
   const asset = /^\/assets\/(\w+)\.\w+\.(css|js)$/.exec(path);
   if (asset) return `${asset[1]}.${asset[2]}`;
   if (path === '/favicon.svg') return 'favicon.svg';
+  if (beside.some((d) => path.startsWith(d))) return path.slice(1); // leží vedle náhledu
   return inlined[path] ?? LIVE + url;
 };
 
@@ -83,6 +88,7 @@ const loader = (lang, data) => `<!DOCTYPE html>
 
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT);
+for (const f of (await walk(DIST)).map((p) => p.replace(/\\/g, '/').slice(DIST.length))) if (beside.some((d) => f.startsWith(d))) await cp(DIST + f, OUT + f);
 for (const lang of langs) {
   const data = Object.fromEntries(Object.entries(pages[lang]).map(([k, h]) => [k, gzipSync(convert(h), { level: 9 }).toString('base64')]));
   await writeFile(join(OUT, fileOf(lang)), loader(lang, data));
