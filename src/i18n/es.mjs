@@ -283,12 +283,9 @@ export default {
     littersLead: (name) => `Todas las camadas que tuvo ${name}. Cada una tiene su propia página con vídeos y tabla de peso.`,
     wp: {
       pc: { title: 'Fondos para ordenador', meta: (n) => `${n} fondos · 1920 × 1080 px (Full HD, 16:9)` },
-      mobil: { title: 'Fondos para móvil', meta: (n) => `${n} fondos · 1080 × 1920 px (verticales)` },
       download: 'Descargar',
-      downloadAll: 'Descargar todos',
-      part: (i, n, from, to) => (n > 1 ? `parte ${i}/${n}, fondos ${from}–${to}` : 'todos los fondos'),
       preview: 'Ver en grande',
-      alt: (kind, n) => `Fondo de pantalla con gato azul ruso de VAMIRON, CZ para ${kind === 'pc' ? 'ordenador' : 'móvil'} n.º ${n}`,
+      alt: (n) => `Fondo de pantalla con gato azul ruso de VAMIRON, CZ para ordenador n.º ${n}`,
     },
   },
 

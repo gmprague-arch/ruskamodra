@@ -285,12 +285,9 @@ export default {
     littersLead: (name) => `${cat(name)}が産んだすべてのリッターです。それぞれのページに動画と体重表があります。`,
     wp: {
       pc: { title: 'パソコン用壁紙', meta: (n) => `壁紙${n}枚 · 1920 × 1080 px（フルHD、16:9）` },
-      mobil: { title: 'スマートフォン用壁紙', meta: (n) => `壁紙${n}枚 · 1080 × 1920 px（縦長）` },
       download: 'ダウンロード',
-      downloadAll: 'すべてダウンロード',
-      part: (i, n, from, to) => (n > 1 ? `パート${i}/${n}、壁紙${from}～${to}` : 'すべての壁紙'),
       preview: '拡大表示',
-      alt: (kind, n) => `VAMIRON, CZ のロシアンブルー壁紙（${kind === 'pc' ? 'パソコン用' : 'スマートフォン用'}）${n}`,
+      alt: (n) => `VAMIRON, CZ のロシアンブルー壁紙（パソコン用）${n}`,
     },
   },
 
