@@ -388,29 +388,6 @@
     "tw": 480,
     "th": 270
    }
-  ],
-  "zips": [
-   {
-    "file": "vamiron-tapety-pc-cast-1.zip",
-    "bytes": 23092702,
-    "count": 18,
-    "from": 1,
-    "to": 18
-   },
-   {
-    "file": "vamiron-tapety-pc-cast-2.zip",
-    "bytes": 23763915,
-    "count": 19,
-    "from": 19,
-    "to": 37
-   },
-   {
-    "file": "vamiron-tapety-pc-cast-3.zip",
-    "bytes": 8139422,
-    "count": 6,
-    "from": 38,
-    "to": 43
-   }
   ]
  },
  "mobil": {
@@ -792,22 +769,6 @@
     "thumb": "vamiron-tapeta-mobil-042.webp",
     "tw": 300,
     "th": 533
-   }
-  ],
-  "zips": [
-   {
-    "file": "vamiron-tapety-mobil-cast-1.zip",
-    "bytes": 23853043,
-    "count": 22,
-    "from": 1,
-    "to": 22
-   },
-   {
-    "file": "vamiron-tapety-mobil-cast-2.zip",
-    "bytes": 20852881,
-    "count": 20,
-    "from": 23,
-    "to": 42
    }
   ]
  }

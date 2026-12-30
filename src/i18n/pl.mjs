@@ -287,8 +287,6 @@ export default {
       pc: { title: 'Tapety na komputer', meta: (n) => `Liczba tapet: ${n} · 1920 × 1080 px (Full HD, 16:9)` },
       mobil: { title: 'Tapety na telefon', meta: (n) => `Liczba tapet: ${n} · 1080 × 1920 px (pionowe)` },
       download: 'Pobierz',
-      downloadAll: 'Pobierz wszystkie',
-      part: (i, n, from, to) => (n > 1 ? `część ${i}/${n}, tapety ${from}–${to}` : 'wszystkie tapety'),
       preview: 'Pokaż podgląd',
       alt: (kind, n) => `Tapeta kot rosyjski niebieski VAMIRON, CZ na ${kind === 'pc' ? 'komputer' : 'telefon'} nr ${n}`,
     },

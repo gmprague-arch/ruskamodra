@@ -280,8 +280,6 @@ export default {
       pc: { title: 'Desktop wallpapers', meta: (n) => `${n} wallpapers · 1920 × 1080 px (Full HD, 16:9)` },
       mobil: { title: 'Phone wallpapers', meta: (n) => `${n} wallpapers · 1080 × 1920 px (portrait)` },
       download: 'Download',
-      downloadAll: 'Download all',
-      part: (i, n, from, to) => (n > 1 ? `part ${i}/${n}, wallpapers ${from}–${to}` : 'all wallpapers'),
       preview: 'Show preview',
       alt: (kind, n) => `Russian Blue cat wallpaper VAMIRON, CZ for ${kind === 'pc' ? 'desktop' : 'phone'} no. ${n}`,
     },

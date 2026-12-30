@@ -68,15 +68,14 @@ export default {
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Descargas',
     title: 'Fondos de pantalla para ordenador y móvil: gato azul ruso',
-    description: 'Descarga gratis 85 fondos de pantalla con gatos azul ruso de VAMIRON, CZ: 43 para ordenador (1920 × 1080) y 42 para móvil (1080 × 1920). Uno a uno o todos a la vez en ZIP.',
-    perex: 'Vanessa, Adele y nuestros gatitos en la pantalla de tu ordenador y tu móvil. 85 fondos gratis para descargar, uno a uno o todos a la vez.',
+    description: 'Descarga gratis 85 fondos de pantalla con gatos azul ruso de VAMIRON, CZ: 43 para ordenador (1920 × 1080) y 42 para móvil (1080 × 1920). Cada uno se descarga por separado en calidad completa.',
+    perex: 'Vanessa, Adele y nuestros gatitos en la pantalla de tu ordenador y tu móvil. 85 fondos gratis para descargar. Elige tu favorito.',
     blocks: [
       { p: 'Hemos preparado para todos los amantes del azul ruso fondos de pantalla con nuestras gatas y gatitos. Aquí encontrarás 43 imágenes para ordenador en Full HD (1920 × 1080 px) y 42 verticales para móvil (1080 × 1920 px). Los fondos son gratuitos para uso personal.' },
       { h2: 'Cómo descargar los fondos' },
       { ul: [
         'Haz clic en una imagen para verla en grande. Puedes pasar de una a otra con las flechas (o deslizando el dedo en el móvil).',
         'El botón <strong>Descargar</strong>, debajo de la imagen o en la vista grande, guarda el fondo en calidad completa.',
-        'El botón <strong>Descargar todos</strong> baja el conjunto entero en un ZIP. Por su tamaño, está dividido en varias partes.',
       ] },
       { h2: 'Cómo poner el fondo' },
       { ul: [

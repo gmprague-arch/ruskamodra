@@ -68,15 +68,14 @@ export default {
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Do pobrania',
     title: 'Tapety na komputer i telefon – kot rosyjski niebieski',
-    description: 'Pobierz za darmo 85 tapet z kotem rosyjskim niebieskim od VAMIRON, CZ: 43 na komputer (1920 × 1080) i 42 na telefon (1080 × 1920). Pojedynczo lub wszystkie naraz w pliku ZIP.',
-    perex: 'Vanessa, Adele i nasze kocięta na ekranie twojego komputera i telefonu. 85 darmowych tapet do pobrania – pojedynczo lub wszystkie naraz.',
+    description: 'Pobierz za darmo 85 tapet z kotem rosyjskim niebieskim od VAMIRON, CZ: 43 na komputer (1920 × 1080) i 42 na telefon (1080 × 1920). Każdą pobierzesz osobno w pełnej jakości.',
+    perex: 'Vanessa, Adele i nasze kocięta na ekranie twojego komputera i telefonu. 85 darmowych tapet do pobrania. Wybierz swoją ulubioną.',
     blocks: [
       { p: 'Dla wszystkich miłośników kotów rosyjskich niebieskich przygotowaliśmy tapety z naszymi kotkami i kociętami. Znajdziesz tu 43 tapety na komputer w rozdzielczości Full HD (1920 × 1080 px) i 42 pionowe tapety na telefon (1080 × 1920 px). Tapety są bezpłatne do użytku osobistego.' },
       { h2: 'Jak pobrać tapetę' },
       { ul: [
         'Kliknij obrazek, a otworzy się duży podgląd. Strzałkami (lub przesuwając palcem na telefonie) możesz przeglądać kolejne.',
         'Przycisk <strong>Pobierz</strong> pod obrazkiem lub w dużym podglądzie zapisze tapetę w pełnej jakości.',
-        'Przycisk <strong>Pobierz wszystkie</strong> pobierze cały zestaw naraz jako plik ZIP. Ze względu na rozmiar zestaw jest podzielony na kilka części.',
       ] },
       { h2: 'Jak ustawić tapetę' },
       { ul: [

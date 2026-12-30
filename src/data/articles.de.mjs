@@ -69,15 +69,14 @@ export default {
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Downloads',
     title: 'Hintergrundbilder für PC und Handy – Russisch Blau',
-    description: 'Laden Sie 85 kostenlose Russisch-Blau-Hintergrundbilder von VAMIRON, CZ herunter: 43 für den PC (1920 × 1080) und 42 fürs Handy (1080 × 1920). Einzeln oder alle auf einmal als ZIP.',
-    perex: 'Vanessa, Adele und unsere Kitten auf Ihrem PC und Handy. 85 kostenlose Hintergrundbilder – einzeln oder alle auf einmal.',
+    description: 'Laden Sie 85 kostenlose Russisch-Blau-Hintergrundbilder von VAMIRON, CZ herunter: 43 für den PC (1920 × 1080) und 42 fürs Handy (1080 × 1920). Jedes Bild einzeln in voller Qualität.',
+    perex: 'Vanessa, Adele und unsere Kitten auf Ihrem PC und Handy. 85 kostenlose Hintergrundbilder. Suchen Sie sich Ihr Lieblingsbild aus.',
     blocks: [
       { p: 'Für alle Liebhaber der Russisch Blau haben wir Hintergrundbilder mit unseren Katzen und Kitten vorbereitet. Sie finden 43 PC-Hintergründe in Full HD (1920 × 1080 px) und 42 Handy-Hintergründe im Hochformat (1080 × 1920 px). Die Bilder sind für den privaten Gebrauch kostenlos.' },
       { h2: 'So laden Sie ein Hintergrundbild herunter' },
       { ul: [
         'Ein Klick auf das Bild öffnet eine große Vorschau. Mit den Pfeilen (oder durch Wischen am Handy) blättern Sie weiter.',
         'Mit der Schaltfläche <strong>Herunterladen</strong> unter dem Bild oder in der Vorschau speichern Sie das Bild in voller Qualität.',
-        'Mit <strong>Alle herunterladen</strong> laden Sie das ganze Set als ZIP. Wegen der Größe ist es in mehrere Teile aufgeteilt.',
       ] },
       { h2: 'So richten Sie das Hintergrundbild ein' },
       { ul: [

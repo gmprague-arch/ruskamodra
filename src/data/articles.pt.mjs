@@ -68,15 +68,14 @@ export default {
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Transferências',
     title: 'Fundos de ecrã para computador e telemóvel: gato azul russo',
-    description: 'Transfira grátis 85 fundos de ecrã com gatos azul russo da VAMIRON, CZ: 43 para computador (1920 × 1080) e 42 para telemóvel (1080 × 1920). Um a um ou todos de uma vez em ZIP.',
-    perex: 'A Vanessa, a Adele e os nossos gatinhos no ecrã do seu computador e telemóvel. 85 fundos grátis para transferir, um a um ou todos de uma vez.',
+    description: 'Transfira grátis 85 fundos de ecrã com gatos azul russo da VAMIRON, CZ: 43 para computador (1920 × 1080) e 42 para telemóvel (1080 × 1920). Cada um é transferido em separado, na qualidade máxima.',
+    perex: 'A Vanessa, a Adele e os nossos gatinhos no ecrã do seu computador e telemóvel. 85 fundos grátis para transferir. Escolha o seu preferido.',
     blocks: [
       { p: 'Preparámos para todos os amantes do azul russo fundos de ecrã com as nossas gatas e gatinhos. Aqui encontra 43 imagens para computador em Full HD (1920 × 1080 px) e 42 verticais para telemóvel (1080 × 1920 px). Os fundos são gratuitos para uso pessoal.' },
       { h2: 'Como transferir os fundos' },
       { ul: [
         'Clique numa imagem para a ver em grande. Pode percorrer as imagens com as setas (ou deslizando o dedo no telemóvel).',
         'O botão <strong>Transferir</strong>, por baixo da imagem ou na vista ampliada, guarda o fundo na qualidade máxima.',
-        'O botão <strong>Transferir todos</strong> descarrega o conjunto inteiro num ZIP. Devido ao tamanho, está dividido em várias partes.',
       ] },
       { h2: 'Como definir o fundo' },
       { ul: [

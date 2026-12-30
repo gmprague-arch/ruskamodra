@@ -566,8 +566,7 @@ const wallpaperGallery = (set, t) => {
   if (!data) return '';
   const base = `/tapety/${set}/`;
   return `<section class="wp-set" aria-labelledby="wp-${set}">
-  <div class="wp-head"><div><h2 id="wp-${set}">${esc(W[set].title)}</h2><p class="article-meta">${esc(W[set].meta(data.items.length))}</p></div>
-  <div class="wp-zips">${data.zips.map((z, i) => `<a class="btn btn--primary btn--sm" href="/tapety/${z.file}" download>${icon('download')}${esc(W.downloadAll)} <small>(${esc(W.part(i + 1, data.zips.length, z.from, z.to))}, ZIP ${mb(z.bytes, t.lang)})</small></a>`).join('')}</div></div>
+  <div class="wp-head"><div><h2 id="wp-${set}">${esc(W[set].title)}</h2><p class="article-meta">${esc(W[set].meta(data.items.length))}</p></div></div>
   <ul class="wp-grid wp-grid--${set}" role="list">${data.items.map((it, i) => {
     const alt = W.alt(set, i + 1);
     return `<li class="wp-item"><button type="button" class="wp-thumb" data-lightbox data-full="${base}${it.file}" data-w="${it.w}" data-h="${it.h}" data-alt="${esc(alt)}" data-download="${it.file}" aria-label="${esc(W.preview)}: ${esc(alt)}"><img src="${base}nahled/${it.thumb}" alt="" width="${it.tw}" height="${it.th}" loading="lazy" decoding="async"></button>

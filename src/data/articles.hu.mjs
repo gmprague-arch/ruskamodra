@@ -68,15 +68,14 @@ export default {
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Letölthető',
     title: 'Háttérképek számítógépre és telefonra – orosz kék macska',
-    description: 'Töltsön le ingyen 85 orosz kék macskás háttérképet a VAMIRON, CZ oldaláról: 43 számítógépre (1920 × 1080) és 42 telefonra (1080 × 1920). Egyenként vagy egyszerre, ZIP-ben.',
-    perex: 'Vanessa, Adele és kiscicáink a számítógépén és a telefonján. 85 ingyenesen letölthető háttérkép – egyenként vagy mind egyszerre.',
+    description: 'Töltsön le ingyen 85 orosz kék macskás háttérképet a VAMIRON, CZ oldaláról: 43 számítógépre (1920 × 1080) és 42 telefonra (1080 × 1920). Mindegyik külön, teljes minőségben tölthető le.',
+    perex: 'Vanessa, Adele és kiscicáink a számítógépén és a telefonján. 85 ingyenesen letölthető háttérkép. Válassza ki a kedvencét.',
     blocks: [
       { p: 'Az orosz kék macskák minden kedvelőjének háttérképeket készítettünk cicáinkkal és kiscicáinkkal. 43 számítógépes háttérképet talál itt Full HD felbontásban (1920 × 1080 px) és 42 álló háttérképet telefonra (1080 × 1920 px). A háttérképek személyes használatra ingyenesek.' },
       { h2: 'Hogyan töltse le a háttérképet' },
       { ul: [
         'A képre kattintva megnyílik a nagy előnézet. A nyilakkal (telefonon húzással) lapozhat tovább.',
         'A kép alatti vagy a nagy előnézetben lévő <strong>Letöltés</strong> gombbal teljes minőségben mentheti a háttérképet.',
-        'Az <strong>Összes letöltése</strong> gombbal az egész készletet egyszerre, ZIP-ben töltheti le. A mérete miatt a készlet több részre van osztva.',
       ] },
       { h2: 'Hogyan állítsa be a háttérképet' },
       { ul: [

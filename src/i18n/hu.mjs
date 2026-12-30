@@ -285,8 +285,6 @@ export default {
       pc: { title: 'Háttérképek számítógépre', meta: (n) => `${n} háttérkép · 1920 × 1080 px (Full HD, 16:9)` },
       mobil: { title: 'Háttérképek telefonra', meta: (n) => `${n} háttérkép · 1080 × 1920 px (álló)` },
       download: 'Letöltés',
-      downloadAll: 'Összes letöltése',
-      part: (i, n, from, to) => (n > 1 ? `${i}/${n}. rész, ${from}–${to}. háttérkép` : 'az összes háttérkép'),
       preview: 'Előnézet megnyitása',
       alt: (kind, n) => `VAMIRON, CZ orosz kék macska háttérkép ${kind === 'pc' ? 'számítógépre' : 'telefonra'}, ${n}. kép`,
     },

@@ -68,15 +68,14 @@ export default {
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Na stiahnutie',
     title: 'Tapety na plochu počítača a mobilu – ruská modrá mačka',
-    description: 'Stiahnite si zadarmo 85 tapiet s ruskou modrou mačkou od VAMIRON, CZ: 43 pre počítač (1920 × 1080) a 42 pre mobil (1080 × 1920). Jednotlivo aj naraz v ZIP-e.',
-    perex: 'Vanessa, Adele a naše mačiatka na ploche vášho počítača aj mobilu. 85 tapiet zadarmo na stiahnutie – jednotlivo alebo všetky naraz.',
+    description: 'Stiahnite si zadarmo 85 tapiet s ruskou modrou mačkou od VAMIRON, CZ: 43 pre počítač (1920 × 1080) a 42 pre mobil (1080 × 1920). Každú si stiahnete zvlášť v plnej kvalite.',
+    perex: 'Vanessa, Adele a naše mačiatka na ploche vášho počítača aj mobilu. 85 tapiet zadarmo na stiahnutie. Vyberte si tú svoju.',
     blocks: [
       { p: 'Pre všetkých milovníkov ruskej modrej mačky sme pripravili tapety s našimi mačičkami a mačiatkami. Nájdete tu 43 tapiet pre počítač v rozlíšení Full HD (1920 × 1080 px) a 42 tapiet pre mobil na výšku (1080 × 1920 px). Tapety sú zadarmo na vaše osobné použitie.' },
       { h2: 'Ako tapetu stiahnuť' },
       { ul: [
         'Kliknutím na obrázok sa otvorí veľký náhľad. Šípkami (alebo potiahnutím prstom na mobile) môžete listovať ďalej.',
         'Tlačidlom <strong>Stiahnuť</strong> pod obrázkom alebo vo veľkom náhľade uložíte tapetu v plnej kvalite.',
-        'Tlačidlom <strong>Stiahnuť všetko</strong> stiahnete celú sadu naraz ako ZIP. Pre veľkosť je sada rozdelená na niekoľko častí.',
       ] },
       { h2: 'Ako tapetu nastaviť' },
       { ul: [

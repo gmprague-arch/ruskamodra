@@ -1044,10 +1044,7 @@ p { text-wrap: pretty; }
 .wp-set { margin-top: 2.5rem; }
 .wp-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.1rem; }
 .wp-head h2 { margin: 0 0 .3rem; }
-.wp-zips { display: flex; flex-wrap: wrap; gap: .5rem; }
-.wp-zips .btn { white-space: normal; text-align: left; }
-.wp-zips small { font-weight: 500; opacity: .75; }
-.wp-zips svg, .wp-dl svg { width: 18px; height: 18px; }
+.wp-dl svg { width: 18px; height: 18px; }
 .wp-grid { list-style: none; padding: 0 !important; display: grid; gap: .8rem; }
 .wp-grid--pc { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
 .wp-grid--mobil { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }

@@ -69,15 +69,14 @@ export default {
   'tapety-na-plochu-pc-a-mobilu': {
     tag: 'Downloads',
     title: 'Desktop and phone wallpapers – Russian Blue cats',
-    description: 'Download 85 free Russian Blue cat wallpapers from VAMIRON, CZ: 43 for desktop (1920 × 1080) and 42 for phones (1080 × 1920). One by one or all at once as a ZIP.',
-    perex: 'Vanessa, Adele and our kittens on your computer and phone. 85 free wallpapers to download – one by one or all at once.',
+    description: 'Download 85 free Russian Blue cat wallpapers from VAMIRON, CZ: 43 for desktop (1920 × 1080) and 42 for phones (1080 × 1920). Pick the one you like and save it in full quality.',
+    perex: 'Vanessa, Adele and our kittens on your computer and phone. 85 free wallpapers to download. Pick the one you like.',
     blocks: [
       { p: 'For all Russian Blue lovers we have prepared wallpapers with our cats and kittens. You will find 43 desktop wallpapers in Full HD (1920 × 1080 px) and 42 portrait phone wallpapers (1080 × 1920 px). The wallpapers are free for your personal use.' },
       { h2: 'How to download a wallpaper' },
       { ul: [
         'Click an image to open a large preview. Use the arrows (or swipe on your phone) to browse.',
         'The <strong>Download</strong> button under the image or in the large preview saves the wallpaper in full quality.',
-        'The <strong>Download all</strong> button downloads the whole set at once as a ZIP. Because of its size, the set is split into several parts.',
       ] },
       { h2: 'How to set a wallpaper' },
       { ul: [

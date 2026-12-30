@@ -280,8 +280,6 @@ export default {
       pc: { title: 'Hintergrundbilder für den Computer', meta: (n) => `${n} Hintergrundbilder · 1920 × 1080 px (Full HD, 16:9)` },
       mobil: { title: 'Hintergrundbilder fürs Handy', meta: (n) => `${n} Hintergrundbilder · 1080 × 1920 px (Hochformat)` },
       download: 'Herunterladen',
-      downloadAll: 'Alle herunterladen',
-      part: (i, n, from, to) => (n > 1 ? `Teil ${i}/${n}, Bilder ${from}–${to}` : 'alle Hintergrundbilder'),
       preview: 'Vorschau anzeigen',
       alt: (kind, n) => `Hintergrundbild Russisch Blau VAMIRON, CZ für ${kind === 'pc' ? 'Computer' : 'Handy'} Nr. ${n}`,
     },

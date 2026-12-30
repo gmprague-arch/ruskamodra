@@ -84,15 +84,14 @@ export const articles = [
     tag: 'Ke stažení',
     img: 'clanek-tapety',
     title: 'Tapety na plochu počítače a mobilu – ruská modrá kočka',
-    description: 'Stáhněte si zdarma 85 tapet s ruskou modrou kočkou od VAMIRON, CZ: 43 tapet pro počítač (1920 × 1080) a 42 tapet pro mobil (1080 × 1920). Jednotlivě i najednou v ZIPu.',
-    perex: 'Vanessa, Adélka a naše koťátka na plochu vašeho počítače i mobilu. 85 tapet zdarma ke stažení – jednotlivě nebo všechny najednou.',
+    description: 'Stáhněte si zdarma 85 tapet s ruskou modrou kočkou od VAMIRON, CZ: 43 tapet pro počítač (1920 × 1080) a 42 tapet pro mobil (1080 × 1920). Každou si stáhnete zvlášť v plné kvalitě.',
+    perex: 'Vanessa, Adélka a naše koťátka na plochu vašeho počítače i mobilu. 85 tapet zdarma ke stažení. Vyberte si tu svou.',
     blocks: [
       { p: 'Pro všechny milovníky ruské modré kočky jsme připravili tapety s našimi kočičkami a koťátky. Najdete tu 43 tapet pro počítač v rozlišení Full HD (1920 × 1080 px) a 42 tapet pro mobil na výšku (1080 × 1920 px). Tapety jsou zdarma pro vaše osobní použití.' },
       { h2: 'Jak tapetu stáhnout' },
       { ul: [
         'Kliknutím na obrázek se otevře velký náhled. Šipkami (nebo přejetím prstem na mobilu) můžete listovat dál.',
         'Tlačítkem <strong>Stáhnout</strong> pod obrázkem nebo ve velkém náhledu uložíte tapetu v plné kvalitě.',
-        'Tlačítkem <strong>Stáhnout vše</strong> stáhnete celou sadu najednou jako ZIP. Kvůli velikosti je sada rozdělená na několik částí.',
       ] },
       { h2: 'Jak tapetu nastavit' },
       { ul: [

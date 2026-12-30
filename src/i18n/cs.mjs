@@ -290,8 +290,6 @@ export default {
       pc: { title: 'Tapety pro počítač', meta: (n) => `${n} tapet · 1920 × 1080 px (Full HD, 16 : 9)` },
       mobil: { title: 'Tapety pro mobil', meta: (n) => `${n} tapet · 1080 × 1920 px (na výšku)` },
       download: 'Stáhnout',
-      downloadAll: 'Stáhnout vše',
-      part: (i, n, from, to) => (n > 1 ? `část ${i}/${n}, tapety ${from}–${to}` : 'všechny tapety'),
       preview: 'Zobrazit náhled',
       alt: (kind, n) => `Tapeta ruská modrá kočka VAMIRON, CZ pro ${kind === 'pc' ? 'počítač' : 'mobil'} č. ${n}`,
     },
