@@ -2,6 +2,7 @@
 //  JSON-LD (Schema.org) – generuje se jako jeden @graph na stránku
 // =============================================================
 import { site, parentKeys } from '../../site.config.mjs';
+import { articles, localArticle } from '../data/articles.mjs';
 import { catteries } from '../data/catteries.mjs';
 import { videos, promo } from '../data/videos.mjs';
 import { absUrl, pagePath, stripTags } from './components.mjs';
@@ -93,6 +94,24 @@ const videoObjects = (lang) =>
     ...(v.views ? { interactionStatistic: { '@type': 'InteractionCounter', interactionType: { '@type': 'WatchAction' }, userInteractionCount: v.views } } : {}),
   }));
 
+// video vložené do článku (blok { video, h2, title, text, uploadDate, duration })
+const articleVideos = (lang, key) => {
+  const a = articles.find((x) => `article-${x.slug}` === key);
+  return (a ? localArticle(a, lang).blocks : []).filter((b) => b.video).map((b) => ({
+    '@type': 'VideoObject',
+    '@id': `${absUrl(pagePath(lang, key))}#video-${b.video}`,
+    name: b.title,
+    description: b.text,
+    thumbnailUrl: [`https://i.ytimg.com/vi/${b.video}/hqdefault.jpg`, `https://i.ytimg.com/vi/${b.video}/maxresdefault.jpg`],
+    uploadDate: b.uploadDate,
+    duration: b.duration,
+    contentUrl: `https://www.youtube.com/watch?v=${b.video}`,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${b.video}`,
+    inLanguage: lang,
+    publisher: { '@id': ORG_ID },
+  }));
+};
+
 const faqPage = (lang, key, t) => ({
   '@type': 'FAQPage',
   '@id': `${absUrl(pagePath(lang, key))}#faq`,
@@ -121,7 +140,7 @@ export function schemaFor(lang, key, t) {
       graph.push(webPage(lang, key, t, 'AboutPage'), breadcrumbList(lang, key, t));
       break;
     default:
-      graph.push(webPage(lang, key, t), breadcrumbList(lang, key, t));
+      graph.push(webPage(lang, key, t), breadcrumbList(lang, key, t), ...articleVideos(lang, key));
   }
   // "</" escapujeme, aby JSON nikdy nemohl ukončit <script> blok
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/<\//g, '<\\/');

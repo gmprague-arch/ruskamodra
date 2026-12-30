@@ -1041,16 +1041,15 @@ p { text-wrap: pretty; }
 .article-body a { overflow-wrap: anywhere; }
 
 /* ---------- Tapety ke stažení ---------- */
+.wp-video { display: grid; gap: 1rem 1.75rem; align-items: center; margin-top: 1.75rem; }
+.wp-video h2 { margin: 0; }
+@media (min-width: 800px) { .wp-video { grid-template-columns: 1.15fr 1fr; } }
 .wp-set { margin-top: 2.5rem; }
 .wp-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.1rem; }
 .wp-head h2 { margin: 0 0 .3rem; }
-.wp-zips { display: flex; flex-wrap: wrap; gap: .5rem; }
-.wp-zips .btn { white-space: normal; text-align: left; }
-.wp-zips small { font-weight: 500; opacity: .75; }
-.wp-zips svg, .wp-dl svg { width: 18px; height: 18px; }
+.wp-dl svg { width: 18px; height: 18px; }
 .wp-grid { list-style: none; padding: 0 !important; display: grid; gap: .8rem; }
 .wp-grid--pc { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
-.wp-grid--mobil { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
 .wp-item { display: flex; flex-direction: column; gap: .4rem; }
 .wp-thumb { display: block; width: 100%; padding: 0; border: 1px solid rgba(200, 216, 234, 0.12); border-radius: var(--radius-sm); overflow: hidden; cursor: zoom-in; background: rgba(200, 216, 234, 0.05); isolation: isolate; transform: translateZ(0); transition: transform .25s var(--ease), border-color .25s; }
 .wp-thumb:hover { transform: translateY(-2px); border-color: rgba(200, 216, 234, 0.3); }

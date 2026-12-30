@@ -283,12 +283,9 @@ export default {
     littersLead: (name) => `Todas as ninhadas que a ${name} teve. Cada uma tem a sua própria página com vídeos e tabela de peso.`,
     wp: {
       pc: { title: 'Fundos para computador', meta: (n) => `${n} fundos · 1920 × 1080 px (Full HD, 16:9)` },
-      mobil: { title: 'Fundos para telemóvel', meta: (n) => `${n} fundos · 1080 × 1920 px (verticais)` },
       download: 'Transferir',
-      downloadAll: 'Transferir todos',
-      part: (i, n, from, to) => (n > 1 ? `parte ${i}/${n}, fundos ${from}–${to}` : 'todos os fundos'),
       preview: 'Ver em grande',
-      alt: (kind, n) => `Fundo de ecrã com gato azul russo da VAMIRON, CZ para ${kind === 'pc' ? 'computador' : 'telemóvel'} n.º ${n}`,
+      alt: (n) => `Fundo de ecrã com gato azul russo da VAMIRON, CZ para computador n.º ${n}`,
     },
   },
 

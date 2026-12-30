@@ -319,7 +319,7 @@ for (const [from, key] of Object.entries(redirects)) {
 // nefungují. Proto vzniká kopie s relativními cestami a odkazy na index.html.
 const PREVIEW = 'nahled';
 await rm(PREVIEW, { recursive: true, force: true });
-// tapety (≈190 MB) se do náhledu nekopírují – náhled je bere přímo ze sousední složky dist/
+// tapety (≈95 MB) se do náhledu nekopírují – náhled je bere přímo ze sousední složky dist/
 await cp(DIST, PREVIEW, { recursive: true, filter: (src) => !src.replace(/\\/g, '/').startsWith(`${DIST}/tapety`) });
 const toRel = (url, prefix) => {
   if (!url.startsWith('/') || url.startsWith('//')) return url;
