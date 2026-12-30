@@ -2,9 +2,9 @@
 //  JSON-LD (Schema.org) – generuje se jako jeden @graph na stránku
 // =============================================================
 import { site, parentKeys } from '../../site.config.mjs';
+import { articles, localArticle } from '../data/articles.mjs';
 import { catteries } from '../data/catteries.mjs';
 import { videos, promo } from '../data/videos.mjs';
-import { articles, localArticle } from '../data/articles.mjs';
 import { absUrl, pagePath, stripTags } from './components.mjs';
 
 const ORG_ID = `${site.url}/#organization`;
