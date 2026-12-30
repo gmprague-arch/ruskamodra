@@ -121,10 +121,10 @@ export default {
   },
 
   hero: {
-    eyebrow: 'Kocięta rosyjskie niebieskie z rodowodem · Praga',
+    eyebrow: 'Kot rosyjski niebieski · porady i rekomendacje',
     h1: 'Kocięta rosyjskie niebieskie <span class="grad">zdrowe, przymilne i z rodowodem</span>',
     lead:
-      'Szmaragdowe oczka, aksamitne srebrne futerko i charakter stworzony do przytulania. Pokażemy ci, jak kocięta rosną tydzień po tygodniu – i polecimy sprawdzoną hodowlę, w której zarezerwujesz swojego.',
+      'Sami już nie hodujemy. Kocięta z rodowodem sprzedaje polecana przez nas hodowla TASHIDELE, CZ. U nas zobaczysz, jak kocięta o szmaragdowych oczkach i srebrnym futerku rosną tydzień po tygodniu.',
     ctaPrimary: 'Gdzie kupić kociaka',
     ctaSecondary: 'Kocięta tydzień po tygodniu',
     videoTitle: 'Jak rosną kocięta rosyjskie niebieskie',
@@ -132,7 +132,7 @@ export default {
     quickTitle: 'Szybki kontakt z polecaną hodowlą:',
     imageAlt: 'Cztery kocięta rosyjskie niebieskie o zielonych oczach obok siebie',
     trust: [
-      { value: '22 300+', label: 'obserwujących na Instagramie', brand: 'instagram' },
+      { value: '22 100+', label: 'obserwujących na Instagramie', brand: 'instagram' },
       { value: '284 000+', label: 'wyświetleń na YouTube', brand: 'youtube' },
       { value: '3100+', label: 'obserwujących na Facebooku', brand: 'facebook' },
     ],
@@ -237,7 +237,7 @@ export default {
     views: (n) => `${n} wyświetleń`,
     stats: [
       { value: '284 000+', label: 'wyświetleń' },
-      { value: '799+', label: 'subskrybentów' },
+      { value: '800+', label: 'subskrybentów' },
       { value: '8', label: 'miotów A–H' },
     ],
     cta: 'Subskrybuj na YouTube',
@@ -247,9 +247,9 @@ export default {
   instagram: {
     eyebrow: 'Instagram',
     h2: 'Obserwuj Vanessę i Adele na Instagramie',
-    lead: 'Profil @vanesska_cat obserwuje ponad 22 300 osób. Codzienne zdjęcia, rolki i kocie chwile.',
+    lead: 'Profil @vanesska_cat obserwuje ponad 22 100 osób. Codzienne zdjęcia, rolki i kocie chwile.',
     stats: [
-      { value: '22 300+', label: 'obserwujących' },
+      { value: '22 100+', label: 'obserwujących' },
       { value: '1565+', label: 'postów' },
     ],
     cta: 'Obserwuj na Instagramie',
@@ -366,7 +366,7 @@ export default {
     lead: 'Hodowlę już zakończyliśmy, ale Vanessa i Adele nadal są gwiazdami Instagrama i YouTube. Chętnie umieścimy wasz film promocyjny lub link do strony, napiszemy artykuł z rekomendacją produktu i połączymy go z YouTube albo nagramy krótką rolkę na Instagram.',
     statsTitle: 'Nasz zasięg',
     stats: [
-      { value: '22 300+', label: 'obserwujących na Instagramie', brand: 'instagram' },
+      { value: '22 100+', label: 'obserwujących na Instagramie', brand: 'instagram' },
       { value: '284 000+', label: 'wyświetleń na YouTube', brand: 'youtube' },
       { value: '3100+', label: 'obserwujących na Facebooku', brand: 'facebook' },
     ],

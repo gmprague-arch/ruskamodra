@@ -121,10 +121,10 @@ export default {
   },
 
   hero: {
-    eyebrow: '血統書付きロシアンブルーの子猫 · プラハ',
+    eyebrow: 'ロシアンブルー · アドバイスとおすすめ',
     h1: 'ロシアンブルーの子猫 <span class="grad">健康で甘えん坊、血統書付き</span>',
     lead:
-      'エメラルド色の瞳、ベルベットのようなシルバーの被毛、そして抱きしめたくなる性格。子猫が週ごとに成長する様子をご覧いただき、あなたの子猫を予約できる信頼のキャッテリーをご紹介します。',
+      '私たち自身は、すでに繁殖を行っていません。血統書付きの子猫は、私たちがおすすめするキャッテリー TASHIDELE, CZ が販売しています。このサイトでは、エメラルド色の瞳とシルバーの被毛の子猫たちが週ごとに成長する様子をご覧いただけます。',
     ctaPrimary: '子猫を迎えるには',
     ctaSecondary: '子猫の成長を週ごとに見る',
     videoTitle: 'ロシアンブルーの子猫の成長',
@@ -132,7 +132,7 @@ export default {
     quickTitle: 'おすすめキャッテリーへの連絡先：',
     imageAlt: '並んで座る緑の瞳のロシアンブルーの子猫4匹',
     trust: [
-      { value: '22,300+', label: 'Instagram フォロワー', brand: 'instagram' },
+      { value: '22,100+', label: 'Instagram フォロワー', brand: 'instagram' },
       { value: '284,000+', label: 'YouTube 再生回数', brand: 'youtube' },
       { value: '3,100+', label: 'Facebook フォロワー', brand: 'facebook' },
     ],
@@ -237,7 +237,7 @@ export default {
     views: (n) => `${n}回再生`,
     stats: [
       { value: '284,000+', label: '再生回数' },
-      { value: '799+', label: 'チャンネル登録者' },
+      { value: '800+', label: 'チャンネル登録者' },
       { value: '8', label: 'リッターA–H' },
     ],
     cta: 'YouTube でチャンネル登録',
@@ -247,9 +247,9 @@ export default {
   instagram: {
     eyebrow: 'Instagram',
     h2: 'Instagram でヴァネッサとアデルをフォロー',
-    lead: '@vanesska_cat は22,300人以上にフォローされています。毎日の写真やリール、猫たちの日常をどうぞ。',
+    lead: '@vanesska_cat は22,100人以上にフォローされています。毎日の写真やリール、猫たちの日常をどうぞ。',
     stats: [
-      { value: '22,300+', label: 'フォロワー' },
+      { value: '22,100+', label: 'フォロワー' },
       { value: '1,565+', label: '投稿' },
     ],
     cta: 'Instagram でフォロー',
@@ -366,7 +366,7 @@ export default {
     lead: '繁殖は終えましたが、ヴァネッサとアデルは今も Instagram と YouTube の人気者です。プロモーション動画やサイトへのリンクの掲載、YouTube と連動した商品紹介記事の執筆、Instagram 用の短いリールの撮影を承ります。',
     statsTitle: '私たちのリーチ',
     stats: [
-      { value: '22,300+', label: 'Instagram フォロワー', brand: 'instagram' },
+      { value: '22,100+', label: 'Instagram フォロワー', brand: 'instagram' },
       { value: '284,000+', label: 'YouTube 再生回数', brand: 'youtube' },
       { value: '3,100+', label: 'Facebook フォロワー', brand: 'facebook' },
     ],

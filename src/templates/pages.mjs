@@ -5,6 +5,7 @@ import { site } from '../../site.config.mjs';
 import { readFileSync } from 'node:fs';
 import { catteries } from '../data/catteries.mjs';
 import { videos, promo, litters, extraPlaylists } from '../data/videos.mjs';
+import { ytImg, ytCropped } from '../data/yt-frames.mjs';
 import { gallery, instagramFallback, facebookPhotos } from '../data/gallery.mjs';
 import { litterPages } from '../data/litter-pages.mjs';
 import { photosFor } from '../data/kitten-photos.mjs';
@@ -36,7 +37,7 @@ const hero = (lang, t) => `
       <div class="hero-media">
         <div class="hero-frame hero-video glass">
           <a class="yt yt--promo" href="https://www.youtube.com/watch?v=${promo.id}" data-yt="${promo.id}" data-title="${esc(promo.title[lang] ?? promo.title.cs)}" target="_blank" rel="noopener noreferrer">
-            <img src="https://i.ytimg.com/vi/${promo.id}/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/${promo.id}/sddefault.jpg" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+            <img src="${ytImg(promo.id, 'maxresdefault')}" data-fallback="${ytImg(promo.id, 'sddefault')}" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
             <span class="yt-play yt-play--lg">${icon('play')}<span class="sr-only">${esc(t.ui.playVideo)}: ${esc(t.hero.videoTitle)}</span></span>
           </a>
           <p class="hero-video-cap">${brand('youtube', 'brand-logo--lg')}<span><strong>${esc(t.hero.videoTitle)}</strong><span>${esc(t.hero.videoSub)}</span></span></p>
@@ -45,14 +46,14 @@ const hero = (lang, t) => `
       </div>
     </div>
     <div class="hero-rec">${recBar(t)}</div>
-    <dl class="trust trust--${t.hero.trust.length}">${t.hero.trust.map((x) => `<div><dt>${x.brand ? brand(x.brand) : ''}${countVal(x.value)}</dt><dd>${esc(x.label)}</dd></div>`).join('')}</dl>
+    <dl class="trust trust--${t.hero.trust.length}">${t.hero.trust.map((x) => { const url = x.brand && site.social[x.brand]?.url; return `<div><dt>${x.brand ? brand(x.brand) : ''}${countVal(x.value)}</dt><dd>${url ? ext(url, esc(x.label), { cls: 'trust-link' }) : esc(x.label)}</dd></div>`; }).join('')}</dl>
   </div>
 </section>`;
 
 // číslo s animací načítání: '22 300+' → <span data-count="22300">22 300</span>+
 const countVal = (v) => { const m = /^([\d\s.,]+)(\+?)$/.exec(v); if (!m) return esc(v); const n = m[1].replace(/\D/g, ''); return `<span class="count" data-count="${n}">${esc(m[1].trim())}</span>${m[2] ? '<span class="count-plus">+</span>' : ''}`; };
 
-const ytThumb = (id, size = 'hqdefault') => `https://i.ytimg.com/vi/${id}/${size}.jpg`;
+const ytThumb = (id, size = 'hqdefault') => ytImg(id, size);
 
 const promoSection = (lang, t) => {
   const title = promo.title[lang] ?? promo.title.cs;
@@ -155,7 +156,7 @@ const videoCard = (v, lang, t) => {
   const desc = v.desc[lang] ?? v.desc.cs;
   return `<article class="video-card glass reveal">
   <a class="yt" href="https://www.youtube.com/watch?v=${v.id}" data-yt="${v.id}" data-title="${esc(title)}" target="_blank" rel="noopener noreferrer">
-    <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+    <img src="${ytImg(v.id, 'hqdefault')}" alt="" width="480" height="360" loading="lazy" decoding="async">
     <span class="yt-play">${icon('play')}<span class="sr-only">${esc(t.ui.playVideo)}: ${esc(title)}</span></span>
     ${v.views ? `<span class="promo-views promo-views--sm">${brand('youtube')}${esc(t.youtube.views(new Intl.NumberFormat(lang).format(v.views)))}</span>` : ''}
   </a>
@@ -347,7 +348,7 @@ const weightTable = (lp, t, lang, only = null) => {
 };
 
 const ytFacade = (id, title, t, cls = '', big = false) => `<a class="yt${cls}" href="https://www.youtube.com/watch?v=${id}" data-yt="${id}" data-title="${esc(title)}" target="_blank" rel="noopener noreferrer">
-    <img src="https://i.ytimg.com/vi/${id}/${big ? 'maxresdefault' : 'mqdefault'}.jpg"${big ? ` data-fallback="https://i.ytimg.com/vi/${id}/sddefault.jpg"` : ''} alt="" width="${big ? 1280 : 320}" height="${big ? 720 : 180}"${big ? '' : ' loading="lazy"'} decoding="async">
+    <img${ytCropped.has(id) ? ' class="yt-crop"' : ''} src="${ytImg(id, big ? 'maxresdefault' : 'mqdefault')}"${big ? ` data-fallback="${ytImg(id, 'sddefault')}"` : ''} alt="" width="${big ? 1280 : 320}" height="${big ? 720 : 180}"${big ? '' : ' loading="lazy"'} decoding="async">
     <span class="yt-play yt-play--sm">${icon('play')}<span class="sr-only">${esc(t.ui.playVideo)}: ${esc(title)}</span></span></a>`;
 
 // kolečko koťátka: fotka, nebo silueta kočky, když fotku nemáme
@@ -547,7 +548,7 @@ const litterCard = (lp, lang, t, tag = 'h2') => {
   const T = t.litterPage, info = litters.find((x) => x.letter === lp.letter);
   const parent = (name, full, role, sex) => `<li class="lcard-parent lcard-parent--${sex}">${avatar(name, '', sex)}<span><strong>${esc(full)}</strong><span>${esc(role)}</span></span></li>`;
   return `<li class="lcard glass">
-      <div class="lcard-head"><span class="litter-thumb"><img src="https://i.ytimg.com/vi/${info.thumb}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
+      <div class="lcard-head"><span class="litter-thumb"><img src="${ytImg(info.thumb, 'mqdefault')}" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
         <div><${tag}><a class="lcard-link" href="${pagePath(lang, `litter-${lp.letter}`)}">${esc(T.h1Fn(lp.letter))}</a></${tag}>
         <p>${esc(fmtDate(lp.born, lang))}<br>${esc(T.kittensNum(lp.kittens.length))} · ${esc(T.videosCount(lp.videos.length + (lp.main ? 1 : 0)))}</p></div></div>
       <ul class="lcard-parents" role="list">${parent(lp.mother, motherName(lp), T.mother, 'f')}${parent(lp.father, fatherName(lp), T.father, 'm')}</ul>

@@ -1,6 +1,6 @@
 # ruskamodra – nový web (10 jazyků)
 
-Statický web bez databáze a backendu. Hotový web je ve složce **`dist/`** – tu stačí nahrát na hosting.
+Statický web bez databáze a backendu na adrese <https://www.ruskamodra.cz>. Běží na **GitHub Pages**: po každém sloučení do větve `main` se sám sestaví a zveřejní.
 
 **Lighthouse (mobil, lokálně):** úvod 100 / 100 / 100 / 100, přenos cca 350 kB (původně cca 30 MB). CLS 0.
 
@@ -13,8 +13,8 @@ Potřebujete jen [Node.js 20+](https://nodejs.org).
 ```bash
 npm install          # jednou (stáhne sharp pro převod fotek)
 npm run images       # fotky z src/images-src → AVIF/WebP/JPEG v public/img (pár minut, nutné před prvním buildem)
-npm run build        # vygeneruje dist/ (pro hosting) a nahled/ (pro otevření z disku)
-npm run serve        # náhled na http://localhost:8080 (se stejnými bezpečnostními hlavičkami jako produkce)
+npm run build        # vygeneruje dist/ (hotový web) a nahled/ (pro otevření z disku)
+npm run serve        # náhled na http://localhost:8080 (včetně bezpečnostních hlaviček, které GitHub Pages neposílá)
 ```
 
 Na Windows stačí totéž v PowerShellu ve složce projektu.
@@ -23,7 +23,7 @@ Na Windows stačí totéž v PowerShellu ve složce projektu.
 
 - **Nejjednodušší:** dvojklik na `nahled/index.html`. Tahle kopie má relativní cesty a vložená písma,
   takže funguje přímo z disku v jakémkoli prohlížeči.
-- **Složka `dist/` je určená k nahrání na hosting** (Cloudflare Pages). Z disku dvojklikem fungovat nebude,
+- **Složka `dist/` je hotový web**, přesně ten, který se zveřejňuje na GitHub Pages. Z disku dvojklikem fungovat nebude,
   protože používá cesty od kořene webu a přísné bezpečnostní hlavičky – to je správně.
 - Věrný náhled produkce: `npm run serve` a otevřít http://localhost:8080.
 
@@ -38,6 +38,7 @@ Na Windows stačí totéž v PowerShellu ve složce projektu.
 | Všechny české texty, SEO titulky, popisky, FAQ, alt texty | `src/i18n/cs.mjs` |
 | Doporučená stanice (odkazy, lokalita, odznaky) | `src/data/catteries.mjs` |
 | Vybraná YouTube videa | `src/data/videos.mjs` |
+| Náhledy videí bez staré adresy ruskamodra.com | `src/data/yt-frames.mjs` |
 | Fotogalerie | `src/data/gallery.mjs` + fotky do `src/images-src/` |
 | Design (barvy, sklo, odlesky) | `src/assets/css/main.css` |
 | Interaktivita (oči, lightbox, YouTube facade) | `src/assets/js/main.js` |
@@ -102,7 +103,7 @@ Pozn. k písmům: ruština používá `inter-cyrillic`, nadpisy v ruštině a ja
 
 - Kanonické URL, kompletní `hreflang` včetně `x-default`, `sitemap.xml` s `xhtml:link`, `robots.txt`.
 - JSON-LD: `Organization`, `WebSite`, `WebPage`/`CollectionPage`/`AboutPage`, `BreadcrumbList`,
-  `ItemList` (3 stanice), `VideoObject` (6 videí s datem a délkou z YouTube), `FAQPage` (na úvodu).
+  `ItemList` (doporučená stanice), `VideoObject` (6 videí s datem a délkou z YouTube), `FAQPage` (na úvodu).
 - Open Graph + Twitter Card, obrázek 1200×630.
 - Ověření: <https://search.google.com/test/rich-results> a <https://validator.schema.org>.
 
@@ -112,23 +113,18 @@ Pozn. k písmům: ruština používá `inter-cyrillic`, nadpisy v ruštině a ja
   hero s `fetchpriority="high"`. EXIF/GPS se odstraňují.
 - YouTube **facade**: jen náhled + skleněné tlačítko Play, přehrávač z `youtube-nocookie.com` až po kliknutí.
 - Fonty hostované lokálně (GDPR), jen latin + latin-ext, `font-display: swap`.
-- Jeden CSS (27 kB) a jeden JS (7 kB) s hashem v názvu → roční cache.
+- Jeden CSS (75 kB) a jeden JS (22 kB) s hashem v názvu, stránky koťat navíc `pedigree.css` a `pedigree.js`.
 
-## Bezpečnost (cíl A+ na securityheaders.com)
+## Bezpečnost
 
-Build generuje hlavičky pro tři typy hostingu – použije se ten, který máte:
+GitHub Pages neumožňují nastavit vlastní HTTP hlavičky. Na webu proto platí jen to, co je přímo ve stránkách, a co dělá GitHub sám:
 
-- `dist/_headers` – **Cloudflare Pages** / Netlify (doporučeno, zdarma, HTTP/3, automatické HTTPS)
-- `dist/.htaccess` – Apache (Wedos, Forpsi, Active24…)
-- `dist/vercel.json` – Vercel
+- přísná CSP ve značce `<meta>` (jen vlastní doména, `i.ytimg.com` pro náhledy, `youtube-nocookie.com` pro přehrávač a Google Analytics, když je vyplněné `gaId`),
+- přesměrování z http na https,
+- žádné tokeny v prohlížeči, externí odkazy mají `rel="noopener noreferrer"`, e-mail se skládá až v prohlížeči (ochrana proti botům).
 
-Obsahují přísnou CSP (jen vlastní doména + `i.ytimg.com` pro náhledy + `youtube-nocookie.com` pro přehrávač),
-HSTS s `preload`, `nosniff`, `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `Referrer-Policy`,
-`Permissions-Policy` (kamera, mikrofon, poloha… zakázáno), COOP/CORP.
-Žádné inline skripty ani styly, žádné tokeny v prohlížeči, všechny externí odkazy mají `rel="noopener noreferrer"`.
-E-mail se skládá až v prohlížeči (ochrana proti botům).
-
-HSTS preload: až web poběží na HTTPS, přidejte doménu na <https://hstspreload.org>.
+Hlavička HSTS, `X-Frame-Options` a další se tedy neposílají. Build je sice zapisuje do `dist/_headers` (Netlify, Cloudflare Pages),
+`dist/.htaccess` (Apache) a `dist/vercel.json` (Vercel), ale GitHub Pages tyto soubory nepoužívají. Uplatnily by se až při přechodu na jiný hosting.
 
 ## Instagram – nejnovější příspěvky
 
@@ -139,11 +135,10 @@ se ukáže záložní galerie z vlastních fotek – web nikdy nespadne ani nezp
 Token: Meta for Developers → aplikace s produktem *Instagram API with Instagram Login* → long-lived token
 pro účet @vanesska_cat (musí být profesionální/creator účet). Lokálně: `IG_ACCESS_TOKEN=xxx npm run instagram`.
 
-## Automatické nasazení (volitelné)
+## Automatické nasazení
 
-`_github/workflows/deploy.yml` (před nahráním na GitHub přejmenujte složku `_github` na `.github`) – po pushi na GitHub a každý den ráno: převede fotky, stáhne Instagram,
-obnoví token, sestaví web a nasadí na Cloudflare Pages. Secrets: `IG_ACCESS_TOKEN`, `CLOUDFLARE_API_TOKEN`,
-`CLOUDFLARE_ACCOUNT_ID`.
+`.github/workflows/pages.yml` po každém sloučení do větve `main` sestaví web (`node scripts/build.mjs`) a zveřejní ho na GitHub Pages.
+Žádné tajné klíče nepotřebuje. Fotky, tapety ani příspěvky z Instagramu při nasazení nevznikají: připravte je předem v počítači a uložte do repozitáře.
 
 ## Licence fontů
 
@@ -153,4 +148,4 @@ Inter a Fraunces – SIL Open Font License (viz `src/assets/fonts/LICENSE-*.txt`
 
 - Měřicí ID je v `site.config.mjs` → `gaId` (převzato ze starého webu). Prázdná hodnota GA úplně vypne.
 - GA se **nenačte, dokud návštěvník neklikne „Povolit analytiku“** v cookie liště (GDPR). Volba se ukládá v `localStorage`, změnit ji jde odkazem „Nastavení cookies“ v patičce. Při odmítnutí se smažou cookies `_ga*`.
-- CSP v `_headers`, `.htaccess` a `vercel.json` povoluje Google jen tehdy, když je `gaId` vyplněné.
+- CSP (značka `<meta>` i soubory `_headers`, `.htaccess` a `vercel.json`) povoluje Google jen tehdy, když je `gaId` vyplněné.

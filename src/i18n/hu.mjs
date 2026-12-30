@@ -119,10 +119,10 @@ export default {
   },
 
   hero: {
-    eyebrow: 'Törzskönyvezett orosz kék kiscicák · Prága',
+    eyebrow: 'Orosz kék macska · tanácsok és ajánlás',
     h1: 'Orosz kék kiscicák <span class="grad">egészségesen, bújósan és törzskönyvvel</span>',
     lead:
-      'Smaragdzöld szempár, bársonyos ezüst bunda és dorombolni való természet. Megmutatjuk, hogyan nőnek a kiscicák hétről hétre – és ajánlunk egy ellenőrzött tenyészetet, ahol lefoglalhatja a sajátját.',
+      'Mi magunk már nem tenyésztünk. Törzskönyvezett kiscicákat az általunk ajánlott TASHIDELE, CZ tenyészet értékesít. Nálunk azt láthatja, hogyan nőnek hétről hétre a smaragdzöld szemű, ezüstös bundájú kiscicák.',
     ctaPrimary: 'Hol vegyek kiscicát?',
     ctaSecondary: 'Kiscicák hétről hétre',
     videoTitle: 'Így nőnek az orosz kék kiscicák',
@@ -130,7 +130,7 @@ export default {
     quickTitle: 'Az ajánlott tenyészet gyors elérhetősége:',
     imageAlt: 'Négy zöld szemű orosz kék kiscica egymás mellett',
     trust: [
-      { value: '22 300+', label: 'követő az Instagramon', brand: 'instagram' },
+      { value: '22 100+', label: 'követő az Instagramon', brand: 'instagram' },
       { value: '284 000+', label: 'megtekintés a YouTube-on', brand: 'youtube' },
       { value: '3100+', label: 'követő a Facebookon', brand: 'facebook' },
     ],
@@ -235,7 +235,7 @@ export default {
     views: (n) => `${n} megtekintés`,
     stats: [
       { value: '284 000+', label: 'megtekintés' },
-      { value: '799+', label: 'feliratkozó' },
+      { value: '800+', label: 'feliratkozó' },
       { value: '8', label: 'alom A–H' },
     ],
     cta: 'Feliratkozás a YouTube-on',
@@ -245,9 +245,9 @@ export default {
   instagram: {
     eyebrow: 'Instagram',
     h2: 'Kövesse Vanessát és Adele-t az Instagramon',
-    lead: 'A @vanesska_cat profilt több mint 22 300-an követik. Mindennapi fotók, reels videók és macskás pillanatok.',
+    lead: 'A @vanesska_cat profilt több mint 22 100-an követik. Mindennapi fotók, reels videók és macskás pillanatok.',
     stats: [
-      { value: '22 300+', label: 'követő' },
+      { value: '22 100+', label: 'követő' },
       { value: '1565+', label: 'bejegyzés' },
     ],
     cta: 'Követés az Instagramon',
@@ -364,7 +364,7 @@ export default {
     lead: 'A tenyésztést már befejeztük, de Vanessa és Adele továbbra is az Instagram és a YouTube sztárjai. Szívesen elhelyezzük promóciós videóját vagy a honlapjára mutató linket, ajánló cikket írunk a termékéről, és összekapcsoljuk a YouTube-bal, vagy rövid reels videót forgatunk az Instagramra.',
     statsTitle: 'Elérésünk',
     stats: [
-      { value: '22 300+', label: 'követő az Instagramon', brand: 'instagram' },
+      { value: '22 100+', label: 'követő az Instagramon', brand: 'instagram' },
       { value: '284 000+', label: 'megtekintés a YouTube-on', brand: 'youtube' },
       { value: '3100+', label: 'követő a Facebookon', brand: 'facebook' },
     ],

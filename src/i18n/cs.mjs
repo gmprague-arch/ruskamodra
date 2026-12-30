@@ -13,7 +13,7 @@ export default {
   // ---------- SEO pro jednotlivé stránky ----------
   pages: {
     home: {
-      title: 'Ruská modrá koťátka – prodej od ověřené chovatelské stanice | VAMIRON, CZ',
+      title: 'Ruská modrá koťátka s PP – doporučená chovatelská stanice | VAMIRON, CZ',
       description:
         'Hledáte ruské modré kotě s PP? Doporučujeme prověřenou chovatelskou stanici TASHIDELE, CZ – zdravotní testy rodičů, rodinná socializace, kompletní veterinární péče. Rady chovatele a videa.',
       navLabel: 'Domů',
@@ -120,10 +120,10 @@ export default {
 
   // ---------- HOME ----------
   hero: {
-    eyebrow: 'Ruská modrá koťátka s PP · Praha',
+    eyebrow: 'Ruská modrá kočka · rady a doporučení',
     h1: 'Ruská modrá koťátka <span class="grad">zdravá, mazlivá a s průkazem původu</span>',
     lead:
-      'Smaragdová očka, sametový stříbrný kožíšek a povaha k pomazlení. Ukážeme vám, jak koťátka rostou týden po týdnu – a doporučíme ověřenou stanici, kde si to svoje zarezervujete.',
+      'Sami už nechováme. Koťátka s průkazem původu prodává námi doporučená stanice TASHIDELE, CZ. U nás uvidíte, jak malá smaragdová očka a stříbrné kožíšky rostou týden po týdnu.',
     ctaPrimary: 'Kde koupit koťátko',
     ctaSecondary: 'Koťátka týden po týdnu',
     videoTitle: 'Jak rostou ruská modrá koťátka',
@@ -131,7 +131,7 @@ export default {
     quickTitle: 'Rychlý kontakt na doporučenou stanici:',
     imageAlt: 'Čtyři koťátka ruské modré kočky se zelenýma očima vedle sebe',
     trust: [
-      { value: '22 300+', label: 'sledujících na Instagramu', brand: 'instagram' },
+      { value: '22 100+', label: 'sledujících na Instagramu', brand: 'instagram' },
       { value: '284 000+', label: 'zhlédnutí na YouTube', brand: 'youtube' },
       { value: '3 100+', label: 'sledujících na Facebooku', brand: 'facebook' },
     ],
@@ -239,7 +239,7 @@ export default {
     views: (n) => `${n} zhlédnutí`,
     stats: [
       { value: '284 000+', label: 'zhlédnutí' },
-      { value: '799+', label: 'odběratelů' },
+      { value: '800+', label: 'odběratelů' },
       { value: '8', label: 'vrhů A–H' },
     ],
     cta: 'Odebírat kanál na YouTube',
@@ -249,9 +249,9 @@ export default {
   instagram: {
     eyebrow: 'Instagram',
     h2: 'Sledujte Vanessu a Adele na Instagramu',
-    lead: 'Na @vanesska_cat nás sleduje přes 22 300 lidí. Každodenní fotky, reels a kočičí momenty.',
+    lead: 'Na @vanesska_cat nás sleduje přes 22 100 lidí. Každodenní fotky, reels a kočičí momenty.',
     stats: [
-      { value: '22 300+', label: 'sledujících' },
+      { value: '22 100+', label: 'sledujících' },
       { value: '1 565+', label: 'příspěvků' },
     ],
     cta: 'Sledovat na Instagramu',
@@ -372,7 +372,7 @@ export default {
     lead: 'Chov jsme už ukončili, ale Vanessa a Adele zůstávají hvězdami Instagramu i YouTube. Rádi umístíme vaše promo video nebo odkaz na web, napíšeme o vašem produktu článek s doporučením a propojíme ho s YouTube, nebo natočíme krátký reel na Instagram.',
     statsTitle: 'Náš dosah',
     stats: [
-      { value: '22 300+', label: 'sledujících na Instagramu', brand: 'instagram' },
+      { value: '22 100+', label: 'sledujících na Instagramu', brand: 'instagram' },
       { value: '284 000+', label: 'zhlédnutí na YouTube', brand: 'youtube' },
       { value: '3 100+', label: 'sledujících na Facebooku', brand: 'facebook' },
     ],

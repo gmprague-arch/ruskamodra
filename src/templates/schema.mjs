@@ -5,6 +5,7 @@ import { site, parentKeys } from '../../site.config.mjs';
 import { articles, localArticle } from '../data/articles.mjs';
 import { catteries } from '../data/catteries.mjs';
 import { videos, promo } from '../data/videos.mjs';
+import { ytImg } from '../data/yt-frames.mjs';
 import { absUrl, pagePath, stripTags } from './components.mjs';
 
 const ORG_ID = `${site.url}/#organization`;
@@ -84,7 +85,7 @@ const videoObjects = (lang) =>
     '@id': `${site.url}/#video-${v.id}`,
     name: v.title[lang] ?? v.title.cs,
     description: v.desc[lang] ?? v.desc.cs,
-    thumbnailUrl: [`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`],
+    thumbnailUrl: [ytImg(v.id, 'hqdefault'), ytImg(v.id, 'maxresdefault')],
     uploadDate: v.uploadDate,
     duration: v.duration,
     contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
